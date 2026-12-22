@@ -1,1148 +1,769 @@
-```html
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Sahyadri Tours and Travels | Akurdi, Pune – Ertiga Aura &amp; Outstation Car Rentals</title>
-  <meta name="description" content="Sahyadri Tours and Travels in Akurdi, Pune (4.9/5 rating). Book Maruti Suzuki Ertiga, 7/8-Seater MUV, Sedan, SUV & Tempo Traveller for Outstation, Mumbai, Nashik, Wedding & Corporate travel." />
-
-  <!-- Google Fonts: Inter & Playfair Display -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
-
-  <!-- Tailwind CSS CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Inter', 'sans-serif'],
-            serif: ['Playfair Display', 'serif'],
-          },
-          colors: {
-            navy: {
-              950: '#050B16',
-              900: '#0A1628',
-              800: '#10223F',
-              700: '#1A345C',
-            },
-            saffron: {
-              300: '#FCD34D',
-              400: '#FBBF24',
-              500: '#F59E0B',
-              600: '#D97706',
-            }
-          }
-        }
-      }
-    };
-  </script>
-
+  <title>Sahyadri Tours and Travels | Akurdi, Pune</title>
+  <!-- Instant dark background to prevent white flash / FOUC -->
   <style>
-    /* Base styling */
-    body {
-      background-color: #050B16;
-      color: #F8FAFC;
+    html, body {
+      background-color: #0b1120;
+      color: #f8fafc;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+      scroll-behavior: smooth;
       overflow-x: hidden;
     }
 
-    /* Animated gradient hero sky */
-    .hero-sky {
-      background:
-        radial-gradient(circle at 75% 22%, rgba(245, 158, 11, 0.22), transparent 42%),
-        radial-gradient(circle at 20% 70%, rgba(56, 189, 248, 0.14), transparent 45%),
-        linear-gradient(180deg, #050B16 0%, #0A1628 52%, #132A4A 100%);
+    * { box-sizing: border-box; }
+
+    :root {
+      --bg: #0b1120;
+      --bg-soft: #111a2e;
+      --card: rgba(17, 26, 46, 0.85);
+      --border: rgba(255, 255, 255, 0.08);
+      --accent: #f5b942;
+      --accent-dark: #d49b27;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --wa: #16a34a;
     }
 
-    /* Glassmorphism header */
-    .glass-nav {
-      background: rgba(5, 11, 22, 0.78);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
+    a { color: inherit; text-decoration: none; }
+
+    /* Navbar */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(11, 17, 32, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
     }
 
-    /* ==================== ERTIGA AURA ANIMATIONS ==================== */
-    /* Floating ambient aura particles */
-    @keyframes floatParticle {
-      0% { transform: translateY(0) translateX(0) scale(1); opacity: 0.2; }
-      50% { transform: translateY(-28px) translateX(12px) scale(1.25); opacity: 0.75; }
-      100% { transform: translateY(0) translateX(0) scale(1); opacity: 0.2; }
-    }
-    .aura-particle {
-      position: absolute;
-      border-radius: 9999px;
-      background: radial-gradient(circle, rgba(251,191,36,0.9), rgba(245,158,11,0));
-      pointer-events: none;
-      animation: floatParticle var(--dur, 6s) ease-in-out infinite;
-      animation-delay: var(--delay, 0s);
-    }
-
-    /* Parallax clouds */
-    @keyframes moveSlow {
-      0% { transform: translateX(0); }
-      100% { transform: translateX(-50%); }
-    }
-    .parallax-clouds {
+    .nav-wrap {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 12px 18px;
       display: flex;
-      width: 200%;
-      animation: moveSlow 36s linear infinite;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
     }
 
-    /* Distant Sahyadri hills */
-    .parallax-hills {
+    .brand {
       display: flex;
-      width: 200%;
-      animation: moveSlow 22s linear infinite;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
     }
 
-    /* Midground city / tree silhouettes */
-    .parallax-city {
+    .brand-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #f5b942, #e69d1e);
+      color: #0b1120;
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      font-size: 20px;
+      flex-shrink: 0;
+      box-shadow: 0 6px 18px rgba(245, 185, 66, 0.35);
+    }
+
+    .brand-text h1 {
+      margin: 0;
+      font-size: 1.08rem;
+      line-height: 1.15;
+      letter-spacing: 0.2px;
+    }
+
+    .brand-text span {
+      font-size: 0.7rem;
+      color: var(--accent);
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      display: block;
+      margin-top: 2px;
+    }
+
+    nav.desktop-nav {
       display: flex;
-      width: 200%;
-      animation: moveSlow 12s linear infinite;
+      gap: 8px;
+      align-items: center;
     }
 
-    /* Moving road lane markings */
-    @keyframes roadMove {
-      0% { transform: translateX(0); }
-      100% { transform: translateX(-160px); }
-    }
-    .road-dashes {
-      background-image: repeating-linear-gradient(
-        90deg,
-        #FBBF24 0px,
-        #FBBF24 68px,
-        transparent 68px,
-        transparent 160px
-      );
-      width: calc(100% + 160px);
-      animation: roadMove 0.72s linear infinite;
+    .nav-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      color: #cbd5e1;
+      padding: 8px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 0.92rem;
+      font-weight: 600;
+      transition: all 0.25s ease;
     }
 
-    /* Car suspension bounce */
-    @keyframes carBounce {
-      0%, 100% { transform: translateY(0px) rotate(0deg); }
-      25% { transform: translateY(-2.5px) rotate(-0.25deg); }
-      50% { transform: translateY(0.5px) rotate(0deg); }
-      75% { transform: translateY(-2px) rotate(0.2deg); }
-    }
-    .ertiga-body-bounce {
-      animation: carBounce 1.15s ease-in-out infinite;
-      transform-origin: center bottom;
+    .nav-btn:hover, .nav-btn.active {
+      color: #0b1120;
+      background: var(--accent);
+      border-color: var(--accent);
     }
 
-    /* Rotating alloy wheels */
-    @keyframes spinWheel {
-      0% { transform: rotate(0deg); }
-      100% { transform: rotate(360deg); }
-    }
-    .wheel-spin {
-      animation: spinWheel 0.52s linear infinite;
-    }
-
-    /* Underglow Aura Pulse */
-    @keyframes auraPulse {
-      0%, 100% { opacity: 0.55; transform: scaleX(1); }
-      50% { opacity: 0.95; transform: scaleX(1.06); }
-    }
-    .ertiga-underglow {
-      background: radial-gradient(ellipse at center, rgba(251, 191, 36, 0.85) 0%, rgba(56, 189, 248, 0.45) 45%, rgba(0, 0, 0, 0) 75%);
-      filter: blur(10px);
-      animation: auraPulse 2.2s ease-in-out infinite;
-    }
-
-    /* Glowing headlight beam pulse */
-    @keyframes beamPulse {
-      0%, 100% { opacity: 0.65; }
-      50% { opacity: 0.92; }
-    }
-    .headlight-beam {
-      animation: beamPulse 2.4s ease-in-out infinite;
-    }
-
-    /* Scroll reveal animations */
-    .reveal {
-      opacity: 0;
-      transform: translateY(30px);
-      transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1),
-                  transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    .reveal.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    /* 3D Lift / Tilt cards */
-    .tilt-card {
-      transition: transform 0.25s ease, box-shadow 0.35s ease, border-color 0.3s ease;
-      transform-style: preserve-3d;
-      will-change: transform;
-    }
-    .tilt-card:hover {
-      border-color: rgba(251, 191, 36, 0.55);
-      box-shadow: 0 22px 45px -16px rgba(245, 158, 11, 0.22);
-    }
-
-    /* Fleet filtering */
-    .fleet-card.is-hidden {
+    .menu-toggle {
       display: none;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid var(--border);
+      color: var(--text);
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      font-size: 22px;
+      cursor: pointer;
+      align-items: center;
+      justify-content: center;
     }
 
-    /* Mobile drawer */
-    #mobileMenu {
-      max-height: 0;
-      overflow: hidden;
-      opacity: 0;
-      transition: max-height 0.38s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
-    }
-    #mobileMenu.open {
-      max-height: 400px;
-      opacity: 1;
+    .mobile-drawer {
+      display: none;
+      flex-direction: column;
+      gap: 8px;
+      padding: 12px 18px 18px;
+      background: #0e1628;
+      border-top: 1px solid var(--border);
     }
 
-    /* Floating WhatsApp button pulse */
-    @keyframes waPulse {
-      0%, 100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.55); }
-      50% { box-shadow: 0 0 0 14px rgba(16, 185, 129, 0); }
-    }
-    .wa-fab {
-      animation: waPulse 2.4s infinite;
-    }
+    .mobile-drawer.open { display: flex; }
 
-    /* Respect reduced motion preferences */
-    @media (prefers-reduced-motion: reduce) {
-      .parallax-clouds, .parallax-hills, .parallax-city, .road-dashes,
-      .ertiga-body-bounce, .wheel-spin, .ertiga-underglow, .aura-particle {
-        animation: none !important;
-      }
-    }
-
-    /* Multi-page SPA view transitions */
-    .page-view {
+    /* Pages */
+    .page-section {
       display: none;
       opacity: 0;
       transform: translateY(14px);
       transition: opacity 0.35s ease, transform 0.35s ease;
     }
-    .page-view.active-page {
+
+    .page-section.active {
       display: block;
       opacity: 1;
       transform: translateY(0);
     }
-    .nav-link.active-nav {
-      color: #FBBF24;
-      position: relative;
+
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 40px 18px 80px;
     }
-    .nav-link.active-nav::after {
-      content: "";
+
+    /* Hero */
+    .hero {
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 20% 18%, rgba(245, 185, 66, 0.14), transparent 42%),
+        radial-gradient(circle at 80% 12%, rgba(56, 189, 248, 0.12), transparent 45%),
+        linear-gradient(180deg, #0b1120 0%, #0f172a 100%);
+      padding: 42px 18px 36px;
+      text-align: center;
+    }
+
+    #particlesContainer {
       position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .particle {
+      position: absolute;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(245, 185, 66, 0.8), transparent 70%);
+      animation: floatUp linear infinite;
+      opacity: 0.5;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(100vh) scale(0.8); opacity: 0; }
+      20% { opacity: 0.6; }
+      100% { transform: translateY(-20px) scale(1.2); opacity: 0; }
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 2;
+      max-width: 820px;
+      margin: 0 auto;
+    }
+
+    /* Clean mobile-safe rating badge */
+    .rating-pill {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 6px 10px;
+      padding: 9px 18px;
+      border-radius: 999px;
+      background: rgba(245, 185, 66, 0.1);
+      border: 1px solid rgba(245, 185, 66, 0.4);
+      color: var(--accent);
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+      margin-bottom: 24px;
+      max-width: 100%;
+    }
+
+    .rating-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #22c55e;
+      box-shadow: 0 0 8px #22c55e;
+      flex-shrink: 0;
+    }
+
+    .rating-pill span { white-space: nowrap; }
+
+    .hero h2 {
+      font-family: Georgia, 'Times New Roman', serif;
+      font-size: clamp(2.1rem, 6vw, 3.6rem);
+      line-height: 1.15;
+      margin: 0 0 18px;
+      color: #ffffff;
+    }
+
+    .hero h2 em {
+      color: var(--accent);
+      font-style: normal;
+    }
+
+    .hero p.subtitle {
+      color: #cbd5e1;
+      font-size: clamp(0.98rem, 2.5vw, 1.15rem);
+      line-height: 1.65;
+      max-width: 680px;
+      margin: 0 auto 28px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 36px; /* Prevents car stage from overlapping text on mobile */
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+    }
+
+    .btn:active { transform: scale(0.97); }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #f5b942, #d49b27);
+      color: #0b1120;
+      box-shadow: 0 8px 22px rgba(245, 185, 66, 0.3);
+    }
+
+    .btn-outline {
+      background: rgba(255, 255, 255, 0.05);
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.18);
+    }
+
+    .btn-wa {
+      background: var(--wa);
+      color: #ffffff;
+      box-shadow: 0 8px 22px rgba(22, 163, 74, 0.35);
+    }
+
+    /* Animated Ertiga Aura Stage */
+    .car-stage {
+      position: relative;
+      max-width: 900px;
+      margin: 12px auto 0;
+      height: 185px;
+      border-radius: 20px;
+      overflow: hidden;
+      background: linear-gradient(180deg, #0d1629 0%, #16223b 62%, #0f172a 100%);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+    }
+
+    .skyline {
+      position: absolute;
+      bottom: 48px;
+      left: 0;
+      width: 200%;
+      height: 80px;
+      background:
+        repeating-linear-gradient(
+          90deg,
+          transparent 0px,
+          transparent 30px,
+          rgba(30, 41, 59, 0.85) 30px,
+          rgba(30, 41, 59, 0.85) 68px,
+          transparent 68px,
+          transparent 84px,
+          rgba(22, 33, 56, 0.9) 84px,
+          rgba(22, 33, 56, 0.9) 130px
+        );
+      animation: scrollSlow 16s linear infinite;
+    }
+
+    @keyframes scrollSlow {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+
+    .road {
+      position: absolute;
+      bottom: 0;
       left: 0;
       right: 0;
-      bottom: -6px;
-      height: 2px;
-      border-radius: 9999px;
-      background: #FBBF24;
+      height: 48px;
+      background: #141c2c;
+      border-top: 2px solid #2b364d;
+    }
+
+    .road-lines {
+      position: absolute;
+      top: 50%;
+      left: 0;
+      width: 200%;
+      height: 6px;
+      transform: translateY(-50%);
+      background: repeating-linear-gradient(
+        90deg,
+        var(--accent) 0px,
+        var(--accent) 52px,
+        transparent 52px,
+        transparent 110px
+      );
+      animation: roadMove 1.2s linear infinite;
+    }
+
+    @keyframes roadMove {
+      from { transform: translate(0, -50%); }
+      to { transform: translate(-110px, -50%); }
+    }
+
+    .ertiga-wrap {
+      position: absolute;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(310px, 84%);
+      animation: suspension 0.7s ease-in-out infinite alternate;
+      z-index: 4;
+    }
+
+    @keyframes suspension {
+      from { transform: translate(-50%, 0); }
+      to { transform: translate(-50%, -3px); }
+    }
+
+    .ertiga-aura {
+      position: absolute;
+      bottom: 6px;
+      left: 10%;
+      width: 80%;
+      height: 16px;
+      border-radius: 50%;
+      background: radial-gradient(ellipse, rgba(245, 185, 66, 0.75) 0%, rgba(56, 189, 248, 0.35) 55%, transparent 75%);
+      filter: blur(8px);
+      animation: auraPulse 2s ease-in-out infinite;
+    }
+
+    @keyframes auraPulse {
+      0%, 100% { opacity: 0.75; transform: scaleX(1); }
+      50% { opacity: 1; transform: scaleX(1.08); }
+    }
+
+    .headlight-beam {
+      position: absolute;
+      right: -115px;
+      bottom: 26px;
+      width: 130px;
+      height: 46px;
+      background: linear-gradient(90deg, rgba(254, 240, 138, 0.48), transparent);
+      clip-path: polygon(0 30%, 100% 0%, 100% 100%, 0 70%);
+      pointer-events: none;
+    }
+
+    .wheel {
+      transform-origin: center;
+      animation: spin 0.55s linear infinite;
+    }
+
+    @keyframes spin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .stage-label {
+      position: absolute;
+      top: 12px;
+      left: 14px;
+      background: rgba(11, 17, 32, 0.75);
+      border: 1px solid rgba(245, 185, 66, 0.35);
+      color: var(--accent);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      text-transform: uppercase;
+    }
+
+    /* Section Headings */
+    .sec-head {
+      text-align: center;
+      margin-bottom: 32px;
+    }
+
+    .sec-head h3 {
+      font-size: clamp(1.5rem, 3.5vw, 2.2rem);
+      margin: 0 0 8px;
+    }
+
+    .sec-head p {
+      color: var(--muted);
+      margin: 0 auto;
+      max-width: 600px;
+    }
+
+    /* Stats */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 16px;
+      margin-top: 28px;
+    }
+
+    .stat-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      text-align: center;
+    }
+
+    .stat-card strong {
+      display: block;
+      font-size: 1.9rem;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+
+    .stat-card span {
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    /* Filters & Fleet */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+
+    .filter-btn {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid var(--border);
+      color: #cbd5e1;
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .filter-btn.active, .filter-btn:hover {
+      background: var(--accent);
+      color: #0b1120;
+      border-color: var(--accent);
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      overflow: hidden;
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(245, 185, 66, 0.45);
+    }
+
+    .card img {
+      width: 100%;
+      height: 190px;
+      object-fit: cover;
+      background: #172033;
+      display: block;
+    }
+
+    .card-body { padding: 18px; }
+
+    .tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--accent);
+      background: rgba(245, 185, 66, 0.14);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+      text-transform: uppercase;
+    }
+
+    .card h4 { margin: 0 0 8px; font-size: 1.15rem; }
+    .card p { margin: 0 0 14px; color: var(--muted); font-size: 0.92rem; line-height: 1.5; }
+
+    /* Enquiry Form */
+    .form-card {
+      max-width: 720px;
+      margin: 0 auto;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 26px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 14px;
+    }
+
+    .field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
+    .field label { font-size: 0.86rem; color: #cbd5e1; font-weight: 600; }
+
+    .field input, .field select, .field textarea {
+      width: 100%;
+      background: #0d1526;
+      border: 1px solid rgba(255,255,255,0.14);
+      color: #ffffff;
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      outline: none;
+    }
+
+    .field input:focus, .field select:focus, .field textarea:focus {
+      border-color: var(--accent);
+    }
+
+    .form-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 8px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 86px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #1e293b;
+      color: #ffffff;
+      border: 1px solid var(--accent);
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      display: none;
+      z-index: 200;
+    }
+
+    /* Gallery */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-top: 18px;
+    }
+
+    .gallery-grid img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: #172033;
+    }
+
+    /* Contact Cards */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+    }
+
+    .contact-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 22px;
+    }
+
+    .contact-box h4 { margin: 0 0 10px; color: var(--accent); }
+    .contact-box p { margin: 0 0 8px; color: #cbd5e1; line-height: 1.55; }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      background: #080d18;
+      padding: 28px 18px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    /* Floating WhatsApp */
+    .wa-float {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      background: #22c55e;
+      color: #ffffff;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 10px 26px rgba(34, 197, 94, 0.45);
+      z-index: 150;
+      transition: transform 0.2s ease;
+    }
+
+    .wa-float:hover { transform: scale(1.08); }
+
+    @media (max-width: 768px) {
+      nav.desktop-nav { display: none; }
+      .menu-toggle { display: flex; }
+      .hero { padding: 30px 16px 28px; }
+      .car-stage { height: 165px; }
+      .form-card { padding: 18px; }
     }
   </style>
 </head>
-<body class="font-sans antialiased selection:bg-saffron-400 selection:text-navy-950">
+<body>
 
-  <!-- ==================== STICKY GLASS NAVBAR ==================== -->
-  <header class="fixed top-0 left-0 right-0 z-50 glass-nav border-b border-white/10">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex items-center justify-between py-3">
-        <!-- Logo -->
-        <a href="#home" data-page-target="home" class="flex items-center gap-3 group">
-          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-saffron-300 to-saffron-600 flex items-center justify-center shadow-lg shadow-saffron-500/25 group-hover:scale-105 transition-transform">
-            <svg class="w-6 h-6 text-navy-950" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M3 17l6-6 4 4 8-8M14 7h7v7"/>
-            </svg>
-          </div>
-          <div>
-            <span class="block text-white font-bold text-base sm:text-lg leading-tight">Sahyadri Tours</span>
-            <span class="block text-saffron-400 text-[10px] sm:text-[11px] font-semibold uppercase tracking-widest">&amp; Travels · Akurdi, Pune</span>
-          </div>
-        </a>
-
-        <!-- Desktop Nav (Multi-Page) -->
-        <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-200">
-          <a href="#home" data-page-target="home" class="nav-link hover:text-saffron-400 transition-colors">Home</a>
-          <a href="#profile" data-page-target="profile" class="nav-link hover:text-saffron-400 transition-colors">Profile</a>
-          <a href="#contact" data-page-target="contact" class="nav-link hover:text-saffron-400 transition-colors">Contact</a>
-          <a href="#enquiry" data-page-target="enquiry" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-saffron-400 to-saffron-500 hover:from-saffron-300 hover:to-saffron-400 text-navy-950 font-bold shadow-lg shadow-saffron-500/25 transition-all hover:-translate-y-0.5">
-            Enquiry
-          </a>
-        </nav>
-
-        <!-- Mobile Menu Toggle -->
-        <button id="menuBtn" aria-label="Toggle Menu" class="md:hidden p-2.5 rounded-xl text-white hover:bg-white/10 transition-colors">
-          <svg id="iconOpen" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
-          <svg id="iconClose" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
-        </button>
-      </div>
-
-      <!-- Mobile Dropdown (Multi-Page) -->
-      <div id="mobileMenu" class="md:hidden border-t border-white/10">
-        <div class="py-4 flex flex-col gap-2 text-slate-200 font-medium">
-          <a href="#home" data-page-target="home" class="mobile-link px-3 py-2.5 rounded-lg hover:bg-white/10 hover:text-saffron-400">Home</a>
-          <a href="#profile" data-page-target="profile" class="mobile-link px-3 py-2.5 rounded-lg hover:bg-white/10 hover:text-saffron-400">Profile &amp; Fleet</a>
-          <a href="#contact" data-page-target="contact" class="mobile-link px-3 py-2.5 rounded-lg hover:bg-white/10 hover:text-saffron-400">Contact &amp; Location</a>
-          <a href="#enquiry" data-page-target="enquiry" class="mobile-link mt-2 text-center px-4 py-3 rounded-xl bg-saffron-400 text-navy-950 font-bold">Enquiry / Book Now</a>
+  <!-- Header -->
+  <header>
+    <div class="nav-wrap">
+      <div class="brand" data-page="home">
+        <div class="brand-icon">↗</div>
+        <div class="brand-text">
+          <h1>Sahyadri Tours</h1>
+          <span>&amp; Travels · Akurdi, Pune</span>
         </div>
       </div>
+
+      <nav class="desktop-nav">
+        <button class="nav-btn active" data-page="home">Home</button>
+        <button class="nav-btn" data-page="profile">Profile &amp; Fleet</button>
+        <button class="nav-btn" data-page="enquiry">Enquiry</button>
+        <button class="nav-btn" data-page="contact">Contact</button>
+      </nav>
+
+      <button class="menu-toggle" id="menuToggle" aria-label="Open menu">☰</button>
+    </div>
+
+    <div class="mobile-drawer" id="mobileDrawer">
+      <button class="nav-btn active" data-page="home">Home</button>
+      <button class="nav-btn" data-page="profile">Profile &amp; Fleet</button>
+      <button class="nav-btn" data-page="enquiry">Enquiry</button>
+      <button class="nav-btn" data-page="contact">Contact</button>
     </div>
   </header>
 
-  <!-- ==================== PAGE 1: HOME ==================== -->
-  <div id="page-home" class="page-view active-page">
-    <!-- ==================== HERO WITH ERTIGA AURA ANIMATION ==================== -->
-    <section id="home" class="hero-sky relative pt-28 sm:pt-36 overflow-hidden">
-      <!-- Floating Ambient Aura Particles Container -->
-      <div id="particlesContainer" class="absolute inset-0 overflow-hidden pointer-events-none"></div>
+  <!-- HOME PAGE -->
+  <section id="page-home" class="page-section active">
+    <div class="hero">
+      <div id="particlesContainer"></div>
+      <div class="hero-inner">
+        <div class="rating-pill">
+          <span class="rating-dot"></span>
+          <span>4.9 ★ Rated (39)</span>
+          <span>•</span>
+          <span>Akurdi, Pune</span>
+        </div>
 
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div class="grid lg:grid-cols-12 gap-10 items-center">
-          <!-- Left Hero Copy -->
-          <div class="lg:col-span-8 text-center lg:text-left reveal visible">
-            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-saffron-400/15 border border-saffron-400/30 text-saffron-300 text-xs font-bold uppercase tracking-widest mb-5">
-              <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-              <span id="heroRating">4.9</span>★ Rated (<span id="heroReviews">39</span> Reviews) · Akurdi, Pune
-            </div>
+        <h2>Safe &amp; Comfortable Rides Across <em>Maharashtra</em></h2>
+        <p class="subtitle">
+          Chauffeur-driven <strong>Maruti Suzuki Ertiga Aura</strong>, Sedans, 8-Seater MUVs &amp; Tempo Travellers for outstation trips, weddings, corporate travel &amp; Mumbai / Nashik drops.
+        </p>
 
-            <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold text-white leading-tight">
-              Safe &amp; Comfortable Rides Across <span class="text-saffron-400">Maharashtra</span>
-            </h1>
+        <div class="hero-actions">
+          <button class="btn btn-primary" data-page="enquiry">Book / Enquire Now</button>
+          <button class="btn btn-outline" data-page="profile">Explore Fleet &amp; Photos</button>
+        </div>
 
-            <p class="mt-4 text-slate-300 text-base sm:text-lg max-w-2xl mx-auto lg:mx-0">
-              Chauffeur-driven <strong class="text-white">Maruti Suzuki Ertiga Aura</strong>, Sedans, 8-Seater MUVs &amp; Tempo Travellers for outstation trips, weddings, corporate travel &amp; Mumbai/Nashik drops.
-            </p>
-
-            <div class="mt-8 flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
-              <a href="#enquiry" data-page-target="enquiry" class="inline-flex items-center justify-center gap-2 px-7 py-4 rounded-xl bg-gradient-to-r from-saffron-400 to-saffron-500 hover:from-saffron-300 hover:to-saffron-400 text-navy-950 font-bold text-base shadow-lg shadow-saffron-500/25 transition-all hover:-translate-y-0.5">
-                Book / Enquire Now
-              </a>
-              <a href="#profile" data-page-target="profile" class="inline-flex items-center justify-center gap-2 px-7 py-4 rounded-xl bg-white/10 hover:bg-white/15 border border-white/20 text-white font-semibold text-base backdrop-blur-sm transition-all">
-                Explore Fleet
-              </a>
-            </div>
+        <!-- Ertiga Aura Animated Stage -->
+        <div class="car-stage" aria-label="Animated Ertiga Aura car">
+          <div class="stage-label">Ertiga Aura • Highway Ready</div>
+          <div class="skyline"></div>
+          <div class="road">
+            <div class="road-lines"></div>
           </div>
 
-          <!-- Right Quick Trust Card -->
-          <div class="lg:col-span-4 hidden sm:block reveal visible">
-        <div class="parallax-clouds">
-          <svg class="w-1/2 h-full" viewBox="0 0 1200 120" preserveAspectRatio="none">
-            <g fill="#E2E8F0">
-              <path d="M120 75c0-18 16-32 36-32 7 0 14 2 20 5 8-16 25-26 45-26 28 0 51 20 54 46 15 2 26 13 26 27H120z" opacity="0.5"/>
-              <path d="M520 62c0-14 12-25 28-25 6 0 12 2 16 5 7-13 21-21 36-21 22 0 40 16 43 36 12 2 20 11 20 22H520z" opacity="0.4"/>
-              <path d="M880 78c0-16 14-29 32-29 6 0 12 2 17 5 8-14 22-23 39-23 24 0 44 17 47 40 13 2 22 12 22 24H880z" opacity="0.45"/>
-            </g>
-          </svg>
-          <svg class="w-1/2 h-full" viewBox="0 0 1200 120" preserveAspectRatio="none">
-            <g fill="#E2E8F0">
-              <path d="M120 75c0-18 16-32 36-32 7 0 14 2 20 5 8-16 25-26 45-26 28 0 51 20 54 46 15 2 26 13 26 27H120z" opacity="0.5"/>
-              <path d="M520 62c0-14 12-25 28-25 6 0 12 2 16 5 7-13 21-21 36-21 22 0 40 16 43 36 12 2 20 11 20 22H520z" opacity="0.4"/>
-              <path d="M880 78c0-16 14-29 32-29 6 0 12 2 17 5 8-14 22-23 39-23 24 0 44 17 47 40 13 2 22 12 22 24H880z" opacity="0.45"/>
-            </g>
-          </svg>
-        </div>
-      </div>
-
-      <!-- Sahyadri Mountain Silhouette Layer -->
-      <div class="absolute bottom-[74px] sm:bottom-[86px] left-0 w-full h-36 sm:h-44 overflow-hidden pointer-events-none">
-        <div class="parallax-hills h-full">
-          <svg class="w-1/2 h-full" viewBox="0 0 1200 200" preserveAspectRatio="none">
-            <path d="M0 200 L0 140 Q110 60 220 125 T460 110 T710 65 T950 120 T1200 95 L1200 200 Z" fill="#0F2544"/>
-            <path d="M0 200 L0 160 Q180 95 340 145 T680 120 T1020 135 T1200 115 L1200 200 Z" fill="#142E54" opacity="0.85"/>
-          </svg>
-          <svg class="w-1/2 h-full" viewBox="0 0 1200 200" preserveAspectRatio="none">
-            <path d="M0 200 L0 140 Q110 60 220 125 T460 110 T710 65 T950 120 T1200 95 L1200 200 Z" fill="#0F2544"/>
-            <path d="M0 200 L0 160 Q180 95 340 145 T680 120 T1020 135 T1200 115 L1200 200 Z" fill="#142E54" opacity="0.85"/>
-          </svg>
-        </div>
-      </div>
-
-      <!-- Pune / Mumbai City Silhouette Layer -->
-      <div class="absolute bottom-[74px] sm:bottom-[86px] left-0 w-full h-24 overflow-hidden pointer-events-none">
-        <div class="parallax-city h-full">
-          <svg class="w-1/2 h-full" viewBox="0 0 1200 120" preserveAspectRatio="none">
-            <g fill="#0A192F">
-              <rect x="40" y="55" width="38" height="65"/><rect x="82" y="38" width="28" height="82"/>
-              <rect x="140" y="68" width="44" height="52"/><rect x="260" y="45" width="32" height="75"/>
-              <rect x="300" y="62" width="50" height="58"/><rect x="470" y="30" width="36" height="90"/>
-              <rect x="515" y="58" width="46" height="62"/><rect x="690" y="48" width="30" height="72"/>
-              <rect x="760" y="65" width="58" height="55"/><rect x="920" y="35" width="40" height="85"/>
-              <rect x="1030" y="60" width="52" height="60"/><rect x="1120" y="42" width="34" height="78"/>
-            </g>
-            <!-- Tiny warm building windows -->
-            <g fill="#FBBF24" opacity="0.45">
-              <rect x="50" y="65" width="5" height="6"/><rect x="90" y="48" width="5" height="6"/>
-              <rect x="270" y="58" width="5" height="6"/><rect x="482" y="45" width="5" height="6"/>
-              <rect x="932" y="50" width="5" height="6"/><rect x="1132" y="56" width="5" height="6"/>
-            </g>
-          </svg>
-          <svg class="w-1/2 h-full" viewBox="0 0 1200 120" preserveAspectRatio="none">
-            <g fill="#0A192F">
-              <rect x="40" y="55" width="38" height="65"/><rect x="82" y="38" width="28" height="82"/>
-              <rect x="140" y="68" width="44" height="52"/><rect x="260" y="45" width="32" height="75"/>
-              <rect x="300" y="62" width="50" height="58"/><rect x="470" y="30" width="36" height="90"/>
-              <rect x="515" y="58" width="46" height="62"/><rect x="690" y="48" width="30" height="72"/>
-              <rect x="760" y="65" width="58" height="55"/><rect x="920" y="35" width="40" height="85"/>
-              <rect x="1030" y="60" width="52" height="60"/><rect x="1120" y="42" width="34" height="78"/>
-            </g>
-          </svg>
-        </div>
-      </div>
-
-      <!-- Highway Road Surface -->
-      <div class="absolute bottom-0 left-0 w-full h-[76px] sm:h-[88px] bg-gradient-to-b from-slate-800 via-slate-900 to-navy-950 border-t-2 border-saffron-400/50 overflow-hidden">
-        <!-- Moving dashed center line -->
-        <div class="road-dashes h-1.5 absolute top-1/2 -translate-y-1/2 left-0 opacity-90"></div>
-      </div>
-
-      <!-- ==================== ANIMATED MARUTI SUZUKI ERTIGA AURA ==================== -->
-      <div class="absolute bottom-[36px] sm:bottom-[42px] left-1/2 -translate-x-1/2 w-[310px] sm:w-[440px] lg:w-[500px] z-20">
-        <!-- Underglow Aura Light -->
-        <div class="ertiga-underglow absolute bottom-[-6px] left-1/2 -translate-x-1/2 w-[88%] h-7 rounded-full"></div>
-
-        <!-- Car SVG with Suspension Bounce -->
-        <div class="ertiga-body-bounce relative">
-          <svg viewBox="0 0 600 220" class="w-full h-auto drop-shadow-[0_12px_22px_rgba(0,0,0,0.65)]" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-              <!-- Metallic Pearl Body Gradient -->
-              <linearGradient id="ertigaPaint" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stop-color="#F8FAFC"/>
-                <stop offset="45%" stop-color="#E2E8F0"/>
-                <stop offset="100%" stop-color="#94A3B8"/>
-              </linearGradient>
-              <!-- Tinted Window Glass -->
-              <linearGradient id="glassGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-                <stop offset="0%" stop-color="#0F172A"/>
-                <stop offset="100%" stop-color="#1E3A5F"/>
-              </linearGradient>
-              <!-- Headlight Light Cone -->
-              <linearGradient id="headlightCone" x1="0%" y1="50%" x2="100%" y2="50%">
-                <stop offset="0%" stop-color="rgba(254,240,138,0.85)"/>
-                <stop offset="100%" stop-color="rgba(254,240,138,0)"/>
-              </linearGradient>
-            </defs>
-
-            <!-- Glowing LED Headlight Beam -->
-            <polygon points="528,118 600,82 600,168 528,136" fill="url(#headlightCone)" class="headlight-beam"/>
-
-            <!-- Red Taillight Glow -->
-            <ellipse cx="64" cy="112" rx="14" ry="8" fill="#EF4444" opacity="0.55"/>
-
-            <!-- Ertiga MPV Main Body Silhouette -->
-            <path d="M72 152
-                     L64 132
-                     Q64 106 86 96
-                     L118 62
-                     Q138 46 184 44
-                     L348 44
-                     Q392 46 436 86
-                     L512 96
-                     Q536 102 538 128
-                     L536 150
-                     Q534 158 518 158
-                     L86 158
-                     Q74 158 72 152 Z"
-                  fill="url(#ertigaPaint)" stroke="#CBD5E1" stroke-width="1.5"/>
-
-            <!-- Saffron Aura Accent Pinstripe -->
-            <path d="M98 118 Q280 112 490 120" stroke="#F59E0B" stroke-width="3.2" fill="none" stroke-linecap="round"/>
-
-            <!-- Windows (3-Row MPV Greenhouse) -->
-            <path d="M128 66 Q142 54 184 53 L236 53 L236 92 L106 92 Z" fill="url(#glassGrad)"/>
-            <path d="M248 53 L334 53 L334 92 L248 92 Z" fill="url(#glassGrad)"/>
-            <path d="M346 53 L386 55 Q410 64 426 92 L346 92 Z" fill="url(#glassGrad)"/>
-
-            <!-- Window Subtle Shine -->
-            <path d="M150 56 L178 56 L152 88 L134 88 Z" fill="white" opacity="0.16"/>
-            <path d="M268 56 L292 56 L272 88 L254 88 Z" fill="white" opacity="0.14"/>
-
-            <!-- Door Handles -->
-            <rect x="260" y="102" width="18" height="4.5" rx="2" fill="#475569"/>
-            <rect x="358" y="102" width="18" height="4.5" rx="2" fill="#475569"/>
-
-            <!-- Side Mirror -->
-            <path d="M408 92 Q420 82 428 94 L424 101 L406 98 Z" fill="#1E293B"/>
-
-            <!-- Roof Rails -->
-            <path d="M148 44 Q250 38 352 44" stroke="#64748B" stroke-width="4" fill="none" stroke-linecap="round"/>
-
-            <!-- LED Headlight Unit -->
-            <path d="M494 104 L528 112 L528 128 L498 122 Z" fill="#FEF08A" stroke="#F59E0B" stroke-width="1"/>
-            <!-- LED Taillight Unit -->
-            <path d="M68 98 L92 100 L88 122 L66 118 Z" fill="#EF4444"/>
-
-            <!-- Rear Wheel Arch -->
-            <circle cx="156" cy="158" r="37" fill="#0F172A"/>
-            <!-- Front Wheel Arch -->
-            <circle cx="446" cy="158" r="37" fill="#0F172A"/>
-
-            <!-- Rotating Rear Alloy Wheel -->
-            <g transform="translate(156,158)">
-              <g class="wheel-spin">
-                <circle r="31" fill="#1E293B" stroke="#475569" stroke-width="5"/>
-                <circle r="20" fill="#CBD5E1"/>
-                <circle r="7" fill="#0F172A"/>
-                <rect x="-2.5" y="-20" width="5" height="40" rx="2" fill="#0F172A"/>
-                <rect x="-20" y="-2.5" width="40" height="5" rx="2" fill="#0F172A"/>
-                <rect x="-2.5" y="-20" width="5" height="40" rx="2" fill="#0F172A" transform="rotate(45)"/>
-                <rect x="-2.5" y="-20" width="5" height="40" rx="2" fill="#0F172A" transform="rotate(-45)"/>
+          <div class="ertiga-wrap">
+            <div class="ertiga-aura"></div>
+            <div class="headlight-beam"></div>
+            <svg viewBox="0 0 320 120" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+              <!-- Car Body -->
+              <path d="M22,82 L30,44 C34,34 45,28 60,28 L188,28 C210,28 228,44 242,56 L292,62 C302,64 308,72 308,82 L308,90 C308,95 304,98 298,98 L26,98 C20,98 18,92 22,82 Z" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+              <!-- Windows -->
+              <path d="M46,38 L95,38 L95,58 L38,58 Z" fill="#0f172a"/>
+              <path d="M104,38 L162,38 L162,58 L104,58 Z" fill="#0f172a"/>
+              <path d="M170,38 L194,38 L224,58 L170,58 Z" fill="#0f172a"/>
+              <!-- Gold Accent Stripe -->
+              <rect x="26" y="72" width="276" height="4" rx="2" fill="#f5b942"/>
+              <!-- Tail & Headlights -->
+              <rect x="20" y="64" width="14" height="10" rx="2" fill="#ef4444"/>
+              <polygon points="288,65 306,68 304,78 286,76" fill="#fef08a"/>
+              <!-- Rear Wheel -->
+              <g transform="translate(80,96)">
+                <g class="wheel">
+                  <circle r="19" fill="#0b1120" stroke="#94a3b8" stroke-width="3"/>
+                  <circle r="9" fill="#cbd5e1"/>
+                  <line x1="-15" y1="0" x2="15" y2="0" stroke="#334155" stroke-width="2"/>
+                  <line x1="0" y1="-15" x2="0" y2="15" stroke="#334155" stroke-width="2"/>
+                </g>
               </g>
-            </g>
-
-            <!-- Rotating Front Alloy Wheel -->
-            <g transform="translate(446,158)">
-              <g class="wheel-spin">
-                <circle r="31" fill="#1E293B" stroke="#475569" stroke-width="5"/>
-                <circle r="20" fill="#CBD5E1"/>
-                <circle r="7" fill="#0F172A"/>
-                <rect x="-2.5" y="-20" width="5" height="40" rx="2" fill="#0F172A"/>
-                <rect x="-20" y="-2.5" width="40" height="5" rx="2" fill="#0F172A"/>
-                <rect x="-2.5" y="-20" width="5" height="40" rx="2" fill="#0F172A" transform="rotate(45)"/>
-                <rect x="-2.5" y="-20" width="5" height="40" rx="2" fill="#0F172A" transform="rotate(-45)"/>
-              </g>
-            </g>
-          </svg>
-        </div>
-      </div>
-
-      <!-- Subtle label pill on highway -->
-      <div class="hidden sm:flex items-center gap-2 absolute bottom-4 left-6 z-20 px-3.5 py-1.5 rounded-full bg-navy-950/80 border border-saffron-400/30 text-[11px] font-semibold text-saffron-300 backdrop-blur-md">
-        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-        Live Route: Akurdi · Pune ↔ Mumbai · Nashik
-      </div>
-    </div>
-  </section>
-
-    <!-- Quick Page Cards on Home -->
-    <section class="py-16 bg-navy-950 border-t border-white/10">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="grid md:grid-cols-3 gap-6">
-          <a href="#profile" data-page-target="profile" class="tilt-card rounded-2xl bg-navy-900/90 border border-white/10 p-6 block">
-            <span class="text-xs font-bold uppercase tracking-widest text-saffron-400">About Us</span>
-            <h3 class="text-xl font-bold text-white mt-2">Business Profile &amp; Fleet →</h3>
-            <p class="text-slate-400 text-sm mt-2">View our 4.9★ rating, services, Ertiga Aura, SUV, Sedan &amp; Tempo Traveller options.</p>
-          </a>
-          <a href="#enquiry" data-page-target="enquiry" class="tilt-card rounded-2xl bg-navy-900/90 border border-saffron-400/40 p-6 block">
-            <span class="text-xs font-bold uppercase tracking-widest text-emerald-400">Instant Quote</span>
-            <h3 class="text-xl font-bold text-white mt-2">Online Enquiry Form →</h3>
-            <p class="text-slate-400 text-sm mt-2">Send your trip dates, route &amp; vehicle choice directly to our WhatsApp.</p>
-          </a>
-          <a href="#contact" data-page-target="contact" class="tilt-card rounded-2xl bg-navy-900/90 border border-white/10 p-6 block">
-            <span class="text-xs font-bold uppercase tracking-widest text-sky-300">Akurdi, Pune</span>
-            <h3 class="text-xl font-bold text-white mt-2">Call &amp; Visit Us →</h3>
-            <p class="text-slate-400 text-sm mt-2">Direct call (+91 77208 35222), WhatsApp (+91 70285 60428) &amp; full office address.</p>
-          </a>
-        </div>
-      </div>
-    </section>
-  </div>
-
-  <!-- ==================== PAGE 2: PROFILE ==================== -->
-  <div id="page-profile" class="page-view pt-20">
-    <!-- Business Profile Overview -->
-    <section class="py-16 bg-gradient-to-b from-navy-900 to-navy-950">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="rounded-3xl bg-white/5 border border-white/15 p-6 sm:p-10 backdrop-blur-md">
-          <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-6">
-            <div>
-              <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-saffron-400/15 text-saffron-300 text-xs font-bold uppercase tracking-widest">Verified Travel Profile</span>
-              <h1 class="font-serif text-3xl sm:text-5xl font-bold text-white mt-3">Sahyadri Tours and Travels</h1>
-              <p class="text-slate-300 mt-3 max-w-2xl text-sm sm:text-base leading-relaxed">
-                Trusted car rental and outstation travel operator based in <strong class="text-white">Akurdi, Pune</strong>. We specialize in chauffeur-driven <strong class="text-saffron-300">Maruti Suzuki Ertiga</strong>, weddings, corporate travel, group tours &amp; Mumbai/Nashik highway drops.
-              </p>
-            </div>
-            <div class="grid grid-cols-2 gap-3 shrink-0">
-              <div class="rounded-2xl bg-navy-950/90 border border-white/10 p-4 text-center">
-                <p class="text-2xl font-extrabold text-saffron-400">4.9★</p>
-                <p class="text-xs text-slate-400 mt-0.5">39 Ratings</p>
-              </div>
-              <div class="rounded-2xl bg-navy-950/90 border border-white/10 p-4 text-center">
-                <p class="text-2xl font-extrabold text-emerald-400">2025</p>
-                <p class="text-xs text-slate-400 mt-0.5">Established</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-  <!-- ==================== SERVICES SECTION ==================== -->
-  <section id="services" class="py-20 bg-navy-950 border-t border-white/10">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="text-center max-w-2xl mx-auto mb-14 reveal">
-        <span class="text-saffron-400 font-bold text-xs uppercase tracking-widest">What We Offer</span>
-        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-white mt-2">Our Travel Services</h2>
-        <p class="text-slate-400 mt-3 text-sm sm:text-base">Tailored, chauffeur-driven rentals from Akurdi, Pune for families, weddings, corporates &amp; group tours.</p>
-      </div>
-
-      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 reveal">
-        <div class="tilt-card rounded-2xl bg-navy-900/90 border border-white/10 p-6">
-          <div class="w-12 h-12 rounded-xl bg-saffron-500/15 text-saffron-400 flex items-center justify-center mb-4">
-            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"/></svg>
-          </div>
-          <h3 class="text-lg font-bold text-white">Outstation Rentals</h3>
-          <p class="text-slate-400 text-sm mt-2">One-way &amp; round trips across Maharashtra including Mumbai, Nashik, Shirdi, Mahabaleshwar &amp; Konkan.</p>
-        </div>
-
-        <div class="tilt-card rounded-2xl bg-navy-900/90 border border-white/10 p-6">
-          <div class="w-12 h-12 rounded-xl bg-sky-500/15 text-sky-300 flex items-center justify-center mb-4">
-            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v13m0-13V6a2 2 0 112 2h-2zm0 0V5.5A2.5 2.5 0 109.5 8H12zm-7 4h14M5 12a2 2 0 110-4h14a2 2 0 110 4M5 12v7a2 2 0 002 2h10a2 2 0 002-2v-7"/></svg>
-          </div>
-          <h3 class="text-lg font-bold text-white">Wedding Transportation</h3>
-          <p class="text-slate-400 text-sm mt-2">Dedicated Ertiga, SUV &amp; Tempo Traveller fleets for smooth, punctual guest pickups during weddings &amp; events.</p>
-        </div>
-
-        <div class="tilt-card rounded-2xl bg-navy-900/90 border border-white/10 p-6">
-          <div class="w-12 h-12 rounded-xl bg-saffron-500/15 text-saffron-400 flex items-center justify-center mb-4">
-            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
-          </div>
-          <h3 class="text-lg font-bold text-white">Corporate Travel</h3>
-          <p class="text-slate-400 text-sm mt-2">Professional chauffeur-driven cabs for PCMC industrial visits, client pickups &amp; executive airport transfers.</p>
-        </div>
-
-        <div class="tilt-card rounded-2xl bg-navy-900/90 border border-white/10 p-6">
-          <div class="w-12 h-12 rounded-xl bg-sky-500/15 text-sky-300 flex items-center justify-center mb-4">
-            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
-          </div>
-          <h3 class="text-lg font-bold text-white">Group Travel &amp; Vans</h3>
-          <p class="text-slate-400 text-sm mt-2">Spacious Tempo Travellers &amp; group vans for pilgrimages, picnics &amp; family weekend getaways.</p>
-        </div>
-
-        <div class="tilt-card rounded-2xl bg-navy-900/90 border border-white/10 p-6">
-          <div class="w-12 h-12 rounded-xl bg-saffron-500/15 text-saffron-400 flex items-center justify-center mb-4">
-            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/></svg>
-          </div>
-          <h3 class="text-lg font-bold text-white">Mumbai &amp; Nashik Routes</h3>
-          <p class="text-slate-400 text-sm mt-2">Door-to-door transfers to Mumbai Airport (CSMIA), Navi Mumbai &amp; Nashik with experienced highway drivers.</p>
-        </div>
-
-        <div class="tilt-card rounded-2xl bg-navy-900/90 border border-white/10 p-6">
-          <div class="w-12 h-12 rounded-xl bg-sky-500/15 text-sky-300 flex items-center justify-center mb-4">
-            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
-          </div>
-          <h3 class="text-lg font-bold text-white">Rentals With Driver</h3>
-          <p class="text-slate-400 text-sm mt-2">Sit back and relax in sanitized, AC vehicles operated by polite, route-savvy drivers.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ==================== INTERACTIVE FLEET FILTER ==================== -->
-  <section id="fleet" class="py-20 bg-navy-900 border-t border-white/10">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="text-center max-w-2xl mx-auto mb-10 reveal">
-        <span class="text-saffron-400 font-bold text-xs uppercase tracking-widest">Choose Your Ride</span>
-        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-white mt-2">Our Fleet</h2>
-        <p class="text-slate-400 mt-3 text-sm sm:text-base">Filter by vehicle category to find the best match for your journey.</p>
-      </div>
-
-      <!-- Filter Tabs -->
-      <div class="flex flex-wrap justify-center gap-2.5 mb-12 reveal" id="fleetFilters">
-        <button data-filter="all" class="filter-btn px-5 py-2.5 rounded-xl text-sm font-bold bg-saffron-400 text-navy-950 shadow-lg shadow-saffron-500/20 transition-all">All</button>
-        <button data-filter="ertiga" class="filter-btn px-5 py-2.5 rounded-xl text-sm font-semibold bg-white/10 text-slate-200 hover:bg-white/20 transition-all">7-Seater Ertiga</button>
-        <button data-filter="sedan" class="filter-btn px-5 py-2.5 rounded-xl text-sm font-semibold bg-white/10 text-slate-200 hover:bg-white/20 transition-all">Sedan</button>
-        <button data-filter="suv" class="filter-btn px-5 py-2.5 rounded-xl text-sm font-semibold bg-white/10 text-slate-200 hover:bg-white/20 transition-all">SUV / MUV</button>
-        <button data-filter="van" class="filter-btn px-5 py-2.5 rounded-xl text-sm font-semibold bg-white/10 text-slate-200 hover:bg-white/20 transition-all">Tempo Traveller / Van</button>
-      </div>
-
-      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 reveal">
-        <!-- Ertiga Aura -->
-        <div class="fleet-card tilt-card rounded-2xl bg-navy-950 border border-saffron-400/40 overflow-hidden" data-cat="ertiga">
-          <div class="h-44 bg-gradient-to-br from-saffron-500/25 via-navy-800 to-navy-950 relative overflow-hidden">
-            <img src="https://content.jdmagicbox.com/v2/comp/pune/h2/020pxx20.xx20.240330141150.n5h2/catalogue/sahyadri-tours-and-travels-akurdi-pune-car-rental-b491afmh56-250.jpg?w=1080&q=75" alt="Sahyadri Tours and Travels Maruti Suzuki Ertiga" class="w-full h-full object-cover transition-transform duration-500 hover:scale-105" onerror="this.onerror=null;this.src='https://placehold.co/600x400/10223F/FBBF24?text=Ertiga+Aura';" />
-            <div class="absolute inset-0 bg-gradient-to-t from-navy-950/90 via-navy-950/20 to-transparent"></div>
-            <span class="absolute top-3 right-3 px-2.5 py-0.5 rounded-full bg-saffron-400 text-navy-950 text-[10px] font-extrabold uppercase">Star Fleet</span>
-            <div class="absolute bottom-3 left-4">
-              <p class="text-saffron-300 font-bold text-base leading-tight">Ertiga Aura</p>
-              <p class="text-[11px] text-slate-200">6+1 Seats · Dual AC</p>
-            </div>
-          </div>
-          <div class="p-5">
-            <h3 class="text-lg font-bold text-white">Maruti Suzuki Ertiga</h3>
-            <p class="text-slate-400 text-xs mt-2 leading-relaxed">Our signature 7-seater MPV for smooth family trips, Mumbai airport runs &amp; Nashik outstation rides.</p>
-            <a href="#enquiry" data-vehicle="Maruti Suzuki Ertiga (7-Seater)" class="pick-vehicle mt-4 inline-flex text-sm font-bold text-saffron-400 hover:text-saffron-300">Book Ertiga →</a>
-          </div>
-        </div>
-
-        <!-- Sedan -->
-        <div class="fleet-card tilt-card rounded-2xl bg-navy-950 border border-white/10 overflow-hidden" data-cat="sedan">
-          <div class="h-44 bg-gradient-to-br from-sky-500/20 via-navy-800 to-navy-950 relative overflow-hidden">
-            <img src="https://content.jdmagicbox.com/v2/comp/pune/h2/020pxx20.xx20.240330141150.n5h2/catalogue/sahyadri-tours-and-travels-akurdi-pune-car-rental-58x1jo6sra-250.jpg?w=1080&q=75" alt="Sahyadri Tours and Travels AC Sedan" class="w-full h-full object-cover transition-transform duration-500 hover:scale-105" onerror="this.onerror=null;this.src='https://placehold.co/600x400/10223F/38BDF8?text=AC+Sedan';" />
-            <div class="absolute inset-0 bg-gradient-to-t from-navy-950/90 via-navy-950/20 to-transparent"></div>
-            <div class="absolute bottom-3 left-4">
-              <p class="text-sky-300 font-bold text-base leading-tight">AC Sedan</p>
-              <p class="text-[11px] text-slate-200">4+1 Seats · Comfort</p>
-            </div>
-          </div>
-          <div class="p-5">
-            <h3 class="text-lg font-bold text-white">Executive Sedan</h3>
-            <p class="text-slate-400 text-xs mt-2 leading-relaxed">Economical and comfortable for solo corporate travel, couples &amp; quick intercity drops.</p>
-            <a href="#enquiry" data-vehicle="Sedan" class="pick-vehicle mt-4 inline-flex text-sm font-bold text-saffron-400 hover:text-saffron-300">Book Sedan →</a>
-          </div>
-        </div>
-
-        <!-- SUV / MUV -->
-        <div class="fleet-card tilt-card rounded-2xl bg-navy-950 border border-white/10 overflow-hidden" data-cat="suv">
-          <div class="h-44 bg-gradient-to-br from-amber-500/20 via-navy-800 to-navy-950 relative overflow-hidden">
-            <img src="https://content.jdmagicbox.com/v2/comp/pune/h2/020pxx20.xx20.240330141150.n5h2/catalogue/sahyadri-tours-and-travels-akurdi-pune-car-rental-lvnr1e80mi-250.jpg?w=1080&q=75" alt="Sahyadri Tours and Travels SUV and MUV" class="w-full h-full object-cover transition-transform duration-500 hover:scale-105" onerror="this.onerror=null;this.src='https://placehold.co/600x400/10223F/FBBF24?text=SUV+%2F+MUV';" />
-            <div class="absolute inset-0 bg-gradient-to-t from-navy-950/90 via-navy-950/20 to-transparent"></div>
-            <div class="absolute bottom-3 left-4">
-              <p class="text-saffron-300 font-bold text-base leading-tight">SUV / MUV</p>
-              <p class="text-[11px] text-slate-200">7–8 Seats · Spacious</p>
-            </div>
-          </div>
-          <div class="p-5">
-            <h3 class="text-lg font-bold text-white">8-Seater MUV / SUV</h3>
-            <p class="text-slate-400 text-xs mt-2 leading-relaxed">Generous legroom &amp; luggage space for weddings, ghat roads &amp; long highway drives.</p>
-            <a href="#enquiry" data-vehicle="SUV / 8-Seater MUV" class="pick-vehicle mt-4 inline-flex text-sm font-bold text-saffron-400 hover:text-saffron-300">Book SUV/MUV →</a>
-          </div>
-        </div>
-
-        <!-- Tempo Traveller -->
-        <div class="fleet-card tilt-card rounded-2xl bg-navy-950 border border-white/10 overflow-hidden" data-cat="van">
-          <div class="h-44 bg-gradient-to-br from-emerald-500/20 via-navy-800 to-navy-950 relative overflow-hidden">
-            <img src="https://content.jdmagicbox.com/v2/comp/pune/h2/020pxx20.xx20.240330141150.n5h2/catalogue/sahyadri-tours-and-travels-akurdi-pune-car-rental-nbrm2pyxwn-250.jpg?w=1080&q=75" alt="Sahyadri Tours and Travels Tempo Traveller" class="w-full h-full object-cover transition-transform duration-500 hover:scale-105" onerror="this.onerror=null;this.src='https://placehold.co/600x400/10223F/34D399?text=Tempo+Traveller';" />
-            <div class="absolute inset-0 bg-gradient-to-t from-navy-950/90 via-navy-950/20 to-transparent"></div>
-            <div class="absolute bottom-3 left-4">
-              <p class="text-emerald-300 font-bold text-base leading-tight">Group Van</p>
-              <p class="text-[11px] text-slate-200">Group Tours · AC</p>
-            </div>
-          </div>
-          <div class="p-5">
-            <h3 class="text-lg font-bold text-white">Tempo Traveller / Van</h3>
-            <p class="text-slate-400 text-xs mt-2 leading-relaxed">Ideal for large families, corporate outings, pilgrimages &amp; wedding guest transport.</p>
-            <a href="#enquiry" data-vehicle="Tempo Traveller / Van" class="pick-vehicle mt-4 inline-flex text-sm font-bold text-saffron-400 hover:text-saffron-300">Book Van →</a>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ==================== PROFILE PHOTO GALLERY ==================== -->
-  <section id="gallery" class="py-16 bg-navy-950 border-t border-white/10">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="text-center max-w-2xl mx-auto mb-10 reveal">
-        <span class="text-saffron-400 font-bold text-xs uppercase tracking-widest">Real Vehicles &amp; Trips</span>
-        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-white mt-2">From Our Profile Gallery</h2>
-        <p class="text-slate-400 mt-3 text-sm sm:text-base">Actual photos shared by Sahyadri Tours and Travels on Justdial.</p>
-      </div>
-
-      <div class="grid grid-cols-2 md:grid-cols-3 gap-4 sm:gap-6 reveal">
-        <div class="group rounded-2xl overflow-hidden border border-white/10 bg-navy-900 aspect-[4/3] relative">
-          <img src="https://content.jdmagicbox.com/v2/comp/pune/h2/020pxx20.xx20.240330141150.n5h2/catalogue/sahyadri-tours-and-travels-akurdi-pune-car-rental-b491afmh56-250.jpg?w=1200&q=75" alt="Sahyadri Tours and Travels Featured Vehicle" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" onerror="this.onerror=null;this.src='https://placehold.co/600x450/10223F/FBBF24?text=Featured+Vehicle';" />
-          <div class="absolute inset-x-0 bottom-0 p-3 bg-gradient-to-t from-navy-950/90 to-transparent text-xs font-semibold text-white">Featured Fleet</div>
-        </div>
-        <div class="group rounded-2xl overflow-hidden border border-white/10 bg-navy-900 aspect-[4/3] relative">
-          <img src="https://content.jdmagicbox.com/v2/comp/pune/h2/020pxx20.xx20.240330141150.n5h2/catalogue/sahyadri-tours-and-travels-akurdi-pune-car-rental-lvnr1e80mi-250.jpg?w=1200&q=75" alt="Latest Car Photo" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" onerror="this.onerror=null;this.src='https://placehold.co/600x450/10223F/FBBF24?text=Latest+Photo';" />
-          <div class="absolute inset-x-0 bottom-0 p-3 bg-gradient-to-t from-navy-950/90 to-transparent text-xs font-semibold text-white">Latest Addition</div>
-        </div>
-        <div class="group rounded-2xl overflow-hidden border border-white/10 bg-navy-900 aspect-[4/3] relative">
-          <img src="https://content.jdmagicbox.com/v2/comp/pune/h2/020pxx20.xx20.240330141150.n5h2/catalogue/sahyadri-tours-and-travels-akurdi-pune-car-rental-58x1jo6sra-250.jpg?w=1200&q=75" alt="Outstation Car" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" onerror="this.onerror=null;this.src='https://placehold.co/600x450/10223F/FBBF24?text=Outstation+Car';" />
-          <div class="absolute inset-x-0 bottom-0 p-3 bg-gradient-to-t from-navy-950/90 to-transparent text-xs font-semibold text-white">Outstation Ready</div>
-        </div>
-        <div class="group rounded-2xl overflow-hidden border border-white/10 bg-navy-900 aspect-[4/3] relative">
-          <img src="https://content.jdmagicbox.com/v2/comp/pune/h2/020pxx20.xx20.240330141150.n5h2/catalogue/sahyadri-tours-and-travels-akurdi-pune-car-rental-nbrm2pyxwn-250.jpg?w=1200&q=75" alt="Tempo Traveller Group Van" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" onerror="this.onerror=null;this.src='https://placehold.co/600x450/10223F/FBBF24?text=Tempo+Traveller';" />
-          <div class="absolute inset-x-0 bottom-0 p-3 bg-gradient-to-t from-navy-950/90 to-transparent text-xs font-semibold text-white">Tempo Traveller</div>
-        </div>
-        <div class="group rounded-2xl overflow-hidden border border-white/10 bg-navy-900 aspect-[4/3] relative">
-          <img src="https://content.jdmagicbox.com/v2/comp/pune/h2/020pxx20.xx20.240330141150.n5h2/catalogue/sahyadri-tours-and-travels-akurdi-pune-car-rental-7256fyafry-250.jpg?w=1200&q=75" alt="Owner Photo" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" onerror="this.onerror=null;this.src='https://placehold.co/600x450/10223F/FBBF24?text=By+Owner';" />
-          <div class="absolute inset-x-0 bottom-0 p-3 bg-gradient-to-t from-navy-950/90 to-transparent text-xs font-semibold text-white">By Owner</div>
-        </div>
-        <div class="group rounded-2xl overflow-hidden border border-white/10 bg-navy-900 aspect-[4/3] relative">
-          <img src="https://content.jdmagicbox.com/v2/comp/pune/h2/020pxx20.xx20.240330141150.n5h2/catalogue/sahyadri-tours-and-travels-akurdi-pune-car-rental-ig6j2rxdlp-250.jpg?w=1200&q=75" alt="Customer Review Photo" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" onerror="this.onerror=null;this.src='https://placehold.co/600x450/10223F/FBBF24?text=Customer+Review';" />
-          <div class="absolute inset-x-0 bottom-0 p-3 bg-gradient-to-t from-navy-950/90 to-transparent text-xs font-semibold text-white">Customer Review</div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ==================== POPULAR ROUTES ==================== -->
-  <section id="routes" class="py-16 bg-navy-950 border-t border-white/10">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
-      <div class="grid md:grid-cols-3 gap-6">
-        <div class="rounded-2xl bg-white/5 border border-white/10 p-6 hover:border-saffron-400/40 transition-colors">
-          <span class="text-xs font-bold uppercase tracking-wider text-saffron-400">Expressway</span>
-          <h3 class="text-xl font-bold text-white mt-1">Pune ↔ Mumbai</h3>
-          <p class="text-slate-400 text-sm mt-2">Airport drops, Navi Mumbai &amp; business rides with timely pickups from Akurdi &amp; PCMC.</p>
-        </div>
-        <div class="rounded-2xl bg-white/5 border border-white/10 p-6 hover:border-saffron-400/40 transition-colors">
-          <span class="text-xs font-bold uppercase tracking-wider text-saffron-400">Highway Route</span>
-          <h3 class="text-xl font-bold text-white mt-1">Pune ↔ Nashik</h3>
-          <p class="text-slate-400 text-sm mt-2">Comfortable family &amp; pilgrimage trips to Nashik, Trimbakeshwar &amp; Shirdi.</p>
-        </div>
-        <div class="rounded-2xl bg-white/5 border border-white/10 p-6 hover:border-saffron-400/40 transition-colors">
-          <span class="text-xs font-bold uppercase tracking-wider text-saffron-400">All Maharashtra</span>
-          <h3 class="text-xl font-bold text-white mt-1">Custom Outstation</h3>
-          <p class="text-slate-400 text-sm mt-2">Lonavala, Mahabaleshwar, Kolhapur, Konkan &amp; weekend escapes at your schedule.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-  </div>
-
-  <!-- ==================== PAGE 3: ENQUIRY ==================== -->
-  <div id="page-enquiry" class="page-view pt-20">
-  <!-- ==================== ENQUIRY FORM ==================== -->
-  <section id="enquiry" class="py-20 bg-navy-900 border-t border-white/10">
-    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="rounded-3xl bg-navy-950 border border-white/15 shadow-2xl overflow-hidden reveal">
-        <div class="bg-gradient-to-r from-navy-800 to-navy-900 px-6 sm:px-10 py-8 border-b border-white/10">
-          <span class="text-saffron-400 font-bold text-xs uppercase tracking-widest">Fast Booking</span>
-          <h2 class="font-serif text-3xl font-bold text-white mt-1">Enquire / Get a Quote</h2>
-          <p class="text-slate-400 text-sm mt-2">Fill in your trip details and send instantly via WhatsApp or copy your enquiry.</p>
-        </div>
-
-        <form id="enquiryForm" class="p-6 sm:p-10 space-y-5">
-          <div class="grid sm:grid-cols-2 gap-5">
-            <div>
-              <label for="fullName" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5">Full Name *</label>
-              <input required id="fullName" type="text" placeholder="Your full name" class="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/15 text-white placeholder-slate-500 focus:border-saffron-400 outline-none text-sm" />
-            </div>
-            <div>
-              <label for="phone" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5">Phone Number *</label>
-              <input required id="phone" type="tel" placeholder="e.g. 98XXXXXXXX" class="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/15 text-white placeholder-slate-500 focus:border-saffron-400 outline-none text-sm" />
-            </div>
-          </div>
-
-          <div class="grid sm:grid-cols-2 gap-5">
-            <div>
-              <label for="tripType" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5">Trip Type</label>
-              <select id="tripType" class="w-full px-4 py-3 rounded-xl bg-navy-900 border border-white/15 text-white focus:border-saffron-400 outline-none text-sm">
-                <option value="Outstation Round Trip">Outstation Round Trip</option>
-                <option value="One-Way Drop">One-Way Drop</option>
-                <option value="Wedding / Event">Wedding / Event</option>
-                <option value="Corporate Travel">Corporate Travel</option>
-                <option value="Group Travel">Group Travel</option>
-              </select>
-            </div>
-            <div>
-              <label for="vehicleType" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5">Vehicle Choice</label>
-              <select id="vehicleType" class="w-full px-4 py-3 rounded-xl bg-navy-900 border border-white/15 text-white focus:border-saffron-400 outline-none text-sm">
-                <option value="Maruti Suzuki Ertiga (7-Seater)" selected>Maruti Suzuki Ertiga (7-Seater)</option>
-                <option value="Sedan">Sedan</option>
-                <option value="SUV / 8-Seater MUV">SUV / 8-Seater MUV</option>
-                <option value="Tempo Traveller / Van">Tempo Traveller / Van</option>
-              </select>
-            </div>
-          </div>
-
-          <div class="grid sm:grid-cols-3 gap-5">
-            <div>
-              <label for="pickup" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5">Pickup Location *</label>
-              <input required id="pickup" type="text" placeholder="Akurdi / Pune" class="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/15 text-white placeholder-slate-500 focus:border-saffron-400 outline-none text-sm" />
-            </div>
-            <div>
-              <label for="destination" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5">Destination *</label>
-              <input required id="destination" type="text" placeholder="Mumbai / Nashik" class="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/15 text-white placeholder-slate-500 focus:border-saffron-400 outline-none text-sm" />
-            </div>
-            <div>
-              <label for="travelDate" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5">Travel Date *</label>
-              <input required id="travelDate" type="date" class="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/15 text-white focus:border-saffron-400 outline-none text-sm" />
-            </div>
-          </div>
-
-          <div>
-            <label for="notes" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5">Passengers / Notes (Optional)</label>
-            <textarea id="notes" rows="3" placeholder="Number of passengers, pickup time, luggage details..." class="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/15 text-white placeholder-slate-500 focus:border-saffron-400 outline-none text-sm"></textarea>
-          </div>
-
-          <div class="grid sm:grid-cols-2 gap-4 pt-2">
-            <button type="submit" id="waSubmitBtn" class="py-4 px-5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm sm:text-base shadow-lg transition-all hover:-translate-y-0.5">
-              Send via WhatsApp
-            </button>
-            <button type="button" id="copyBtn" class="py-4 px-5 rounded-xl bg-saffron-400 hover:bg-saffron-300 text-navy-950 font-bold text-sm sm:text-base shadow-lg transition-all hover:-translate-y-0.5">
-              Copy Enquiry
-            </button>
-          </div>
-          <p id="toastMsg" class="hidden text-center text-sm font-semibold text-emerald-400 pt-1">Enquiry copied to clipboard!</p>
-        </form>
-      </div>
-    </div>
-  </section>
-  </div>
-
-  <!-- ==================== PAGE 4: CONTACT ==================== -->
-  <div id="page-contact" class="page-view pt-20">
-    <section class="py-20 bg-navy-950 border-t border-white/10">
-      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="text-center max-w-2xl mx-auto mb-12">
-          <span class="text-saffron-400 font-bold text-xs uppercase tracking-widest">Get In Touch</span>
-          <h1 class="font-serif text-3xl sm:text-5xl font-bold text-white mt-2">Contact Sahyadri Tours</h1>
-          <p class="text-slate-400 mt-3 text-sm sm:text-base">Call us directly, message on WhatsApp, or visit our Akurdi office.</p>
-        </div>
-
-        <div class="grid md:grid-cols-3 gap-6">
-          <div class="rounded-2xl bg-navy-900 border border-white/10 p-6">
-            <span class="text-xs font-bold uppercase tracking-widest text-saffron-400">Call Contact</span>
-            <h3 class="text-xl font-bold text-white mt-2">+91 77208 35222</h3>
-            <p class="text-slate-400 text-sm mt-2">Open daily until 11:00 PM for bookings &amp; route enquiries.</p>
-            <a href="tel:+917720835222" class="mt-5 inline-flex items-center justify-center w-full py-3 rounded-xl bg-saffron-400 hover:bg-saffron-300 text-navy-950 font-bold text-sm transition-colors">
-              Call Now
-            </a>
-          </div>
-
-          <div class="rounded-2xl bg-navy-900 border border-emerald-500/30 p-6">
-            <span class="text-xs font-bold uppercase tracking-widest text-emerald-400">WhatsApp Contact</span>
-            <h3 class="text-xl font-bold text-white mt-2">+91 70285 60428</h3>
-            <p class="text-slate-400 text-sm mt-2">Fast quotes for Ertiga Aura, Mumbai airport &amp; outstation trips.</p>
-            <a href="https://wa.me/917028560428?text=Hello%20Sahyadri%20Tours%20and%20Travels%2C%20I%20would%20like%20to%20enquire." target="_blank" rel="noopener noreferrer" class="mt-5 inline-flex items-center justify-center w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm transition-colors">
-              Chat on WhatsApp
-            </a>
-          </div>
-
-          <div class="rounded-2xl bg-navy-900 border border-white/10 p-6">
-            <span class="text-xs font-bold uppercase tracking-widest text-sky-300">Office Address</span>
-            <h3 class="text-lg font-bold text-white mt-2">Akurdi, Pune – 411035</h3>
-            <p class="text-slate-400 text-sm mt-2 leading-relaxed">
-              Shop No. 3, Om Gagangiri Upkar Chambers,<br/>
-              Near Dattawadi, Akurdi Main Road,<br/>
-              Maharashtra
-            </p>
-            <a href="https://www.google.com/maps/search/?api=1&query=Om+Gagangiri+Upkar+Chambers+Akurdi+Pune" target="_blank" rel="noopener noreferrer" class="mt-5 inline-flex items-center justify-center w-full py-3 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold text-sm transition-colors">
-              Open in Maps
-            </a>
-          </div>
-        </div>
-      </div>
-    </section>
-  </div>
-
-  <!-- ==================== FOOTER ==================== -->
-  <footer id="contact" class="bg-navy-950 text-slate-400 pt-14 pb-10 border-t border-white/10">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="grid md:grid-cols-3 gap-10 pb-10 border-b border-white/10">
-        <div>
-          <h3 class="text-white font-serif text-2xl font-bold">Sahyadri Tours and Travels</h3>
-          <p class="text-sm mt-3 leading-relaxed">4.9 / 5 Rating (39 Ratings) · Established 2025<br/>Trusted Akurdi car rentals &amp; outstation travel.</p>
-        </div>
-        <div>
-          <h4 class="text-white font-bold text-xs uppercase tracking-widest mb-3">Address</h4>
-          <p class="text-sm leading-relaxed">
-            Shop No. 3, Om Gagangiri Upkar Chambers,<br/>
-            Near Dattawadi, Akurdi Main Road,<br/>
-            Akurdi, Pune – 411035, Maharashtra
-          </p>
-        </div>
-        <div>
-          <h4 class="text-white font-bold text-xs uppercase tracking-widest mb-3">Contact &amp; Hours</h4>
-          <p class="text-sm mb-1.5">
-            Call: <a href="tel:+917720835222" class="text-saffron-400 hover:text-saffron-300 font-bold transition-colors">+91 77208 35222</a>
-          </p>
-          <p class="text-sm mb-1.5">
-            WhatsApp: <a href="https://wa.me/917028560428" target="_blank" rel="noopener noreferrer" class="text-emerald-400 hover:text-emerald-300 font-bold transition-colors">+91 70285 60428</a>
-          </p>
-          <p class="text-sm">Open daily until <strong class="text-white">11:00 PM</strong></p>
-          <a href="#enquiry" data-page-target="enquiry" class="inline-flex mt-4 px-5 py-2.5 rounded-xl bg-saffron-400 hover:bg-saffron-300 text-navy-950 font-bold text-sm transition-colors">
-            Quick Enquiry
-          </a>
-        </div>
-      </div>
-      <div class="pt-6 text-center text-xs text-slate-500">
-        © <span id="year"></span> Sahyadri Tours and Travels, Akurdi, Pune.
-      </div>
-    </div>
-  </footer>
-
-  <!-- Floating WhatsApp Quick Button -->
-  <a href="https://wa.me/917028560428?text=Hello%20Sahyadri%20Tours%20and%20Travels%2C%20I%20would%20like%20to%20enquire%20about%20a%20car%20rental." target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp" class="wa-fab fixed bottom-5 right-5 z-50 w-14 h-14 rounded-full bg-emerald-600 hover:bg-emerald-500 text-white flex items-center justify-center shadow-2xl transition-transform hover:scale-105">
-    <svg class="w-7 h-7" fill="currentColor" viewBox="0 0 24 24">
-      <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0012.04 2zm0 18.14c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.264 8.264 0 01-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24 2.2 0 4.27.86 5.82 2.42a8.183 8.183 0 012.41 5.83c.02 4.54-3.68 8.23-8.22 8.23z"/>
-    </svg>
-  </a>
-
-  <!-- ==================== JAVASCRIPT ==================== -->
-  <script>
-    // Business WhatsApp & contact number (country code + number, no '+' or spaces)
-    const BUSINESS_PHONE = "917028560428";
-
-    document.getElementById("year").textContent = new Date().getFullYear();
-
-    // Multi-Page Navigation Controller
-    const PAGES = ["home", "profile", "enquiry", "contact"];
-    function showPage(pageName) {
-      const target = PAGES.includes(pageName) ? pageName : "home";
-      PAGES.forEach(p => {
-        const el = document.getElementById(`page-${p}`);
-        if (el) el.classList.toggle("active-page", p === target);
-      });
-      document.querySelectorAll(".nav-link").forEach(link => {
-        link.classList.toggle("active-nav", link.dataset.pageTarget === target);
-      });
-      if (target === "profile") {
-        document.querySelectorAll("#page-profile .reveal").forEach(el => el.classList.add("visible"));
-      }
-      if (target === "enquiry") {
-        document.querySelectorAll("#page-enquiry .reveal").forEach(el => el.classList.add("visible"));
-      }
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    }
-
-    document.querySelectorAll("[data-page-target]").forEach(el => {
-      el.addEventListener("click", (e) => {
-        e.preventDefault();
-        const page = el.dataset.pageTarget;
-        window.location.hash = page;
-        showPage(page);
-      });
-    });
-
-    window.addEventListener("hashchange", () => {
-      const hash = window.location.hash.replace("#", "") || "home";
-      showPage(hash);
-    });
-
-    // Initialize current page from URL hash
-    showPage(window.location.hash.replace("#", "") || "home");
-
-    // Generate Floating Aura Particles in Hero
-    const pContainer = document.getElementById("particlesContainer");
-    if (pContainer) {
-      for (let i = 0; i < 16; i++) {
-        const p = document.createElement("span");
-        p.className = "aura-particle";
-        const size = Math.random() * 10 + 4;
-        p.style.width = `${size}px`;
-        p.style.height = `${size}px`;
-        p.style.left = `${Math.random() * 100}%`;
-        p.style.top = `${Math.random() * 65}%`;
-        p.style.setProperty("--dur", `${4 + Math.random() * 5}s`);
-        p.style.setProperty("--delay", `${Math.random() * 3}s`);
-        pContainer.appendChild(p);
-      }
-    }
-
-    // Mobile Menu
-    const menuBtn = document.getElementById("menuBtn");
-    const mobileMenu = document.getElementById("mobileMenu");
-    const iconOpen = document.getElementById("iconOpen");
-    const iconClose = document.getElementById("iconClose");
-    function toggleMenu() {
-      const open = mobileMenu.classList.toggle("open");
-      iconOpen.classList.toggle("hidden", open);
-      iconClose.classList.toggle("hidden", !open);
-    }
-    menuBtn.addEventListener("click", toggleMenu);
-    document.querySelectorAll(".mobile-link").forEach(el => el.addEventListener("click", () => {
-      if (mobileMenu.classList.contains("open")) toggleMenu();
-    }));
-
-    // Animated Rating Counter
-    function animateCounter(el, target, decimals = 0, duration = 1200) {
-      if (!el) return;
-      const start = performance.now();
-      function frame(now) {
-        const p = Math.min((now - start) / duration, 1);
-        const eased = 1 - Math.pow(1 - p, 3);
-        el.textContent = (target * eased).toFixed(decimals);
-        if (p < 1) requestAnimationFrame(frame);
-      }
-      requestAnimationFrame(frame);
-    }
-    window.addEventListener("load", () => {
-      animateCounter(document.getElementById("heroRating"), 4.9, 1, 1300);
-      animateCounter(document.getElementById("heroReviews"), 39, 0, 1300);
-    });
-
-    // Scroll Reveal
-    const observer = new IntersectionObserver(entries => {
-      entries.forEach(e => {
-        if (e.isIntersecting) {
-          e.target.classList.add("visible");
-          observer.unobserve(e.target);
-        }
-      });
-    }, { threshold: 0.12 });
-    document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
-
-    // Subtle 3D Hover Tilt on Cards
-    document.querySelectorAll(".tilt-card").forEach(card => {
-      card.addEventListener("mousemove", (e) => {
-        const rect = card.getBoundingClientRect();
-        const x = (e.clientX - rect.left) / rect.width - 0.5;
-        const y = (e.clientY - rect.top) / rect.height - 0.5;
-        card.style.transform = `perspective(700px) rotateY(${x * 6}deg) rotateX(${-y * 6}deg) translateY(-5px)`;
-      });
-      card.addEventListener("mouseleave", () => {
-        card.style.transform = "";
-      });
-    });
-
-    // Fleet Filter
-    const filterBtns = document.querySelectorAll(".filter-btn");
-    const fleetCards = document.querySelectorAll(".fleet-card");
-    filterBtns.forEach(btn => {
-      btn.addEventListener("click", () => {
-        filterBtns.forEach(b => {
-          b.classList.remove("bg-saffron-400", "text-navy-950", "shadow-lg", "shadow-saffron-500/20");
-          b.classList.add("bg-white/10", "text-slate-200");
-        });
-        btn.classList.add("bg-saffron-400", "text-navy-950", "shadow-lg", "shadow-saffron-500/20");
-        btn.classList.remove("bg-white/10", "text-slate-200");
-        const f = btn.dataset.filter;
-        fleetCards.forEach(c => {
-          c.classList.toggle("is-hidden", f !== "all" && c.dataset.cat !== f);
-        });
-      });
-    });
-
-    // Auto-select vehicle when clicking a fleet card link
-    document.querySelectorAll(".pick-vehicle").forEach(a => {
-      a.addEventListener("click", (e) => {
-        e.preventDefault();
-        document.getElementById("vehicleType").value = a.dataset.vehicle;
-        window.location.hash = "enquiry";
-        showPage("enquiry");
-      });
-    });
-
-    // Build Enquiry Message
-    function buildEnquiryText() {
-      const name = document.getElementById("fullName").value.trim() || "Customer";
-      const phone = document.getElementById("phone").value.trim() || "N/A";
-      const trip = document.getElementById("tripType").value;
-      const vehicle = document.getElementById("vehicleType").value;
-      const pickup = document.getElementById("pickup").value.trim() || "Akurdi, Pune";
-      const dest = document.getElementById("destination").value.trim() || "TBD";
-      const date = document.getElementById("travelDate").value || "TBD";
-      const notes = document.getElementById("notes").value.trim();
-
-      return `Hello Sahyadri Tours and Travels,\nI would like to enquire about a booking:\n\n` +
-             `Name: ${name}\nPhone: ${phone}\nTrip Type: ${trip}\nVehicle: ${vehicle}\n` +
-             `Pickup: ${pickup}\nDestination: ${dest}\nTravel Date: ${date}` +
-             (notes ? `\nNotes: ${notes}` : "");
-    }
-
-    // Send via WhatsApp
-    document.getElementById("enquiryForm").addEventListener("submit", (e) => {
-      e.preventDefault();
-      const msg = buildEnquiryText();
-      window.open(`https://wa.me/${BUSINESS_PHONE}?text=${encodeURIComponent(msg)}`, "_blank", "noopener,noreferrer");
-    });
-
-    // Copy Enquiry with toast feedback (iframe-safe)
-    const toastMsg = document.getElementById("toastMsg");
-    document.getElementById("copyBtn").addEventListener("click", () => {
-      const ta = document.createElement("textarea");
-      ta.value = buildEnquiryText();
-      document.body.appendChild(ta);
-      ta.select();
-      try {
-        document.execCommand("copy");
-        toastMsg.classList.remove("hidden");
-        setTimeout(() => toastMsg.classList.add("hidden"), 3000);
-      } catch (err) {
-        console.error(err);
-      }
-      document.body.removeChild(ta);
-    });
-  </script>
-</body>
-</html>
-```
+              <!-- Front Wheel -->
+              <g transform="translate(244,96)">
+                <g class="wheel">
+                  <circle r="19" fill="#0b1120" stroke="#94a3b8" stroke-width="3"/>
+                  <circle r="9" fill="#cbd5e1"/>
+                  <line x1="-15" y1="0" x2="15" y2="0" stroke="#334155" stroke-width="2"/>
+                  <line x1="0" y1="-15
