@@ -1,0 +1,4268 @@
+<!DOCTYPE html>
+<html lang="en" style="background-color:#0b1120;color:#f8fafc;">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b1120">
+  <meta name="description" content="Sahyadri Tours and Travels, Akurdi, Pune - 4.9 star rated chauffeur-driven Maruti Suzuki Ertiga (XL 7-Seater), Aura Sedan (5-Seater), 8-Seater MUVs, SUVs & Tempo Travellers. Outstation trips, airport transfers, weddings, corporate travel & Mumbai/Nashik drops.">
+  <title>Sahyadri Tours and Travels | Akurdi, Pune</title>
+  <style>
+    /* Instant dark base to prevent white screen flash / FOUC */
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: #0b1120;
+      color: #f8fafc;
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    * { box-sizing: border-box; }
+
+    :root {
+      --bg: #0b1120;
+      --bg-soft: #111a2e;
+      --card: rgba(17, 26, 46, 0.92);
+      --border: rgba(255, 255, 255, 0.1);
+      --accent: #f5b942;
+      --accent-dark: #d49b27;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --wa: #16a34a;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    button, a {
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* Sticky Header & Nav */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(11, 17, 32, 0.96);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-wrap {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      cursor: pointer;
+    }
+
+    .brand-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, #f5b942, #e09619);
+      color: #0b1120;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      font-weight: 900;
+      flex-shrink: 0;
+      box-shadow: 0 4px 14px rgba(245, 185, 66, 0.35);
+    }
+
+    .brand-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      line-height: 1.15;
+      color: #ffffff;
+    }
+
+    .brand-sub {
+      font-size: 0.68rem;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      margin-top: 2px;
+    }
+
+    nav.main-nav {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .nav-btn {
+      padding: 9px 14px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      background: rgba(255, 255, 255, 0.05);
+      color: #cbd5e1;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      cursor: pointer;
+      text-align: center;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 38px;
+      transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .nav-btn.active {
+      background: var(--accent);
+      color: #0b1120;
+      border-color: var(--accent);
+      box-shadow: 0 4px 12px rgba(245, 185, 66, 0.28);
+    }
+
+    @media (hover: hover) {
+      .nav-btn:not(.active):hover {
+        background: rgba(245, 185, 66, 0.16);
+        color: #f8fafc;
+        border-color: rgba(245, 185, 66, 0.45);
+      }
+      .card-hover:hover {
+        transform: translateY(-4px);
+        border-color: rgba(245, 185, 66, 0.45);
+      }
+      .f-btn:not(.active):hover,
+      .jump-btn:hover,
+      .preset-btn:hover,
+      .est-tab:not(.active):hover {
+        border-color: rgba(245, 185, 66, 0.5);
+        color: #ffffff;
+      }
+      .btn:hover { filter: brightness(1.06); }
+      .wa-float:hover { transform: scale(1.08); }
+      .rate-teaser:hover { border-color: rgba(245, 185, 66, 0.65); transform: translateY(-2px); }
+    }
+
+    /* Multi-Page Sections with CSS keyframe transition */
+    .page-section { display: none; }
+
+    .page-section.active {
+      display: block;
+      animation: pageEnter 0.36s ease both;
+    }
+
+    @keyframes pageEnter {
+      from { opacity: 0; transform: translateY(14px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .container {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 36px 16px 96px;
+    }
+
+    /* Hero Section */
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: 36px 16px 34px;
+      text-align: center;
+      background:
+        radial-gradient(circle at 20% 15%, rgba(245, 185, 66, 0.14), transparent 45%),
+        radial-gradient(circle at 82% 18%, rgba(56, 189, 248, 0.11), transparent 48%),
+        linear-gradient(180deg, #0b1120 0%, #0f172a 100%);
+    }
+
+    /* Pure CSS Floating Aura Particles */
+    .particles {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 1;
+    }
+
+    .p {
+      position: absolute;
+      bottom: -20px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(245, 185, 66, 0.85), rgba(245, 185, 66, 0) 70%);
+      opacity: 0;
+      animation: floatAura linear infinite;
+    }
+
+    .p1  { left: 6%;  width: 8px;  height: 8px;  animation-duration: 9s;  animation-delay: -1s; }
+    .p2  { left: 15%; width: 5px;  height: 5px;  animation-duration: 12s; animation-delay: -6s; }
+    .p3  { left: 26%; width: 10px; height: 10px; animation-duration: 14s; animation-delay: -3s; }
+    .p4  { left: 37%; width: 6px;  height: 6px;  animation-duration: 10s; animation-delay: -8s; }
+    .p5  { left: 48%; width: 7px;  height: 7px;  animation-duration: 13s; animation-delay: -2s; }
+    .p6  { left: 60%; width: 9px;  height: 9px;  animation-duration: 11s; animation-delay: -7s; }
+    .p7  { left: 72%; width: 5px;  height: 5px;  animation-duration: 15s; animation-delay: -4s; }
+    .p8  { left: 84%; width: 8px;  height: 8px;  animation-duration: 10s; animation-delay: -9s; }
+    .p9  { left: 93%; width: 6px;  height: 6px;  animation-duration: 12s; animation-delay: -5s; }
+    .p10 { left: 53%; width: 11px; height: 11px; animation-duration: 16s; animation-delay: -11s; }
+
+    @keyframes floatAura {
+      0%   { transform: translateY(0) scale(0.8); opacity: 0; }
+      15%  { opacity: 0.55; }
+      85%  { opacity: 0.4; }
+      100% { transform: translateY(-480px) scale(1.25); opacity: 0; }
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 2;
+      max-width: 820px;
+      margin: 0 auto;
+    }
+
+    .rating-pill {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 6px 8px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: rgba(245, 185, 66, 0.11);
+      border: 1px solid rgba(245, 185, 66, 0.42);
+      color: var(--accent);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.35px;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+      max-width: 100%;
+    }
+
+    .rating-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #22c55e;
+      box-shadow: 0 0 8px #22c55e;
+      flex-shrink: 0;
+    }
+
+    .rating-pill span { white-space: nowrap; }
+
+    .hero h1 {
+      font-family: Georgia, 'Times New Roman', serif;
+      font-size: clamp(2rem, 6vw, 3.5rem);
+      line-height: 1.15;
+      margin: 0 0 16px;
+      color: #ffffff;
+    }
+
+    .hero h1 em {
+      color: var(--accent);
+      font-style: normal;
+    }
+
+    .hero p.subtitle {
+      color: #cbd5e1;
+      font-size: clamp(0.96rem, 2.5vw, 1.12rem);
+      line-height: 1.65;
+      max-width: 660px;
+      margin: 0 auto 26px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 34px;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 20px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform 0.15s ease, filter 0.2s ease;
+    }
+
+    .btn:active { transform: scale(0.97); }
+    .btn-sm { padding: 9px 14px; font-size: 0.83rem; border-radius: 10px; }
+    .btn-xs { padding: 7px 12px; font-size: 0.78rem; border-radius: 9px; }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #f5b942, #d49b27);
+      color: #0b1120;
+      box-shadow: 0 8px 20px rgba(245, 185, 66, 0.28);
+    }
+
+    .btn-outline {
+      background: rgba(255, 255, 255, 0.06);
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.2);
+    }
+
+    .btn-wa {
+      background: var(--wa);
+      color: #ffffff;
+      box-shadow: 0 8px 20px rgba(22, 163, 74, 0.34);
+    }
+
+    /* Animated Ertiga XL 7-Seater Highway Stage */
+    .car-stage {
+      position: relative;
+      max-width: 860px;
+      height: 196px;
+      margin: 0 auto;
+      border-radius: 20px;
+      overflow: hidden;
+      background: linear-gradient(180deg, #091224 0%, #13223e 56%, #0c1424 100%);
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.48);
+    }
+
+    .stage-label {
+      position: absolute;
+      top: 12px;
+      left: 14px;
+      z-index: 6;
+      background: rgba(11, 17, 32, 0.82);
+      border: 1px solid rgba(245, 185, 66, 0.42);
+      color: var(--accent);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.7px;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .stars {
+      position: absolute;
+      inset: 0 0 60px 0;
+      background-image:
+        radial-gradient(1.5px 1.5px at 12% 24%, rgba(255,255,255,0.7), transparent),
+        radial-gradient(1.2px 1.2px at 28% 16%, rgba(255,255,255,0.5), transparent),
+        radial-gradient(1.5px 1.5px at 46% 30%, rgba(245,185,66,0.7), transparent),
+        radial-gradient(1px 1px at 66% 18%, rgba(255,255,255,0.6), transparent),
+        radial-gradient(1.4px 1.4px at 84% 26%, rgba(255,255,255,0.7), transparent),
+        radial-gradient(1.2px 1.2px at 92% 14%, rgba(56,189,248,0.6), transparent);
+      z-index: 1;
+    }
+
+    .hills-wrap {
+      position: absolute;
+      bottom: 44px;
+      left: 0;
+      width: 200%;
+      height: 76px;
+      display: flex;
+      z-index: 2;
+      animation: scrollX 26s linear infinite;
+    }
+
+    .hills-wrap svg { width: 50%; height: 100%; display: block; }
+
+    .skyline-wrap {
+      position: absolute;
+      bottom: 44px;
+      left: 0;
+      width: 200%;
+      height: 60px;
+      display: flex;
+      z-index: 3;
+      animation: scrollX 14s linear infinite;
+    }
+
+    .skyline-wrap svg { width: 50%; height: 100%; display: block; }
+
+    @keyframes scrollX {
+      from { transform: translateX(0); }
+      to   { transform: translateX(-50%); }
+    }
+
+    .road {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 44px;
+      background: linear-gradient(180deg, #1b2436 0%, #0f1623 100%);
+      border-top: 2px solid #334155;
+      z-index: 4;
+    }
+
+    .road-lines {
+      position: absolute;
+      top: 54%;
+      left: 0;
+      width: 200%;
+      height: 5px;
+      transform: translateY(-50%);
+      background: repeating-linear-gradient(
+        90deg,
+        #f5b942 0px,
+        #f5b942 46px,
+        transparent 46px,
+        transparent 96px
+      );
+      animation: roadMove 1s linear infinite;
+    }
+
+    @keyframes roadMove {
+      from { transform: translate(0, -50%); }
+      to   { transform: translate(-96px, -50%); }
+    }
+
+    .ertiga-wrap {
+      position: absolute;
+      bottom: 24px;
+      left: 46%;
+      transform: translateX(-50%);
+      width: min(300px, 78%);
+      z-index: 5;
+      animation: suspension 0.65s ease-in-out infinite alternate;
+    }
+
+    @keyframes suspension {
+      from { transform: translate(-50%, 0); }
+      to   { transform: translate(-50%, -3px); }
+    }
+
+    .ertiga-aura {
+      position: absolute;
+      bottom: -2px;
+      left: 8%;
+      width: 84%;
+      height: 18px;
+      border-radius: 50%;
+      background: radial-gradient(
+        ellipse,
+        rgba(245, 185, 66, 0.85) 0%,
+        rgba(56, 189, 248, 0.45) 55%,
+        transparent 78%
+      );
+      filter: blur(8px);
+      animation: auraPulse 2s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    @keyframes auraPulse {
+      0%, 100% { opacity: 0.72; transform: scaleX(0.96); }
+      50%      { opacity: 1;    transform: scaleX(1.08); }
+    }
+
+    .ertiga-wrap svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      overflow: visible;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Headings */
+    .sec-head {
+      text-align: center;
+      margin-bottom: 26px;
+    }
+
+    .sec-head h2 {
+      font-family: Georgia, 'Times New Roman', serif;
+      font-size: clamp(1.55rem, 3.6vw, 2.15rem);
+      margin: 0 0 8px;
+      color: #ffffff;
+    }
+
+    .sec-head p {
+      color: var(--muted);
+      margin: 0 auto;
+      max-width: 650px;
+      line-height: 1.55;
+      font-size: 0.94rem;
+    }
+
+    .sub-block { margin-top: 48px; }
+
+    /* Jump Bar inside Profile */
+    .jump-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 26px;
+    }
+
+    .jump-btn {
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.05);
+      color: #cbd5e1;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* Grids & Cards */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 14px;
+    }
+
+    .stat-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px 14px;
+      text-align: center;
+    }
+
+    .stat-card strong {
+      display: block;
+      font-size: 1.8rem;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+
+    .stat-card span {
+      color: var(--muted);
+      font-size: 0.86rem;
+    }
+
+    .highlights-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 22px;
+    }
+
+    .chip {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border);
+      color: #cbd5e1;
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    .chip strong { color: var(--accent); margin-left: 3px; }
+
+    /* Home Rate Card Teaser Banner */
+    .rate-teaser {
+      margin-top: 30px;
+      background:
+        radial-gradient(circle at 90% 20%, rgba(245, 185, 66, 0.2), transparent 55%),
+        linear-gradient(135deg, #132038 0%, #0d1628 100%);
+      border: 1px solid rgba(245, 185, 66, 0.38);
+      border-radius: 20px;
+      padding: 22px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      cursor: pointer;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .rate-teaser h3 {
+      margin: 0 0 6px;
+      font-family: Georgia, 'Times New Roman', serif;
+      font-size: 1.3rem;
+      color: #ffffff;
+    }
+
+    .rate-teaser p {
+      margin: 0;
+      color: #cbd5e1;
+      font-size: 0.9rem;
+      line-height: 1.5;
+      max-width: 580px;
+    }
+
+    .rate-teaser-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    /* Filters */
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+
+    .f-btn {
+      padding: 8px 15px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.05);
+      color: #cbd5e1;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .f-btn.active {
+      background: var(--accent);
+      color: #0b1120;
+      border-color: var(--accent);
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      overflow: hidden;
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+
+    /* Image container with fallback label & tap-to-zoom */
+    .img-box {
+      position: relative;
+      width: 100%;
+      height: 195px;
+      background: linear-gradient(135deg, #17233a 0%, #0f172a 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #94a3b8;
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-align: center;
+      padding: 12px;
+      cursor: pointer;
+      overflow: hidden;
+    }
+
+    .img-box img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .media-caption {
+      padding: 10px 14px;
+      font-size: 0.84rem;
+      color: #cbd5e1;
+      border-top: 1px solid var(--border);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .card-body { padding: 18px; }
+
+    .tag {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--accent);
+      background: rgba(245, 185, 66, 0.14);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+
+    .card h3 { margin: 0 0 8px; font-size: 1.12rem; color: #ffffff; }
+    .card p  { margin: 0 0 14px; color: var(--muted); font-size: 0.9rem; line-height: 1.5; }
+
+    /* Profile Banner & Info Notice */
+    .profile-banner {
+      background: linear-gradient(135deg, rgba(245, 185, 66, 0.12), rgba(17, 26, 46, 0.95));
+      border: 1px solid rgba(245, 185, 66, 0.28);
+      border-radius: 18px;
+      padding: 20px;
+      margin-bottom: 26px;
+      text-align: center;
+    }
+
+    .profile-banner p {
+      margin: 0;
+      color: #e2e8f0;
+      line-height: 1.6;
+      font-size: 0.94rem;
+    }
+
+    .info-box {
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px dashed rgba(245, 185, 66, 0.45);
+      border-radius: 16px;
+      padding: 18px;
+      text-align: center;
+      color: #cbd5e1;
+      font-size: 0.9rem;
+      line-height: 1.6;
+      margin-top: 18px;
+    }
+
+    /* ============================================================
+       INTERACTIVE RATE CARD: FARE ESTIMATOR + 3D FLIP RATE CARDS
+       ============================================================ */
+    .est-panel {
+      background:
+        radial-gradient(circle at 12% 10%, rgba(245, 185, 66, 0.12), transparent 46%),
+        linear-gradient(160deg, #121e36 0%, #0d1527 100%);
+      border: 1px solid rgba(245, 185, 66, 0.34);
+      border-radius: 22px;
+      padding: 22px;
+      margin-bottom: 28px;
+      box-shadow: 0 16px 34px rgba(0, 0, 0, 0.35);
+    }
+
+    .est-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .est-top h3 {
+      margin: 0;
+      font-family: Georgia, 'Times New Roman', serif;
+      font-size: 1.28rem;
+      color: #ffffff;
+    }
+
+    .est-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 18px;
+    }
+
+    .est-tab {
+      padding: 7px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: #cbd5e1;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .est-tab.active {
+      background: var(--accent);
+      color: #0b1120;
+      border-color: var(--accent);
+      box-shadow: 0 4px 12px rgba(245, 185, 66, 0.25);
+    }
+
+    .est-body {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 18px;
+      align-items: center;
+    }
+
+    .est-controls label {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      color: #e2e8f0;
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .est-qty-badge {
+      color: var(--accent);
+      font-size: 1.1rem;
+      font-weight: 800;
+    }
+
+    .est-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 10px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, rgba(245, 185, 66, 0.95), rgba(56, 189, 248, 0.65));
+      outline: none;
+      cursor: pointer;
+    }
+
+    .est-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #0b1120;
+      border: 3px solid var(--accent);
+      box-shadow: 0 0 0 4px rgba(245, 185, 66, 0.22);
+      cursor: pointer;
+    }
+
+    .est-slider::-moz-range-thumb {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #0b1120;
+      border: 3px solid var(--accent);
+      box-shadow: 0 0 0 4px rgba(245, 185, 66, 0.22);
+      cursor: pointer;
+    }
+
+    .est-scale {
+      display: flex;
+      justify-content: space-between;
+      color: var(--muted);
+      font-size: 0.74rem;
+      margin-top: 6px;
+    }
+
+    .presets {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 12px;
+    }
+
+    .preset-btn {
+      padding: 6px 11px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.04);
+      color: #cbd5e1;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .est-result {
+      background: rgba(7, 11, 20, 0.78);
+      border: 1px solid rgba(245, 185, 66, 0.3);
+      border-radius: 16px;
+      padding: 18px;
+      text-align: center;
+    }
+
+    .est-res-lbl {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      color: var(--accent);
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .est-res-val {
+      font-size: clamp(1.45rem, 3.2vw, 1.9rem);
+      font-weight: 800;
+      color: #ffffff;
+      line-height: 1.2;
+      margin: 0 0 8px;
+    }
+
+    .meter-track {
+      position: relative;
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.09);
+      overflow: hidden;
+      margin: 10px 0 8px;
+    }
+
+    .meter-fill {
+      height: 100%;
+      width: 50%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #f5b942, #38bdf8);
+      transition: width 0.25s ease;
+    }
+
+    .est-res-note {
+      font-size: 0.78rem;
+      color: var(--muted);
+      line-height: 1.45;
+      margin: 0 0 12px;
+    }
+
+    .est-res-btns {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    /* Rate Card Flip Toolbar */
+    .rc-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .rc-toolbar .filters { margin-bottom: 0; justify-content: flex-start; }
+
+    .rc-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(248px, 1fr));
+      gap: 18px;
+    }
+
+    /* 3D Flip Ticket-Style Rate Card */
+    .flip-card {
+      height: 318px;
+      perspective: 1000px;
+      -webkit-perspective: 1000px;
+      cursor: pointer;
+    }
+
+    .flip-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.6s cubic-bezier(0.22, 0.61, 0.36, 1);
+      transform-style: preserve-3d;
+      -webkit-transform-style: preserve-3d;
+    }
+
+    .flip-card.flipped .flip-inner {
+      transform: rotateY(180deg);
+      -webkit-transform: rotateY(180deg);
+    }
+
+    .flip-front,
+    .flip-back {
+      position: absolute;
+      inset: 0;
+      border-radius: 18px;
+      overflow: hidden;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border: 1px solid rgba(245, 185, 66, 0.28);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .flip-card.flipped .flip-front { pointer-events: none; }
+    .flip-card:not(.flipped) .flip-back { pointer-events: none; }
+
+    .flip-front {
+      background: linear-gradient(180deg, #15223b 0%, #0d1527 100%);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.32);
+    }
+
+    .rc-art {
+      position: relative;
+      height: 126px;
+      background:
+        radial-gradient(circle at 80% 18%, rgba(245, 185, 66, 0.24), transparent 60%),
+        linear-gradient(135deg, #1b2c4c 0%, #0c1528 100%);
+      overflow: hidden;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .rc-art svg.wm {
+      width: 82px;
+      height: 44px;
+      opacity: 0.4;
+      color: var(--accent);
+    }
+
+    .rc-art img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.72;
+      display: block;
+    }
+
+    .rc-art::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(11, 17, 32, 0.15) 0%, rgba(13, 21, 39, 0.92) 100%);
+      pointer-events: none;
+    }
+
+    .rc-ribbon {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      z-index: 3;
+      background: rgba(11, 17, 32, 0.85);
+      border: 1px solid rgba(245, 185, 66, 0.5);
+      color: var(--accent);
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      padding: 4px 9px;
+      border-radius: 999px;
+    }
+
+    .rc-flip-icon {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      z-index: 3;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: rgba(11, 17, 32, 0.8);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #f8fafc;
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Perforated ticket divider with side notches */
+    .rc-perf {
+      position: relative;
+      height: 1px;
+      border-top: 2px dashed rgba(245, 185, 66, 0.35);
+      margin: 0 14px;
+      flex-shrink: 0;
+    }
+
+    .rc-perf::before,
+    .rc-perf::after {
+      content: "";
+      position: absolute;
+      top: -9px;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: #0b1120;
+    }
+
+    .rc-perf::before { left: -22px; }
+    .rc-perf::after  { right: -22px; }
+
+    .rc-front-body {
+      padding: 16px 16px 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      flex: 1;
+    }
+
+    .rc-title {
+      margin: 0 0 6px;
+      font-size: 1.08rem;
+      color: #ffffff;
+    }
+
+    .rc-price {
+      margin: 0;
+      font-size: 1.48rem;
+      font-weight: 800;
+      color: var(--accent);
+      letter-spacing: -0.3px;
+    }
+
+    .rc-unit {
+      margin: 4px 0 0;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .rc-tap-hint {
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: #cbd5e1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .rc-tap-hint strong { color: var(--accent); }
+
+    /* Back Face of Digital Rate Card */
+    .flip-back {
+      transform: rotateY(180deg);
+      -webkit-transform: rotateY(180deg);
+      background:
+        radial-gradient(circle at 15% 12%, rgba(245, 185, 66, 0.16), transparent 55%),
+        linear-gradient(160deg, #17233b 0%, #0b1120 100%);
+      border-color: rgba(245, 185, 66, 0.55);
+      padding: 18px 16px;
+      justify-content: space-between;
+    }
+
+    .rc-back-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .rc-back-top h3 {
+      margin: 0;
+      font-size: 1.05rem;
+      color: var(--accent);
+    }
+
+    .rc-back-list {
+      list-style: none;
+      margin: 10px 0;
+      padding: 0;
+      font-size: 0.84rem;
+      color: #e2e8f0;
+      line-height: 1.5;
+    }
+
+    .rc-back-list li {
+      padding: 4px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .rc-back-list li:last-child { border-bottom: none; }
+
+    .rc-back-note {
+      font-size: 0.74rem;
+      color: var(--muted);
+      margin: 0 0 10px;
+      line-height: 1.4;
+    }
+
+    .rc-back-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    /* Digital Rate Card Poster Modal */
+    .poster-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(3, 7, 18, 0.94);
+      z-index: 2100;
+      display: none;
+      align-items: flex-start;
+      justify-content: center;
+      overflow-y: auto;
+      padding: 24px 14px 40px;
+    }
+
+    .poster-modal.open { display: flex; }
+
+    .poster-sheet {
+      position: relative;
+      width: 100%;
+      max-width: 480px;
+      margin: auto;
+      background:
+        radial-gradient(circle at 85% 6%, rgba(245, 185, 66, 0.2), transparent 40%),
+        linear-gradient(180deg, #0f1a30 0%, #090f1d 100%);
+      border: 2px solid var(--accent);
+      border-radius: 22px;
+      padding: 24px 20px 20px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+    }
+
+    .poster-head {
+      text-align: center;
+      padding-bottom: 14px;
+      border-bottom: 1px dashed rgba(245, 185, 66, 0.45);
+      margin-bottom: 14px;
+    }
+
+    .poster-head .p-badge {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(245, 185, 66, 0.16);
+      color: var(--accent);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.7px;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .poster-head h3 {
+      margin: 0 0 4px;
+      font-family: Georgia, 'Times New Roman', serif;
+      font-size: 1.55rem;
+      color: #ffffff;
+    }
+
+    .poster-head p {
+      margin: 0;
+      font-size: 0.8rem;
+      color: #cbd5e1;
+    }
+
+    .poster-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10px 0 14px;
+    }
+
+    .poster-table th,
+    .poster-table td {
+      padding: 9px 6px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 0.86rem;
+      text-align: left;
+    }
+
+    .poster-table th {
+      color: var(--accent);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .poster-table td:last-child,
+    .poster-table th:last-child {
+      text-align: right;
+      font-weight: 700;
+      color: var(--accent);
+      white-space: nowrap;
+    }
+
+    .poster-foot {
+      text-align: center;
+      font-size: 0.78rem;
+      color: #cbd5e1;
+      line-height: 1.55;
+      padding-top: 10px;
+      border-top: 1px dashed rgba(245, 185, 66, 0.4);
+    }
+
+    .poster-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    /* Reviews */
+    .rev-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .rev-name { font-weight: 700; color: #ffffff; font-size: 0.98rem; }
+    .rev-stars { color: var(--accent); font-weight: 700; font-size: 0.9rem; white-space: nowrap; }
+    .rev-text { color: #cbd5e1; font-size: 0.9rem; line-height: 1.55; margin: 0 0 10px; }
+    .rev-reply {
+      background: rgba(245, 185, 66, 0.08);
+      border-left: 3px solid var(--accent);
+      padding: 8px 10px;
+      border-radius: 0 8px 8px 0;
+      font-size: 0.82rem;
+      color: #cbd5e1;
+      line-height: 1.45;
+    }
+    .rev-reply strong { color: var(--accent); display: block; margin-bottom: 2px; font-size: 0.76rem; text-transform: uppercase; }
+
+    /* Media count tabs */
+    .count-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    /* Enquiry Form */
+    .form-card {
+      max-width: 720px;
+      margin: 0 auto;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 24px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 14px;
+    }
+
+    .field { margin-bottom: 14px; }
+
+    .field label {
+      display: block;
+      font-size: 0.85rem;
+      color: #cbd5e1;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      padding: 12px 13px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: #0b1120;
+      color: #f8fafc;
+      font-size: 0.95rem;
+      font-family: inherit;
+      outline: none;
+    }
+
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(245, 185, 66, 0.15);
+    }
+
+    .form-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 6px;
+    }
+
+    /* Contact Cards */
+    .contact-card { padding: 22px; }
+    .contact-card h3 { color: var(--accent); }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      background: #070b14;
+      padding: 26px 16px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    footer p { margin: 6px 0; }
+
+    /* Floating WhatsApp Button */
+    .wa-float {
+      position: fixed;
+      right: 16px;
+      bottom: 16px;
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      background: #16a34a;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 10px 24px rgba(22, 163, 74, 0.45);
+      z-index: 900;
+      transition: transform 0.2s ease;
+    }
+
+    /* Photo Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(3, 7, 18, 0.94);
+      z-index: 2000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      padding: 20px;
+      gap: 14px;
+    }
+
+    .lightbox.open { display: flex; }
+
+    .lightbox img {
+      max-width: 96%;
+      max-height: 78vh;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      object-fit: contain;
+    }
+
+    .lightbox-cap {
+      color: #e2e8f0;
+      font-size: 0.9rem;
+      text-align: center;
+    }
+
+    .lb-close {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(15, 23, 42, 0.92);
+      color: #ffffff;
+      font-size: 22px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 86px;
+      transform: translateX(-50%);
+      background: #1e293b;
+      color: #f8fafc;
+      border: 1px solid var(--accent);
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      display: none;
+      z-index: 2300;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+      max-width: 90%;
+      text-align: center;
+    }
+
+    /* Mobile Layout */
+    @media (max-width: 768px) {
+      .nav-wrap {
+        flex-direction: column;
+        align-items: stretch;
+        padding: 10px 14px;
+        gap: 10px;
+      }
+      nav.main-nav {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 6px;
+      }
+      .nav-btn {
+        padding: 8px 6px;
+        font-size: 0.82rem;
+      }
+      .hero { padding: 28px 14px 28px; }
+      .car-stage { height: 178px; }
+      .ertiga-wrap { left: 45%; width: min(270px, 76%); bottom: 24px; }
+      .form-card { padding: 18px; }
+      .est-body { grid-template-columns: 1fr; }
+      .est-panel { padding: 16px; }
+      .rc-grid { grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); }
+      .rate-teaser { padding: 18px; }
+    }
+
+    @media (min-width: 769px) {
+      .car-stage { height: 220px; }
+      .ertiga-wrap { left: 44%; width: 320px; bottom: 25px; }
+    }
+
+    /* Service Guide (customer-facing, no calculated fare) */
+    .guide-result {
+      background: rgba(7, 11, 20, 0.78);
+      border: 1px solid rgba(245, 185, 66, 0.3);
+      border-radius: 16px;
+      padding: 18px;
+      text-align: center;
+    }
+
+    .guide-band {
+      font-size: clamp(1.3rem, 3vw, 1.7rem);
+      font-weight: 800;
+      color: var(--accent);
+      margin: 4px 0 6px;
+    }
+
+    .guide-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .guide-chip {
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: #e2e8f0;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    .rate-strip {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+      margin: 0 0 16px;
+    }
+
+    .rate-pill {
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(245, 185, 66, 0.25);
+      color: #e2e8f0;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .rate-pill.active {
+      background: rgba(245, 185, 66, 0.2);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    /* Hidden Owner Panel (#owner) - never linked in nav */
+    .ow-card {
+      max-width: 780px;
+      margin: 0 auto 20px;
+      background: var(--card);
+      border: 1px solid rgba(245, 185, 66, 0.36);
+      border-radius: 20px;
+      padding: 22px;
+    }
+
+    .ow-card h3 {
+      margin: 0 0 8px;
+      font-size: 1.12rem;
+      color: var(--accent);
+    }
+
+    .ow-sub {
+      margin: 0 0 14px;
+      font-size: 0.85rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .ow-summary {
+      background:
+        radial-gradient(circle at 92% 10%, rgba(245, 185, 66, 0.16), transparent 52%),
+        linear-gradient(155deg, #0d172c 0%, #070d1a 100%);
+      border: 1px solid rgba(245, 185, 66, 0.45);
+      border-radius: 16px;
+      padding: 16px;
+      margin-top: 14px;
+    }
+
+    .eq-sum-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 10px;
+      margin-bottom: 10px;
+      border-bottom: 1px dashed rgba(245, 185, 66, 0.32);
+    }
+
+    .eq-sum-title {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .eq-badge {
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: rgba(245, 185, 66, 0.14);
+      color: var(--accent);
+      border: 1px solid rgba(245, 185, 66, 0.38);
+    }
+
+    .eq-badge.live {
+      background: rgba(22, 163, 74, 0.16);
+      color: #4ade80;
+      border-color: rgba(74, 222, 128, 0.45);
+    }
+
+    .eq-badge.loading {
+      background: rgba(56, 189, 248, 0.14);
+      color: #38bdf8;
+      border-color: rgba(56, 189, 248, 0.42);
+    }
+
+    .eq-sum-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px 14px;
+      margin-bottom: 12px;
+    }
+
+    .eq-kv span {
+      display: block;
+      font-size: 0.72rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.35px;
+      margin-bottom: 2px;
+    }
+
+    .eq-kv strong {
+      display: block;
+      font-size: 0.9rem;
+      color: #f8fafc;
+      line-height: 1.3;
+    }
+
+    .eq-total-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: rgba(245, 185, 66, 0.1);
+      border: 1px solid rgba(245, 185, 66, 0.35);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+
+    .eq-total-lbl {
+      font-size: 0.8rem;
+      color: #e2e8f0;
+      font-weight: 600;
+    }
+
+    .eq-total-sub {
+      display: block;
+      font-size: 0.72rem;
+      color: var(--muted);
+      font-weight: 400;
+      margin-top: 2px;
+    }
+
+    .eq-total-amt {
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--accent);
+      white-space: nowrap;
+    }
+
+    .ow-rates-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 10px;
+    }
+
+    @media (max-width: 560px) {
+      .eq-sum-grid { grid-template-columns: 1fr; gap: 8px; }
+      .ow-card { padding: 16px; }
+    }
+  </style>
+</head>
+<body style="background-color:#0b1120;color:#f8fafc;">
+
+  <!-- Header -->
+  <header>
+    <div class="nav-wrap">
+      <a href="#home" class="brand" id="brandLogo" onclick="return brandTap();">
+        <div class="brand-icon">&#8599;</div>
+        <div>
+          <div class="brand-title">Sahyadri Tours</div>
+          <div class="brand-sub">&amp; Travels &middot; Akurdi, Pune</div>
+        </div>
+      </a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="#home" class="nav-btn active" data-p="home" onclick="return openPage('home');">Home</a>
+        <a href="#profile" class="nav-btn" data-p="profile" onclick="return openPage('profile');">Profile</a>
+        <a href="#enquiry" class="nav-btn" data-p="enquiry" onclick="return openPage('enquiry');">Enquiry</a>
+        <a href="#contact" class="nav-btn" data-p="contact" onclick="return openPage('contact');">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HOME PAGE -->
+  <section id="home" class="page-section active">
+    <div class="hero">
+      <div class="particles" aria-hidden="true">
+        <span class="p p1"></span><span class="p p2"></span>
+        <span class="p p3"></span><span class="p p4"></span>
+        <span class="p p5"></span><span class="p p6"></span>
+        <span class="p p7"></span><span class="p p8"></span>
+        <span class="p p9"></span><span class="p p10"></span>
+      </div>
+
+      <div class="hero-inner">
+        <div class="rating-pill">
+          <span class="rating-dot"></span>
+          <span>4.9 &#9733; Rated (39)</span>
+          <span>&bull;</span>
+          <span>Akurdi, Pune</span>
+        </div>
+
+        <h1>Safe &amp; Comfortable Rides Across <em>Maharashtra</em></h1>
+        <p class="subtitle">
+          Chauffeur-driven <strong>Maruti Suzuki Ertiga</strong> (XL 7-Seater), <strong>Aura Sedan</strong> (5-Seater), SUVs &amp; Tempo Travellers for outstation trips, airport transfers, weddings, corporate travel &amp; Mumbai / Nashik drops.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#enquiry" class="btn btn-primary" onclick="return openPage('enquiry');">Book / Enquire Now</a>
+          <a href="#profile" class="btn btn-outline" onclick="return openRateCard();">Rate Card &amp; Fleet</a>
+        </div>
+
+        <!-- Animated Ertiga XL 7-Seater Highway Stage -->
+        <div class="car-stage" aria-label="Animated Maruti Suzuki Ertiga XL 7-Seater driving on highway">
+          <div class="stage-label">Ertiga &bull; XL 7-Seater</div>
+          <div class="stars"></div>
+
+          <div class="hills-wrap" aria-hidden="true">
+            <svg viewBox="0 0 600 80" preserveAspectRatio="none">
+              <path d="M0,80 L0,52 Q70,12 150,48 T310,36 T470,50 T600,32 L600,80 Z" fill="#182a4a"/>
+            </svg>
+            <svg viewBox="0 0 600 80" preserveAspectRatio="none">
+              <path d="M0,80 L0,52 Q70,12 150,48 T310,36 T470,50 T600,32 L600,80 Z" fill="#182a4a"/>
+            </svg>
+          </div>
+
+          <div class="skyline-wrap" aria-hidden="true">
+            <svg viewBox="0 0 600 60" preserveAspectRatio="none">
+              <path d="M0,60 V42 H22 V28 H46 V42 H62 V20 H92 V46 H118 V12 H146 V40 H176 V30 H206 V48 H234 V18 H266 V42 H296 V24 H334 V46 H364 V14 H396 V40 H430 V26 H468 V46 H498 V20 H530 V42 H564 V30 H600 V60 Z" fill="#0d1729" opacity="0.88"/>
+            </svg>
+            <svg viewBox="0 0 600 60" preserveAspectRatio="none">
+              <path d="M0,60 V42 H22 V28 H46 V42 H62 V20 H92 V46 H118 V12 H146 V40 H176 V30 H206 V48 H234 V18 H266 V42 H296 V24 H334 V46 H364 V14 H396 V40 H430 V26 H468 V46 H498 V20 H530 V42 H564 V30 H600 V60 Z" fill="#0d1729" opacity="0.88"/>
+            </svg>
+          </div>
+
+          <div class="road">
+            <div class="road-lines"></div>
+          </div>
+
+          <div class="ertiga-wrap">
+            <div class="ertiga-aura"></div>
+            <svg viewBox="0 0 320 120" width="320" height="120" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="beamGrad" x1="0%" y1="50%" x2="100%" y2="50%">
+                  <stop offset="0%" stop-color="#fef08a" stop-opacity="0.58"/>
+                  <stop offset="100%" stop-color="#fef08a" stop-opacity="0"/>
+                </linearGradient>
+                <linearGradient id="bodyGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#ffffff"/>
+                  <stop offset="68%" stop-color="#e2e8f0"/>
+                  <stop offset="100%" stop-color="#cbd5e1"/>
+                </linearGradient>
+              </defs>
+
+              <polygon points="298,64 465,24 465,112 298,79" fill="url(#beamGrad)"/>
+              <ellipse cx="18" cy="69" rx="14" ry="10" fill="#ef4444" opacity="0.32"/>
+              <line x1="56" y1="26" x2="178" y2="26" stroke="#94a3b8" stroke-width="2.5" stroke-linecap="round"/>
+
+              <path d="M22,82 L30,44 C34,34 45,28 60,28 L184,28 C206,28 224,42 242,56 L292,62 C302,64 308,71 308,82 L308,90 C308,95 304,98 298,98 L26,98 C20,98 18,92 22,82 Z" fill="url(#bodyGrad)" stroke="#94a3b8" stroke-width="1.5"/>
+
+              <path d="M44,37 L92,37 L92,58 L36,58 Z" fill="#0f172a"/>
+              <path d="M100,37 L158,37 L158,58 L100,58 Z" fill="#0f172a"/>
+              <path d="M166,37 L191,37 L223,58 L166,58 Z" fill="#0f172a"/>
+
+              <line x1="50" y1="41" x2="86" y2="41" stroke="rgba(255,255,255,0.22)" stroke-width="1.5"/>
+              <line x1="106" y1="41" x2="152" y2="41" stroke="rgba(255,255,255,0.22)" stroke-width="1.5"/>
+              <line x1="172" y1="41" x2="191" y2="41" stroke="rgba(255,255,255,0.22)" stroke-width="1.5"/>
+
+              <rect x="108" y="63" width="12" height="3" rx="1.5" fill="#64748b"/>
+              <rect x="174" y="63" width="12" height="3" rx="1.5" fill="#64748b"/>
+              <rect x="26" y="72" width="272" height="3.5" rx="1.75" fill="#f5b942"/>
+
+              <rect x="20" y="64" width="13" height="10" rx="2" fill="#ef4444"/>
+              <polygon points="288,64 306,67 304,78 286,76" fill="#fef08a"/>
+
+              <circle cx="80" cy="96" r="22" fill="#0b1120"/>
+              <circle cx="242" cy="96" r="22" fill="#0b1120"/>
+
+              <g transform="translate(80,96)">
+                <circle r="18" fill="#0f172a" stroke="#64748b" stroke-width="2.5"/>
+                <g>
+                  <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="0.55s" repeatCount="indefinite"/>
+                  <circle r="10.5" fill="#e2e8f0"/>
+                  <circle r="8.5" fill="#cbd5e1"/>
+                  <line x1="-10" y1="0" x2="10" y2="0" stroke="#1e293b" stroke-width="2.2"/>
+                  <line x1="0" y1="-10" x2="0" y2="10" stroke="#1e293b" stroke-width="2.2"/>
+                  <line x1="-7" y1="-7" x2="7" y2="7" stroke="#1e293b" stroke-width="1.8"/>
+                  <line x1="7" y1="-7" x2="-7" y2="7" stroke="#1e293b" stroke-width="1.8"/>
+                  <circle r="3.2" fill="#0f172a"/>
+                  <circle r="1.4" fill="#f5b942"/>
+                </g>
+              </g>
+
+              <g transform="translate(242,96)">
+                <circle r="18" fill="#0f172a" stroke="#64748b" stroke-width="2.5"/>
+                <g>
+                  <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="0.55s" repeatCount="indefinite"/>
+                  <circle r="10.5" fill="#e2e8f0"/>
+                  <circle r="8.5" fill="#cbd5e1"/>
+                  <line x1="-10" y1="0" x2="10" y2="0" stroke="#1e293b" stroke-width="2.2"/>
+                  <line x1="0" y1="-10" x2="0" y2="10" stroke="#1e293b" stroke-width="2.2"/>
+                  <line x1="-7" y1="-7" x2="7" y2="7" stroke="#1e293b" stroke-width="1.8"/>
+                  <line x1="7" y1="-7" x2="-7" y2="7" stroke="#1e293b" stroke-width="1.8"/>
+                  <circle r="3.2" fill="#0f172a"/>
+                  <circle r="1.4" fill="#f5b942"/>
+                </g>
+              </g>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="container">
+      <div class="stats-grid">
+        <div class="stat-card"><strong>4.9 &#9733;</strong><span>39 Justdial Ratings</span></div>
+        <div class="stat-card"><strong>2025</strong><span>Established (Claimed)</span></div>
+        <div class="stat-card"><strong>7 AM - 11 PM</strong><span>Open All 7 Days</span></div>
+        <div class="stat-card"><strong>~35-50m</strong><span>Typical Response</span></div>
+      </div>
+
+      <div class="highlights-row">
+        <span class="chip">Good service <strong>(14)</strong></span>
+        <span class="chip">Safe vehicle <strong>(14)</strong></span>
+        <span class="chip">Clean vehicle <strong>(12)</strong></span>
+        <span class="chip">Reasonably priced <strong>(9)</strong></span>
+        <span class="chip">Quick service <strong>(7)</strong></span>
+        <span class="chip">Easy booking <strong>(5)</strong></span>
+        <span class="chip">Properly sanitised <strong>(5)</strong></span>
+        <span class="chip">Good insurance cover <strong>(5)</strong></span>
+        <span class="chip">Short wait <strong>(5)</strong></span>
+      </div>
+
+      <!-- Rate Card Teaser -->
+      <div class="rate-teaser" onclick="openRateCard();">
+        <div>
+          <span class="tag">Digital Rate Card</span>
+          <h3>Explore Services &amp; Flip Tariff Cards</h3>
+          <p>Browse our Justdial listed service bands (&#8377;11&ndash;&#8377;25, &#8377;1,800&ndash;&#8377;5,000, &#8377;12,000&ndash;&#8377;40,000), flip cards for details, or request a personalized trip quote on WhatsApp.</p>
+        </div>
+        <div class="rate-teaser-actions">
+          <button type="button" class="btn btn-primary btn-sm" onclick="event.stopPropagation(); openRateCard();">Open Rate Card &rarr;</button>
+          <button type="button" class="btn btn-outline btn-sm" onclick="event.stopPropagation(); openPoster();">View Poster</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROFILE PAGE (All Justdial Tabs Combined) -->
+  <section id="profile" class="page-section">
+    <div class="container">
+      <div class="sec-head">
+        <h2>Complete Profile, Rate Card, Media &amp; Reviews</h2>
+        <p>Verified business details from our Justdial pages (Overview, Price List, Photos, Videos &amp; Reviews).</p>
+      </div>
+
+      <div class="jump-bar">
+        <button type="button" class="jump-btn" onclick="jumpTo('sec-prices');">Rate Card</button>
+        <button type="button" class="jump-btn" onclick="jumpTo('sec-fleet');">Fleet</button>
+        <button type="button" class="jump-btn" onclick="jumpTo('sec-photos');">Photos</button>
+        <button type="button" class="jump-btn" onclick="jumpTo('sec-videos');">Videos</button>
+        <button type="button" class="jump-btn" onclick="jumpTo('sec-reviews');">Reviews</button>
+      </div>
+
+      <div class="profile-banner">
+        <p>
+          <strong>Sahyadri Tours and Travels</strong> (Est. 2025 &middot; Claimed Listing &middot; <strong>4.9 &#9733; / 5</strong> from 39 ratings, recent trend <strong>5.0</strong>) specializes in outstation car rentals, wedding transportation, corporate / call-centre travel, and group trips across Maharashtra.
+          Vehicle segments listed: <strong>Sedans, SUVs, MUVs, Vans, LCV, Tempo Travellers, Buses &amp; Cruise Services</strong> (4, 5, 7 &amp; 8 Seater options).
+        </p>
+      </div>
+
+      <!-- INTERACTIVE DIGITAL RATE CARD -->
+      <div id="sec-prices">
+        <div class="sec-head">
+          <h2>Interactive Digital Rate Card</h2>
+          <p>Built from our Justdial Price List bands using our profile vehicle photos. Tap any card to flip it for service details, or request a confirmed trip quote on WhatsApp.</p>
+        </div>
+
+        <!-- Customer-Facing Trip & Vehicle Guide (no calculated fare shown) -->
+        <div class="est-panel">
+          <div class="est-top">
+            <h3>1. Choose Vehicle &amp; Trip Type</h3>
+            <button type="button" class="btn btn-outline btn-xs" onclick="openPoster();">View Digital Poster</button>
+          </div>
+
+          <div class="rate-strip" id="estVehicleStrip" aria-label="Select vehicle">
+            <button type="button" class="rate-pill" data-car="Aura Sedan" onclick="selectEstVehicle('Aura Sedan', this);">Aura Sedan (5-Seater)</button>
+            <button type="button" class="rate-pill active" data-car="Maruti Suzuki Ertiga" onclick="selectEstVehicle('Maruti Suzuki Ertiga', this);">Ertiga (XL 7-Seater)</button>
+            <button type="button" class="rate-pill" data-car="SUV / 8-Seater MUV" onclick="selectEstVehicle('SUV / 8-Seater MUV', this);">SUV / 8-Seater</button>
+            <button type="button" class="rate-pill" data-car="Tempo Traveller" onclick="selectEstVehicle('Tempo Traveller', this);">Tempo Traveller</button>
+          </div>
+
+          <div class="est-tabs" id="estTabs">
+            <button type="button" class="est-tab active" data-svc="oneway" onclick="selectEstimator('oneway', this);">One Way Drop</button>
+            <button type="button" class="est-tab" data-svc="round" onclick="selectEstimator('round', this);">Round Trip</button>
+            <button type="button" class="est-tab" data-svc="airport" onclick="selectEstimator('airport', this);">Airport Transfer</button>
+            <button type="button" class="est-tab" data-svc="local" onclick="selectEstimator('local', this);">Local Ride</button>
+            <button type="button" class="est-tab" data-svc="outstation" onclick="selectEstimator('outstation', this);">Outstation Pkg</button>
+            <button type="button" class="est-tab" data-svc="events" onclick="selectEstimator('events', this);">Events</button>
+            <button type="button" class="est-tab" data-svc="monthly" onclick="selectEstimator('monthly', this);">Monthly Rental</button>
+            <button type="button" class="est-tab" data-svc="custom" onclick="selectEstimator('custom', this);">Wedding / Custom</button>
+          </div>
+
+          <div class="est-body">
+            <div class="est-controls">
+              <div style="font-size:0.9rem;color:#e2e8f0;font-weight:700;margin-bottom:6px;" id="guideTitle">Ertiga (XL 7-Seater) &middot; One Way Drop</div>
+              <p style="margin:0;color:var(--muted);font-size:0.86rem;line-height:1.55;" id="guideDesc">Ideal for families and highway luggage comfort on intercity drops such as Mumbai, Nashik &amp; Shirdi. Submit an enquiry for your exact confirmed fare.</p>
+              <div class="guide-meta" id="guideChips">
+                <span class="guide-chip">XL 7-Seater MUV</span>
+                <span class="guide-chip">Chauffeur-Driven AC</span>
+                <span class="guide-chip">7 AM &ndash; 11 PM</span>
+              </div>
+            </div>
+
+            <div class="guide-result">
+              <div class="est-res-lbl" id="estResLbl">Justdial Listed Band &middot; One Way Drop</div>
+              <p class="guide-band" id="estResVal">&#8377;11 &ndash; &#8377;25</p>
+              <p class="est-res-note" id="estResNote">Final trip fare is confirmed directly by our team based on your pickup, drop, date &amp; vehicle.</p>
+              <div class="est-res-btns">
+                <button type="button" class="btn btn-primary btn-xs" onclick="applyEstimateToForm();">Request Exact Quote &rarr;</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Toolbar for 3D Flip Rate Cards -->
+        <div class="rc-toolbar">
+          <div class="filters" id="rcFilters">
+            <button type="button" class="f-btn active" onclick="filterRateCards('all', this);">All (8)</button>
+            <button type="button" class="f-btn" onclick="filterRateCards('km', this);">&#8377;11&ndash;&#8377;25 Range</button>
+            <button type="button" class="f-btn" onclick="filterRateCards('pkg', this);">Packages</button>
+            <button type="button" class="f-btn" onclick="filterRateCards('monthly', this);">Monthly</button>
+            <button type="button" class="f-btn" onclick="filterRateCards('custom', this);">Custom</button>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" class="btn btn-outline btn-xs" id="flipAllBtn" onclick="toggleFlipAll();">Flip All Cards</button>
+            <button type="button" class="btn btn-primary btn-xs" onclick="openPoster();">Share / Poster</button>
+          </div>
+        </div>
+
+        <!-- 8 Interactive 3D Flip Digital Rate Cards -->
+        <div class="rc-grid" id="rcGrid">
+          <!-- 1. Airport Transfer -->
+          <div class="flip-card rc-item" data-rc="km" onclick="toggleCard(this);">
+            <div class="flip-inner">
+              <div class="flip-front">
+                <div class="rc-art">
+                  <span class="rc-ribbon">Justdial Range</span>
+                  <span class="rc-flip-icon" title="Tap to flip">&#8635;</span>
+                  <svg class="wm" viewBox="0 0 80 40" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 28L16 14H50L66 22H72V30H8V28Z"/><circle cx="22" cy="30" r="5"/><circle cx="58" cy="30" r="5"/></svg>
+                  <img src="https://content.jdmagicbox.com/v2/comp/pune/h2/020pxx20.xx20.240330141150.n5h2/catalogue/sahyadri-tours-and-travels-akurdi-pune-car-rental-58x1jo6sra-250.jpg?w=1080&amp;q=75" alt="Airport Transfer" loading="lazy" onerror="this.style.display='none';">
+                </div>
+                <div class="rc-perf"></div>
+                <div class="rc-front-body">
+                  <div>
+                    <h3 class="rc-title">Airport Transfer</h3>
+                    <p class="rc-price">&#8377;11 &ndash; &#8377;25</p>
+                    <p class="rc-unit">Indicative Justdial listing range</p>
+                  </div>
+                  <div class="rc-tap-hint"><span>Pune &amp; Mumbai Airport</span><strong>Tap to flip &#8635;</strong></div>
+                </div>
+              </div>
+              <div class="flip-back">
+                <div>
+                  <div class="rc-back-top"><h3>Airport Transfer</h3><button type="button" class="btn btn-outline btn-xs" onclick="event.stopPropagation(); toggleParentCard(this);">Back</button></div>
+                  <ul class="rc-back-list">
+                    <li><strong>Range:</strong> &#8377;11 &ndash; &#8377;25 (Justdial)</li>
+                    <li><strong>Fleet:</strong> Aura Sedan (5-Seater), Ertiga (XL 7-Seater), SUV/MUV</li>
+                    <li><strong>Hours:</strong> 7:00 AM &ndash; 11:00 PM (All Days)</li>
+                    <li><strong>Response:</strong> Typically ~35&ndash;50 mins</li>
+                  </ul>
+                  <p class="rc-back-note">Final quote depends on vehicle, distance, pickup time, tolls &amp; parking.</p>
+                </div>
+                <div class="rc-back-actions">
+                  <button type="button" class="btn btn-primary btn-xs" onclick="event.stopPropagation(); pickService('Airport Transfer');">Enquire</button>
+                  <button type="button" class="btn btn-outline btn-xs" onclick="event.stopPropagation(); jumpEstimator('airport');">Select</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 2. Local Ride -->
+          <div class="flip-card rc-item" data-rc="km" onclick="toggleCard(this);">
+            <div class="flip-inner">
+              <div class="flip-front">
+                <div class="rc-art">
+                  <span class="rc-ribbon">Justdial Range</span>
+                  <span class="rc-flip-icon" title="Tap to flip">&#8635;</span>
+                  <svg class="wm" viewBox="0 0 80 40" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 28L16 14H50L66 22H72V30H8V28Z"/><circle cx="22" cy="30" r="5"/><circle cx="58" cy="30" r="5"/></svg>
+                  <img src="https://content.jdmagicbox.com/v2/comp/pune/h2/020pxx20.xx20.240330141150.n5h2/catalogue/sahyadri-tours-and-travels-akurdi-pune-car-rental-lvnr1e80mi-250.jpg?w=1080&amp;q=75" alt="Local Ride" loading="lazy" onerror="this.style.display='none';">
+                </div>
+                <div class="rc-perf"></div>
+                <div class="rc-front-body">
+                  <div>
+                    <h3 class="rc-title">Local Ride</h3>
+                    <p class="rc-price">&#8377;11 &ndash; &#8377;25</p>
+                    <p class="rc-unit">Indicative Justdial listing range</p>
+                  </div>
+                  <div class="rc-tap-hint"><span>Akurdi, PCMC &amp; Pune</span><strong>Tap to flip &#8635;</strong></div>
+                </div>
+              </div>
+              <div class="flip-back">
+                <div>
+                  <div class="rc-back-top"><h3>Local Ride</h3><button type="button" class="btn btn-outline btn-xs" onclick="event.stopPropagation(); toggleParentCard(this);">Back</button></div>
+                  <ul class="rc-back-list">
+                    <li><strong>Range:</strong> &#8377;11 &ndash; &#8377;25 (Justdial)</li>
+                    <li><strong>Ideal For:</strong> City errands, meetings, family visits</li>
+                    <li><strong>Fleet:</strong> Aura Sedan (5-Seater) &amp; Ertiga (XL 7-Seater)</li>
+                    <li><strong>Rating:</strong> 4.9 &#9733; (39 Justdial ratings)</li>
+                  </ul>
+                  <p class="rc-back-note">Confirm local hours/km slab directly on WhatsApp or call.</p>
+                </div>
+                <div class="rc-back-actions">
+                  <button type="button" class="btn btn-primary btn-xs" onclick="event.stopPropagation(); pickService('Local Pune Ride');">Enquire</button>
+                  <button type="button" class="btn btn-outline btn-xs" onclick="event.stopPropagation(); jumpEstimator('local');">Select</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3. One Way Drop -->
+          <div class="flip-card rc-item" data-rc="km" onclick="toggleCard(this);">
+            <div class="flip-inner">
+              <div class="flip-front">
+                <div class="rc-art">
+                  <span class="rc-ribbon">Popular &middot; Range</span>
+                  <span class="rc-flip-icon" title="Tap to flip">&#8635;</span>
+                  <svg class="wm" viewBox="0 0 80 40" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 28L16 14H50L66 22H72V30H8V28Z"/><circle cx="22" cy="30" r="5"/><circle cx="58" cy="30" r="5"/></svg>
+                  <img src="https://content.jdmagicbox.com/v2/comp/pune/h2/020pxx20.xx20.240330141150.n5h2/catalogue/sahyadri-tours-and-travels-akurdi-pune-car-rental-b491afmh56-250.jpg?w=1080&amp;q=75" alt="One Way Drop Ertiga XL 7-Seater" loading="lazy" onerror="this.style.display='none';">
+                </div>
+                <div class="rc-perf"></div>
+                <div class="rc-front-body">
+                  <div>
+                    <h3 class="rc-title">One Way Drop</h3>
+                    <p class="rc-price">&#8377;11 &ndash; &#8377;25</p>
+                    <p class="rc-unit">Indicative Justdial listing range</p>
+                  </div>
+                  <div class="rc-tap-hint"><span>Mumbai / Nashik Drops</span><strong>Tap to flip &#8635;</strong></div>
+                </div>
+              </div>
+              <div class="flip-back">
+                <div>
+                  <div class="rc-back-top"><h3>One Way Drop</h3><button type="button" class="btn btn-outline btn-xs" onclick="event.stopPropagation(); toggleParentCard(this);">Back</button></div>
+                  <ul class="rc-back-list">
+                    <li><strong>Range:</strong> &#8377;11 &ndash; &#8377;25 (Justdial)</li>
+                    <li><strong>Routes:</strong> Mumbai, Nashik &amp; intercity</li>
+                    <li><strong>Vehicles:</strong> Aura 5-Seater, Ertiga XL 7-Seater &amp; 8-Seater</li>
+                    <li><strong>Driver:</strong> Chauffeur-driven AC cabs</li>
+                  </ul>
+                  <p class="rc-back-note">Confirm tolls, state permits &amp; drop fare on WhatsApp.</p>
+                </div>
+                <div class="rc-back-actions">
+                  <button type="button" class="btn btn-primary btn-xs" onclick="event.stopPropagation(); pickService('One-Way Drop');">Enquire</button>
+                  <button type="button" class="btn btn-outline btn-xs" onclick="event.stopPropagation(); jumpEstimator('oneway');">Select</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 4. Round Trip -->
+          <div class="flip-card rc-item" data-rc="km" onclick="toggleCard(this);">
+            <div class="flip-inner">
+              <div class="flip-front">
+                <div class="rc-art">
+                  <span class="rc-ribbon">Justdial Range</span>
+                  <span class="rc-flip-icon" title="Tap to flip">&#8635;</span>
+                  <svg class="wm" viewBox="0 0 80 40" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 28L16 14H50L66 22H72V30H8V28Z"/><circle cx="22" cy="30" r="5"/><circle cx="58" cy="30" r="5"/></svg>
+                  <img src="https://content.jdmagicbox.com/v2/comp/pune/h2/020pxx20.xx20.240330141150.n5h2/catalogue/sahyadri-tours-and-travels-akurdi-pune-car-rental-7256fyafry-250.jpg?w=1080&amp;q=75" alt="Round Trip" loading="lazy" onerror="this.style.display='none';">
+                </div>
+                <div class="rc-perf"></div>
+                <div class="rc-front-body">
+                  <div>
+                    <h3 class="rc-title">Round Trip</h3>
+                    <p class="rc-price">&#8377;11 &ndash; &#8377;25</p>
+                    <p class="rc-unit">Indicative Justdial listing range</p>
+                  </div>
+                  <div class="rc-tap-hint"><span>Return Family Trips</span><strong>Tap to flip &#8635;</strong></div>
+                </div>
+              </div>
+              <div class="flip-back">
+                <div>
+                  <div class="rc-back-top"><h3>Round Trip</h3><button type="button" class="btn btn-outline btn-xs" onclick="event.stopPropagation(); toggleParentCard(this);">Back</button></div>
+                  <ul class="rc-back-list">
+                    <li><strong>Range:</strong> &#8377;11 &ndash; &#8377;25 (Justdial)</li>
+                    <li><strong>Best For:</strong> Shirdi, Mahabaleshwar, tours</li>
+                    <li><strong>Fleet:</strong> Ertiga (XL 7-Seater), Aura Sedan (5-Seater), SUV</li>
+                    <li><strong>Highlights:</strong> Clean &amp; safe vehicles</li>
+                  </ul>
+                  <p class="rc-back-note">Confirm driver allowance &amp; night charges before booking.</p>
+                </div>
+                <div class="rc-back-actions">
+                  <button type="button" class="btn btn-primary btn-xs" onclick="event.stopPropagation(); pickService('Round Trip / Outstation');">Enquire</button>
+                  <button type="button" class="btn btn-outline btn-xs" onclick="event.stopPropagation(); jumpEstimator('round');">Select</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 5. Outstation Package -->
+          <div class="flip-card rc-item" data-rc="pkg" onclick="toggleCard(this);">
+            <div class="flip-inner">
+              <div class="flip-front">
+                <div class="rc-art">
+                  <span class="rc-ribbon">Package Rate</span>
+                  <span class="rc-flip-icon" title="Tap to flip">&#8635;</span>
+                  <svg class="wm" viewBox="0 0 80 40" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 28L16 14H50L66 22H72V30H8V28Z"/><circle cx="22" cy="30" r="5"/><circle cx="58" cy="30" r="5"/></svg>
+                  <img src="https://content.jdmagicbox.com/v2/comp/pune/h2/020pxx20.xx20.240330141150.n5h2/catalogue/sahyadri-tours-and-travels-akurdi-pune-car-rental-ig6j2rxdlp-250.jpg?w=1080&amp;q=75" alt="Outstation Package" loading="lazy" onerror="this.style.display='none';">
+                </div>
+                <div class="rc-perf"></div>
+                <div class="rc-front-body">
+                  <div>
+                    <h3 class="rc-title">Outstation Package</h3>
+                    <p class="rc-price">&#8377;1,800 &ndash; &#8377;5,000</p>
+                    <p class="rc-unit">Indicative Justdial package range</p>
+                  </div>
+                  <div class="rc-tap-hint"><span>Weekend &amp; Day Tours</span><strong>Tap to flip &#8635;</strong></div>
+                </div>
+              </div>
+              <div class="flip-back">
+                <div>
+                  <div class="rc-back-top"><h3>Outstation Package</h3><button type="button" class="btn btn-outline btn-xs" onclick="event.stopPropagation(); toggleParentCard(this);">Back</button></div>
+                  <ul class="rc-back-list">
+                    <li><strong>Range:</strong> &#8377;1,800 &ndash; &#8377;5,000 (Justdial)</li>
+                    <li><strong>Options:</strong> Aura 5-Seater Sedan, Ertiga XL 7-Seater, SUV</li>
+                    <li><strong>Perks:</strong> Sanitised cabs &amp; polite drivers</li>
+                    <li><strong>Booking:</strong> Instant quote on WhatsApp</li>
+                  </ul>
+                  <p class="rc-back-note">Package inclusions vary by destination &amp; vehicle size.</p>
+                </div>
+                <div class="rc-back-actions">
+                  <button type="button" class="btn btn-primary btn-xs" onclick="event.stopPropagation(); pickService('Round Trip / Outstation');">Enquire</button>
+                  <button type="button" class="btn btn-outline btn-xs" onclick="event.stopPropagation(); jumpEstimator('outstation');">Select</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 6. Events -->
+          <div class="flip-card rc-item" data-rc="pkg" onclick="toggleCard(this);">
+            <div class="flip-inner">
+              <div class="flip-front">
+                <div class="rc-art">
+                  <span class="rc-ribbon">Events &amp; Groups</span>
+                  <span class="rc-flip-icon" title="Tap to flip">&#8635;</span>
+                  <svg class="wm" viewBox="0 0 80 40" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 28L16 14H50L66 22H72V30H8V28Z"/><circle cx="22" cy="30" r="5"/><circle cx="58" cy="30" r="5"/></svg>
+                  <img src="https://content.jdmagicbox.com/v2/comp/pune/h2/020pxx20.xx20.240330141150.n5h2/catalogue/sahyadri-tours-and-travels-akurdi-pune-car-rental-nbrm2pyxwn-250.jpg?w=1080&amp;q=75" alt="Events Tempo Traveller" loading="lazy" onerror="this.style.display='none';">
+                </div>
+                <div class="rc-perf"></div>
+                <div class="rc-front-body">
+                  <div>
+                    <h3 class="rc-title">Events</h3>
+                    <p class="rc-price">&#8377;1,800 &ndash; &#8377;5,000</p>
+                    <p class="rc-unit">Indicative Justdial package range</p>
+                  </div>
+                  <div class="rc-tap-hint"><span>Functions &amp; Outings</span><strong>Tap to flip &#8635;</strong></div>
+                </div>
+              </div>
+              <div class="flip-back">
+                <div>
+                  <div class="rc-back-top"><h3>Events</h3><button type="button" class="btn btn-outline btn-xs" onclick="event.stopPropagation(); toggleParentCard(this);">Back</button></div>
+                  <ul class="rc-back-list">
+                    <li><strong>Range:</strong> &#8377;1,800 &ndash; &#8377;5,000 (Justdial)</li>
+                    <li><strong>Fleet:</strong> Tempo Traveller, Van, MUV, Bus</li>
+                    <li><strong>Use Case:</strong> Family functions &amp; outings</li>
+                    <li><strong>Availability:</strong> Mon&ndash;Sun, 7 AM &ndash; 11 PM</li>
+                  </ul>
+                  <p class="rc-back-note">Multi-vehicle event coordination available on enquiry.</p>
+                </div>
+                <div class="rc-back-actions">
+                  <button type="button" class="btn btn-primary btn-xs" onclick="event.stopPropagation(); pickService('Wedding / Event');">Enquire</button>
+                  <button type="button" class="btn btn-outline btn-xs" onclick="event.stopPropagation(); jumpEstimator('events');">Select</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 7. Monthly Rental -->
+          <div class="flip-card rc-item" data-rc="monthly" onclick="toggleCard(this);">
+            <div class="flip-inner">
+              <div class="flip-front">
+                <div class="rc-art">
+                  <span class="rc-ribbon">Corporate / Monthly</span>
+                  <span class="rc-flip-icon" title="Tap to flip">&#8635;</span>
+                  <svg class="wm" viewBox="0 0 80 40" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 28L16 14H50L66 22H72V30H8V28Z"/><circle cx="22" cy="30" r="5"/><circle cx="58" cy="30" r="5"/></svg>
+                  <img src="https://content.jdmagicbox.com/v2/comp/pune/h2/020pxx20.xx20.240330141150.n5h2/catalogue/sahyadri-tours-and-travels-akurdi-pune-car-rental-58x1jo6sra-250.jpg?w=1080&amp;q=75" alt="Monthly Corporate Rental" loading="lazy" onerror="this.style.display='none';">
+                </div>
+                <div class="rc-perf"></div>
+                <div class="rc-front-body">
+                  <div>
+                    <h3 class="rc-title">Monthly Rental</h3>
+                    <p class="rc-price">&#8377;12,000 &ndash; &#8377;40,000</p>
+                    <p class="rc-unit">Indicative Justdial monthly range</p>
+                  </div>
+                  <div class="rc-tap-hint"><span>Corporate &amp; Regular Use</span><strong>Tap to flip &#8635;</strong></div>
+                </div>
+              </div>
+              <div class="flip-back">
+                <div>
+                  <div class="rc-back-top"><h3>Monthly Rental</h3><button type="button" class="btn btn-outline btn-xs" onclick="event.stopPropagation(); toggleParentCard(this);">Back</button></div>
+                  <ul class="rc-back-list">
+                    <li><strong>Range:</strong> &#8377;12,000 &ndash; &#8377;40,000 (Justdial)</li>
+                    <li><strong>Best For:</strong> Office commute, corporate contracts</li>
+                    <li><strong>Fleet:</strong> Aura Sedan, Ertiga XL, Vans &amp; LCV</li>
+                    <li><strong>Billing:</strong> Flexible monthly plans</li>
+                  </ul>
+                  <p class="rc-back-note">Confirm km limit, driver shifts &amp; GST terms on WhatsApp.</p>
+                </div>
+                <div class="rc-back-actions">
+                  <button type="button" class="btn btn-primary btn-xs" onclick="event.stopPropagation(); pickService('Corporate Travel');">Enquire</button>
+                  <button type="button" class="btn btn-outline btn-xs" onclick="event.stopPropagation(); jumpEstimator('monthly');">Select</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 8. Wedding & Call Centre -->
+          <div class="flip-card rc-item" data-rc="custom" onclick="toggleCard(this);">
+            <div class="flip-inner">
+              <div class="flip-front">
+                <div class="rc-art">
+                  <span class="rc-ribbon">Custom Quote</span>
+                  <span class="rc-flip-icon" title="Tap to flip">&#8635;</span>
+                  <svg class="wm" viewBox="0 0 80 40" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 28L16 14H50L66 22H72V30H8V28Z"/><circle cx="22" cy="30" r="5"/><circle cx="58" cy="30" r="5"/></svg>
+                  <img src="https://content.jdmagicbox.com/v2/comp/pune/h2/020pxx20.xx20.240330141150.n5h2/catalogue/sahyadri-tours-and-travels-akurdi-pune-car-rental-b491afmh56-250.jpg?w=1080&amp;q=75" alt="Wedding and Call Centre Transport" loading="lazy" onerror="this.style.display='none';">
+                </div>
+                <div class="rc-perf"></div>
+                <div class="rc-front-body">
+                  <div>
+                    <h3 class="rc-title">Wedding &amp; Call Centre</h3>
+                    <p class="rc-price">Ask for Price</p>
+                    <p class="rc-unit">Custom chauffeur &amp; fleet quote</p>
+                  </div>
+                  <div class="rc-tap-hint"><span>Tailored Fleet Packages</span><strong>Tap to flip &#8635;</strong></div>
+                </div>
+              </div>
+              <div class="flip-back">
+                <div>
+                  <div class="rc-back-top"><h3>Wedding &amp; Call Centre</h3><button type="button" class="btn btn-outline btn-xs" onclick="event.stopPropagation(); toggleParentCard(this);">Back</button></div>
+                  <ul class="rc-back-list">
+                    <li><strong>Pricing:</strong> Custom (Ask for Price)</li>
+                    <li><strong>Wedding:</strong> Guest shuttles &amp; chauffeur cars</li>
+                    <li><strong>Call Centre:</strong> Shift-based corporate cabs</li>
+                    <li><strong>Fleet:</strong> Ertiga (XL 7-Seater), Aura Sedan (5-Seater), SUVs, Travellers</li>
+                  </ul>
+                  <p class="rc-back-note">Call +91 77208 35222 or message WhatsApp for fleet quotes.</p>
+                </div>
+                <div class="rc-back-actions">
+                  <button type="button" class="btn btn-primary btn-xs" onclick="event.stopPropagation(); pickService('Wedding / Event');">Get Quote</button>
+                  <a href="tel:+917720835222" class="btn btn-outline btn-xs" onclick="event.stopPropagation();">Call Now</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div style="text-align:center;margin-top:22px;display:flex;flex-wrap:wrap;justify-content:center;gap:10px;">
+          <button type="button" class="btn btn-primary btn-sm" onclick="openPoster();">Open Shareable Rate Card Poster</button>
+          <a href="https://www.justdial.com/Pune/Sahyadri-Tours-and-Travels-Near-Dattawadi-Akurdi/020PXX20-XX20-240330141150-N5H2_BZDET/service-catalog-vehicle-rental-price" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">View Full Price List on Justdial &rarr;</a>
+        </div>
+      </div>
+
+      <!-- FLEET -->
+      <div id="sec-fleet" class="sub-block">
+        <div class="sec-head">
+          <h2>Our Fleet &amp; Services</h2>
+          <p>Tap any vehicle to pre-fill the enquiry form.</p>
+        </div>
+
+        <div class="filters">
+          <button type="button" class="f-btn active" onclick="filterCars('all', this);">All Vehicles</button>
+          <button type="button" class="f-btn" onclick="filterCars('ertiga', this);">Ertiga (XL 7-Seater)</button>
+          <button type="button" class="f-btn" onclick="filterCars('sedan', this);">Aura Sedan (5-Seater)</button>
+          <button type="button" class="f-btn" onclick="filterCars('traveller', this);">Tempo Traveller</button>
+        </div>
+
+        <div class="grid-3" id="fleetList">
+          <article class="card card-hover car-item" data-cat="ertiga">
+            <div class="img-box" onclick="openLightbox('https://content.jdmagicbox.com/v2/comp/pune/h2/020pxx20.xx20.240330141150.n5h2/catalogue/sahyadri-tours-and-travels-akurdi-pune-car-rental-b491afmh56-250.jpg?w=1080&q=75','Maruti Suzuki Ertiga (XL 7-Seater)');">
+              <span>Maruti Suzuki Ertiga (XL 7-Seater)</span>
+              <img src="https://content.jdmagicbox.com/v2/comp/pune/h2/020pxx20.xx20.240330141150.n5h2/catalogue/sahyadri-tours-and-travels-akurdi-pune-car-rental-b491afmh56-250.jpg?w=1080&amp;q=75" alt="Maruti Suzuki Ertiga XL 7-Seater" loading="lazy" onerror="this.style.display='none';">
+            </div>
+            <div class="card-body">
+              <span class="tag">XL 7 Seater &middot; MUV</span>
+              <h3>Maruti Suzuki Ertiga (XL 7-Seater)</h3>
+              <p>Spacious AC XL 7-seater family MUV for Mumbai Airport, Nashik, Shirdi, Mahabaleshwar &amp; outstation round trips.</p>
+              <a href="#enquiry" class="btn btn-primary btn-sm" onclick="return bookCar('Maruti Suzuki Ertiga');">Book Now &rarr;</a>
+            </div>
+          </article>
+
+          <article class="card card-hover car-item" data-cat="sedan">
+            <div class="img-box" onclick="openLightbox('https://content.jdmagicbox.com/v2/comp/pune/h2/020pxx20.xx20.240330141150.n5h2/catalogue/sahyadri-tours-and-travels-akurdi-pune-car-rental-58x1jo6sra-250.jpg?w=1080&q=75','Aura Sedan (5-Seater)');">
+              <span>Aura Sedan (5-Seater)</span>
+              <img src="https://content.jdmagicbox.com/v2/comp/pune/h2/020pxx20.xx20.240330141150.n5h2/catalogue/sahyadri-tours-and-travels-akurdi-pune-car-rental-58x1jo6sra-250.jpg?w=1080&amp;q=75" alt="Aura 5-Seater Sedan Rental" loading="lazy" onerror="this.style.display='none';">
+            </div>
+            <div class="card-body">
+              <span class="tag">5 Seater &middot; Sedan</span>
+              <h3>Aura Sedan (5-Seater)</h3>
+              <p>Comfortable and economical 5-seater AC sedan for corporate travel, airport transfers, city rides, and drops.</p>
+              <a href="#enquiry" class="btn btn-primary btn-sm" onclick="return bookCar('Aura Sedan');">Book Now &rarr;</a>
+            </div>
+          </article>
+
+          <article class="card card-hover car-item" data-cat="traveller">
+            <div class="img-box" onclick="openLightbox('https://content.jdmagicbox.com/v2/comp/pune/h2/020pxx20.xx20.240330141150.n5h2/catalogue/sahyadri-tours-and-travels-akurdi-pune-car-rental-nbrm2pyxwn-250.jpg?w=1080&q=75','Tempo Traveller (Group Travel)');">
+              <span>Tempo Traveller (Group Travel)</span>
+              <img src="https://content.jdmagicbox.com/v2/comp/pune/h2/020pxx20.xx20.240330141150.n5h2/catalogue/sahyadri-tours-and-travels-akurdi-pune-car-rental-nbrm2pyxwn-250.jpg?w=1080&amp;q=75" alt="Tempo Traveller" loading="lazy" onerror="this.style.display='none';">
+            </div>
+            <div class="card-body">
+              <span class="tag">Group Travel</span>
+              <h3>Tempo Traveller</h3>
+              <p>Ideal for weddings, school trips, family pilgrimages, office outings, and group tours across Maharashtra.</p>
+              <a href="#enquiry" class="btn btn-primary btn-sm" onclick="return bookCar('Tempo Traveller');">Book Now &rarr;</a>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <!-- PHOTOS GALLERY -->
+      <div id="sec-photos" class="sub-block">
+        <div class="sec-head">
+          <h2>Photo Gallery</h2>
+          <p>Showing the 6 verified thumbnail images from our Justdial profile. Tap any photo to view it larger.</p>
+        </div>
+
+        <div class="count-row">
+          <span class="chip">Justdial All <strong>(31-41)</strong></span>
+          <span class="chip">Car <strong>(17)</strong></span>
+          <span class="chip">By Owner <strong>(20)</strong></span>
+          <span class="chip">Tempo Traveller <strong>(1)</strong></span>
+          <span class="chip">Latest <strong>(2-5)</strong></span>
+        </div>
+
+        <div class="grid-3" id="photoGallery">
+          <div class="card card-hover">
+            <div class="img-box" onclick="openLightbox('https://content.jdmagicbox.com/v2/comp/pune/h2/020pxx20.xx20.240330141150.n5h2/catalogue/sahyadri-tours-and-travels-akurdi-pune-car-rental-lvnr1e80mi-250.jpg?w=1080&q=75','Sahyadri Tours Latest Photo');">
+              <span>Sahyadri Tours Latest Photo</span>
+              <img src="https://content.jdmagicbox.com/v2/comp/pune/h2/020pxx20.xx20.240330141150.n5h2/catalogue/sahyadri-tours-and-travels-akurdi-pune-car-rental-lvnr1e80mi-250.jpg?w=1080&amp;q=75" alt="Sahyadri Tours latest vehicle" loading="lazy" onerror="this.style.display='none';">
+            </div>
+            <div class="media-caption">Latest Vehicle Photo (Tap to zoom)</div>
+          </div>
+
+          <div class="card card-hover">
+            <div class="img-box" onclick="openLightbox('https://content.jdmagicbox.com/v2/comp/pune/h2/020pxx20.xx20.240330141150.n5h2/catalogue/sahyadri-tours-and-travels-akurdi-pune-car-rental-7256fyafry-250.jpg?w=1080&q=75','Sahyadri Tours Owner Gallery');">
+              <span>Sahyadri Tours Owner Gallery</span>
+              <img src="https://content.jdmagicbox.com/v2/comp/pune/h2/020pxx20.xx20.240330141150.n5h2/catalogue/sahyadri-tours-and-travels-akurdi-pune-car-rental-7256fyafry-250.jpg?w=1080&amp;q=75" alt="Sahyadri Tours owner gallery" loading="lazy" onerror="this.style.display='none';">
+            </div>
+            <div class="media-caption">By Owner Gallery (Tap to zoom)</div>
+          </div>
+
+          <div class="card card-hover">
+            <div class="img-box" onclick="openLightbox('https://content.jdmagicbox.com/v2/comp/pune/h2/020pxx20.xx20.240330141150.n5h2/catalogue/sahyadri-tours-and-travels-akurdi-pune-car-rental-ig6j2rxdlp-250.jpg?w=1080&q=75','Customer Review Photo');">
+              <span>Customer Review Photo</span>
+              <img src="https://content.jdmagicbox.com/v2/comp/pune/h2/020pxx20.xx20.240330141150.n5h2/catalogue/sahyadri-tours-and-travels-akurdi-pune-car-rental-ig6j2rxdlp-250.jpg?w=1080&amp;q=75" alt="Sahyadri Tours customer review photo" loading="lazy" onerror="this.style.display='none';">
+            </div>
+            <div class="media-caption">Customer Photo (Tap to zoom)</div>
+          </div>
+
+          <div class="card card-hover">
+            <div class="img-box" onclick="openLightbox('https://content.jdmagicbox.com/v2/comp/pune/h2/020pxx20.xx20.240330141150.n5h2/catalogue/sahyadri-tours-and-travels-akurdi-pune-car-rental-b491afmh56-250.jpg?w=1080&q=75','Maruti Suzuki Ertiga (XL 7-Seater)');">
+              <span>Maruti Suzuki Ertiga (XL 7-Seater)</span>
+              <img src="https://content.jdmagicbox.com/v2/comp/pune/h2/020pxx20.xx20.240330141150.n5h2/catalogue/sahyadri-tours-and-travels-akurdi-pune-car-rental-b491afmh56-250.jpg?w=1080&amp;q=75" alt="Maruti Suzuki Ertiga XL 7-Seater" loading="lazy" onerror="this.style.display='none';">
+            </div>
+            <div class="media-caption">Ertiga XL 7-Seater (Tap to zoom)</div>
+          </div>
+
+          <div class="card card-hover">
+            <div class="img-box" onclick="openLightbox('https://content.jdmagicbox.com/v2/comp/pune/h2/020pxx20.xx20.240330141150.n5h2/catalogue/sahyadri-tours-and-travels-akurdi-pune-car-rental-58x1jo6sra-250.jpg?w=1080&q=75','Aura Sedan (5-Seater)');">
+              <span>Aura Sedan (5-Seater)</span>
+              <img src="https://content.jdmagicbox.com/v2/comp/pune/h2/020pxx20.xx20.240330141150.n5h2/catalogue/sahyadri-tours-and-travels-akurdi-pune-car-rental-58x1jo6sra-250.jpg?w=1080&amp;q=75" alt="Aura 5-Seater Sedan Rental" loading="lazy" onerror="this.style.display='none';">
+            </div>
+            <div class="media-caption">Aura 5-Seater Sedan (Tap to zoom)</div>
+          </div>
+
+          <div class="card card-hover">
+            <div class="img-box" onclick="openLightbox('https://content.jdmagicbox.com/v2/comp/pune/h2/020pxx20.xx20.240330141150.n5h2/catalogue/sahyadri-tours-and-travels-akurdi-pune-car-rental-nbrm2pyxwn-250.jpg?w=1080&q=75','Tempo Traveller');">
+              <span>Tempo Traveller</span>
+              <img src="https://content.jdmagicbox.com/v2/comp/pune/h2/020pxx20.xx20.240330141150.n5h2/catalogue/sahyadri-tours-and-travels-akurdi-pune-car-rental-nbrm2pyxwn-250.jpg?w=1080&amp;q=75" alt="Tempo Traveller" loading="lazy" onerror="this.style.display='none';">
+            </div>
+            <div class="media-caption">Tempo Traveller (Tap to zoom)</div>
+          </div>
+        </div>
+
+        <div class="info-box">
+          Only these <strong>6 thumbnail URLs</strong> are directly exposed on the public Justdial listing. View the full gallery (Car, By Owner, Tempo Traveller &amp; Latest) directly on our Justdial Photos page.
+          <div style="margin-top:12px;">
+            <a href="https://www.justdial.com/Pune/Sahyadri-Tours-and-Travels-Near-Dattawadi-Akurdi/020PXX20-XX20-240330141150-N5H2_BZDET/photos" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">Open All Photos on Justdial &rarr;</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- VIDEOS -->
+      <div id="sec-videos" class="sub-block">
+        <div class="sec-head">
+          <h2>Video Showcase</h2>
+          <p>Justdial lists <strong>7 videos</strong> on our profile. Direct video file links are not publicly exposed outside Justdial, so all videos open directly on our Justdial Videos page.</p>
+        </div>
+
+        <div class="info-box">
+          Watch all profile videos directly on our Justdial listing.
+          <div style="margin-top:12px;">
+            <a href="https://www.justdial.com/Pune/Sahyadri-Tours-and-Travels-Near-Dattawadi-Akurdi/020PXX20-XX20-240330141150-N5H2_BZDET/videos" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Watch Videos on Justdial &rarr;</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- REVIEWS -->
+      <div id="sec-reviews" class="sub-block">
+        <div class="sec-head">
+          <h2>Customer Reviews (4.9 &#9733; &middot; 39 Ratings)</h2>
+          <p>Recent 5.0-star feedback excerpts published on our Justdial listing.</p>
+        </div>
+
+        <div class="grid-3">
+          <div class="card card-body">
+            <div class="rev-head">
+              <span class="rev-name">Nikita More</span>
+              <span class="rev-stars">5.0 &#9733;</span>
+            </div>
+            <p class="rev-text">&ldquo;I recently used Sahyadri Tours and Travels for my transportation needs, and I must say, their service was exceptional! The vehicles were clean and...&rdquo;</p>
+            <div class="rev-reply"><strong>Owner Response</strong>Appreciate the positive feedback on the trip &mdash; thanks for sharing your experience with us.</div>
+          </div>
+
+          <div class="card card-body">
+            <div class="rev-head">
+              <span class="rev-name">Surekha</span>
+              <span class="rev-stars">5.0 &#9733;</span>
+            </div>
+            <p class="rev-text">&ldquo;Respect, good manners, polite and much more. Very cooperative person Guru. I will like to travel with him always. No harsh driving, confident...&rdquo;</p>
+            <div class="rev-reply"><strong>Owner Response</strong>Thank you so much for your valuable feedback and kind words! Happy you had a safe, comfortable journey.</div>
+          </div>
+
+          <div class="card card-body">
+            <div class="rev-head">
+              <span class="rev-name">Amit Kumbhar</span>
+              <span class="rev-stars">5.0 &#9733;</span>
+            </div>
+            <p class="rev-text">&ldquo;I recently had the pleasure of using Sahyadri Tours and Travels for my transportation needs, and I must say, their service was exemplary!&rdquo;</p>
+            <div class="rev-reply"><strong>Owner Response</strong>Thanks for sharing your experience with Sahyadri Tours and Travels.</div>
+          </div>
+
+          <div class="card card-body">
+            <div class="rev-head">
+              <span class="rev-name">Verified Caller</span>
+              <span class="rev-stars">5.0 &#9733;</span>
+            </div>
+            <p class="rev-text">&ldquo;I had an excellent experience with Sahyadri Tours and Travels. They responded very fast when I needed to book my transportation. The vehicle was clean...&rdquo;</p>
+            <div class="rev-reply"><strong>Owner Response</strong>We&rsquo;re glad you felt comfortable and happy with the booking.</div>
+          </div>
+
+          <div class="card card-body">
+            <div class="rev-head">
+              <span class="rev-name">Narayan Gore</span>
+              <span class="rev-stars">5.0 &#9733;</span>
+            </div>
+            <p class="rev-text">&ldquo;Sahyadri Tours and Travels is excellent! Their Flexi-ticket option is very helpful. The service is good, and the prices are reasonable.&rdquo;</p>
+            <div class="rev-reply"><strong>Owner Response</strong>Happy to hear you found the experience simple and reassuring &mdash; that&rsquo;s exactly what we aim for.</div>
+          </div>
+        </div>
+
+        <div style="text-align:center;margin-top:20px;">
+          <a href="https://www.justdial.com/Pune/Sahyadri-Tours-and-Travels-Near-Dattawadi-Akurdi/020PXX20-XX20-240330141150-N5H2_BZDET/reviews" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">Read All 39 Reviews on Justdial &rarr;</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ENQUIRY PAGE -->
+  <section id="enquiry" class="page-section">
+    <div class="container">
+      <div class="sec-head">
+        <h2>Quick Trip Enquiry</h2>
+        <p>Enter your pickup, drop &amp; trip details and send directly on WhatsApp (+91 70285 60428). Our team will reply with your confirmed fare quote.</p>
+      </div>
+
+      <datalist id="placeSuggestions">
+        <option value="Akurdi, Pune"></option>
+        <option value="Nigdi, Pimpri-Chinchwad"></option>
+        <option value="Chinchwad, Pune"></option>
+        <option value="Pimpri, Pune"></option>
+        <option value="Ravet, Pune"></option>
+        <option value="Wakad, Pune"></option>
+        <option value="Hinjewadi, Pune"></option>
+        <option value="Baner, Pune"></option>
+        <option value="Pimple Saudagar, Pune"></option>
+        <option value="Bhosari, Pune"></option>
+        <option value="Chakan, Pune"></option>
+        <option value="Talegaon, Pune"></option>
+        <option value="Alandi, Pune"></option>
+        <option value="Shivajinagar, Pune"></option>
+        <option value="Pune Railway Station"></option>
+        <option value="Pune Airport (Lohegaon)"></option>
+        <option value="Kothrud, Pune"></option>
+        <option value="Swargate, Pune"></option>
+        <option value="Katraj, Pune"></option>
+        <option value="Hadapsar, Pune"></option>
+        <option value="Viman Nagar, Pune"></option>
+        <option value="Kharadi, Pune"></option>
+        <option value="Wagholi, Pune"></option>
+        <option value="Lonavala"></option>
+        <option value="Khandala"></option>
+        <option value="Lavasa"></option>
+        <option value="Bhimashankar"></option>
+        <option value="Jejuri"></option>
+        <option value="Mumbai"></option>
+        <option value="Mumbai Airport (T2)"></option>
+        <option value="Mumbai Airport (T1)"></option>
+        <option value="Navi Mumbai (Vashi)"></option>
+        <option value="Thane"></option>
+        <option value="Panvel"></option>
+        <option value="Nashik"></option>
+        <option value="Shirdi"></option>
+        <option value="Trimbakeshwar"></option>
+        <option value="Mahabaleshwar"></option>
+        <option value="Panchgani"></option>
+        <option value="Satara"></option>
+        <option value="Karad"></option>
+        <option value="Kolhapur"></option>
+        <option value="Sangli"></option>
+        <option value="Solapur"></option>
+        <option value="Chhatrapati Sambhajinagar (Aurangabad)"></option>
+        <option value="Ahilyanagar (Ahmednagar)"></option>
+        <option value="Alibaug"></option>
+        <option value="Ratnagiri"></option>
+        <option value="Ganpatipule"></option>
+        <option value="Malvan"></option>
+        <option value="Tarkarli"></option>
+        <option value="Goa (Panaji)"></option>
+        <option value="Surat"></option>
+        <option value="Baramati"></option>
+        <option value="Ambajogai"></option>
+        <option value="Latur"></option>
+        <option value="Nanded"></option>
+        <option value="Nagpur"></option>
+        <option value="Hyderabad"></option>
+        <option value="Bengaluru"></option>
+      </datalist>
+
+      <div class="form-card">
+        <form id="enquiryForm" onsubmit="return sendWA(event);">
+          <div class="form-grid">
+            <div class="field">
+              <label for="cName">Your Name *</label>
+              <input id="cName" type="text" placeholder="e.g., Rahul Patil" required>
+            </div>
+            <div class="field">
+              <label for="cPhone">Mobile Number *</label>
+              <input id="cPhone" type="tel" placeholder="10-digit mobile number" required>
+            </div>
+          </div>
+
+          <div class="form-grid">
+            <div class="field">
+              <label for="cPickup">Pickup Location *</label>
+              <input id="cPickup" type="text" list="placeSuggestions" placeholder="e.g., Akurdi, Pune" required oninput="onRouteInput();" onchange="calculateRoute(true);">
+            </div>
+            <div class="field">
+              <label for="cDrop">Drop / Destination *</label>
+              <input id="cDrop" type="text" list="placeSuggestions" placeholder="e.g., Mumbai Airport (T2)" required oninput="onRouteInput();" onchange="calculateRoute(true);">
+            </div>
+          </div>
+
+          <div class="form-grid">
+            <div class="field">
+              <label for="cDate">Travel Date *</label>
+              <input id="cDate" type="date" required>
+            </div>
+            <div class="field">
+              <label for="cTrip">Trip Type</label>
+              <select id="cTrip">
+                <option value="One-Way Drop">One-Way Drop</option>
+                <option value="Round Trip / Outstation">Round Trip / Outstation</option>
+                <option value="Airport Transfer">Airport Transfer</option>
+                <option value="Local Pune Ride">Local Pune Ride</option>
+                <option value="Wedding / Event">Wedding / Event</option>
+                <option value="Corporate Travel">Corporate Travel</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="cCar">Preferred Vehicle</label>
+            <select id="cCar">
+              <option value="Maruti Suzuki Ertiga">Maruti Suzuki Ertiga (XL 7-Seater)</option>
+              <option value="Aura Sedan">Aura Sedan (5-Seater)</option>
+              <option value="SUV / 8-Seater MUV">SUV / 8-Seater MUV</option>
+              <option value="Tempo Traveller">Tempo Traveller (Group)</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="cNotes">Trip Notes (Optional)</label>
+            <textarea id="cNotes" rows="3" placeholder="Number of passengers, pickup time, luggage or return details..."></textarea>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn-wa" id="waSubmitBtn">Send on WhatsApp</button>
+            <button type="button" class="btn btn-outline" onclick="copyMsg();">Copy Enquiry</button>
+            <a href="tel:+917720835222" class="btn btn-primary">Call +91 77208 35222</a>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT PAGE -->
+  <section id="contact" class="page-section">
+    <div class="container">
+      <div class="sec-head">
+        <h2>Contact Us</h2>
+        <p>Reach Sahyadri Tours and Travels directly for quotes and vehicle availability.</p>
+      </div>
+
+      <div class="grid-3">
+        <div class="card card-hover contact-card">
+          <h3>Call Contact</h3>
+          <p>For quick phone bookings and immediate vehicle availability:</p>
+          <a href="tel:+917720835222" class="btn btn-primary">Call +91 77208 35222</a>
+        </div>
+
+        <div class="card card-hover contact-card">
+          <h3>WhatsApp Contact</h3>
+          <p>Send route details, dates, and get instant fare quotes:</p>
+          <a href="https://wa.me/917028560428?text=Hello%20Sahyadri%20Tours%20and%20Travels,%20I%20would%20like%20to%20enquire%20about%20a%20car%20rental." target="_blank" rel="noopener noreferrer" class="btn btn-wa">WhatsApp +91 70285 60428</a>
+        </div>
+
+        <div class="card card-hover contact-card">
+          <h3>Office Address</h3>
+          <p>Shop No. 3, Om Gagangiri Upkar Chambers, Near Dattawadi, Akurdi Main Road, Akurdi, Pune &ndash; 411035, Maharashtra</p>
+          <p><strong>Hours:</strong> Mon&ndash;Sun, 7:00 AM &ndash; 11:00 PM</p>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;">
+            <a href="https://jsdl.in/RSL-KEB1797941704" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">Justdial Profile</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="info-box" style="margin-top:24px;">
+        <strong>All Justdial Profile Pages:</strong>
+        <div style="margin-top:10px;display:flex;flex-wrap:wrap;justify-content:center;gap:8px;">
+          <a href="https://www.justdial.com/Pune/Sahyadri-Tours-and-Travels-Near-Dattawadi-Akurdi/020PXX20-XX20-240330141150-N5H2_BZDET" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">Overview</a>
+          <a href="https://www.justdial.com/Pune/Sahyadri-Tours-and-Travels-Near-Dattawadi-Akurdi/020PXX20-XX20-240330141150-N5H2_BZDET/service-catalog-vehicle-rental-price" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">Price List</a>
+          <a href="https://www.justdial.com/Pune/Sahyadri-Tours-and-Travels-Near-Dattawadi-Akurdi/020PXX20-XX20-240330141150-N5H2_BZDET/photos" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">Photos</a>
+          <a href="https://www.justdial.com/Pune/Sahyadri-Tours-and-Travels-Near-Dattawadi-Akurdi/020PXX20-XX20-240330141150-N5H2_BZDET/videos" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">Videos</a>
+          <a href="https://www.justdial.com/Pune/Sahyadri-Tours-and-Travels-Near-Dattawadi-Akurdi/020PXX20-XX20-240330141150-N5H2_BZDET/reviews" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">Reviews</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- OWNER-ONLY PRIVATE FARE CALCULATOR (#owner - not linked in navigation) -->
+  <section id="owner" class="page-section">
+    <div class="container">
+      <div class="sec-head">
+        <h2>Owner Fare Summary &amp; Decoder</h2>
+        <p>Paste a WhatsApp enquiry message (containing the Booking Ref) or enter trip details below to view total distance, rate/km, and estimated fare privately.</p>
+      </div>
+
+      <div class="ow-card">
+        <h3>1. Paste WhatsApp Enquiry</h3>
+        <p class="ow-sub">Tap <strong>Paste &amp; Decode</strong> after copying an enquiry message from WhatsApp. Distance, trip type, and vehicle are decoded automatically.</p>
+        <div class="field">
+          <textarea id="owPaste" rows="4" placeholder="Paste customer WhatsApp message or Ref code (ST-XXXXXX-XXXXXX-XXXXXX)..."></textarea>
+        </div>
+        <div class="form-actions">
+          <button type="button" class="btn btn-primary btn-sm" onclick="pasteAndDecode();">Paste &amp; Decode</button>
+          <button type="button" class="btn btn-outline btn-sm" onclick="decodeOwnerInput();">Decode Text</button>
+          <button type="button" class="btn btn-outline btn-sm" onclick="clearOwnerForm();">Clear</button>
+          <button type="button" class="btn btn-outline btn-sm" onclick="openPage('home');">Exit to Site</button>
+        </div>
+      </div>
+
+      <div class="ow-card">
+        <h3>2. Private Fare Breakdown</h3>
+        <div class="form-grid">
+          <div class="field">
+            <label for="owName">Customer Name</label>
+            <input id="owName" type="text" placeholder="Customer name">
+          </div>
+          <div class="field">
+            <label for="owPhone">Customer Mobile</label>
+            <input id="owPhone" type="tel" placeholder="10-digit mobile">
+          </div>
+        </div>
+
+        <div class="form-grid">
+          <div class="field">
+            <label for="owPickup">Pickup</label>
+            <input id="owPickup" type="text" list="placeSuggestions" placeholder="Pickup location" oninput="renderOwnerSummary();">
+          </div>
+          <div class="field">
+            <label for="owDrop">Drop</label>
+            <input id="owDrop" type="text" list="placeSuggestions" placeholder="Drop location" oninput="renderOwnerSummary();">
+          </div>
+        </div>
+
+        <div class="form-grid">
+          <div class="field">
+            <label for="owDate">Travel Date</label>
+            <input id="owDate" type="date">
+          </div>
+          <div class="field">
+            <label for="owTrip">Trip Type</label>
+            <select id="owTrip" onchange="renderOwnerSummary();">
+              <option value="One-Way Drop">One-Way Drop (1&times; Distance)</option>
+              <option value="Round Trip / Outstation">Round Trip / Outstation (2&times; Distance)</option>
+              <option value="Airport Transfer">Airport Transfer (1&times; Distance)</option>
+              <option value="Local Pune Ride">Local Pune Ride (1&times; Distance)</option>
+              <option value="Wedding / Event">Wedding / Event (Package)</option>
+              <option value="Corporate Travel">Corporate Travel (Monthly)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-grid">
+          <div class="field">
+            <label for="owCar">Vehicle</label>
+            <select id="owCar" onchange="renderOwnerSummary();">
+              <option value="Maruti Suzuki Ertiga">Maruti Suzuki Ertiga (XL 7-Seater)</option>
+              <option value="Aura Sedan">Aura Sedan (5-Seater)</option>
+              <option value="SUV / 8-Seater MUV">SUV / 8-Seater MUV</option>
+              <option value="Tempo Traveller">Tempo Traveller (Group)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="owDistance">One-Way Distance (km)</label>
+            <div style="display:flex;gap:8px;">
+              <input id="owDistance" type="number" min="0" max="5000" step="1" placeholder="km" oninput="onOwnerManualDist();">
+              <button type="button" class="btn btn-outline btn-xs" onclick="recalcOwnerRoute();" style="white-space:nowrap;">Recalc</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-grid">
+          <div class="field">
+            <label for="owDays">Trip Days (Allowance / Min km)</label>
+            <input id="owDays" type="number" min="1" max="30" step="1" value="1" oninput="renderOwnerSummary();">
+          </div>
+          <div class="field">
+            <label for="owExtras">Extra Tolls / Parking (&#8377;)</label>
+            <input id="owExtras" type="number" min="0" max="50000" step="50" value="0" oninput="renderOwnerSummary();">
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="owNotes">Customer Notes</label>
+          <input id="owNotes" type="text" placeholder="Optional notes from enquiry">
+        </div>
+
+        <div class="ow-summary" aria-live="polite">
+          <div class="eq-sum-top">
+            <span class="eq-sum-title">Owner Estimate Summary</span>
+            <span class="eq-badge" id="owSourceBadge">Waiting</span>
+          </div>
+          <div class="eq-sum-grid">
+            <div class="eq-kv"><span>Route</span><strong id="owSumRoute">&mdash;</strong></div>
+            <div class="eq-kv"><span>Vehicle &amp; Rate</span><strong id="owSumRate">&mdash;</strong></div>
+            <div class="eq-kv"><span>One-Way / Drive Time</span><strong id="owSumOneWay">&mdash;</strong></div>
+            <div class="eq-kv"><span>Billable Distance</span><strong id="owSumBillable">&mdash;</strong></div>
+            <div class="eq-kv"><span>Base Fare + Extras</span><strong id="owSumBreak">&mdash;</strong></div>
+            <div class="eq-kv"><span>Justdial Band (&#8377;11&ndash;&#8377;25/km)</span><strong id="owSumJD">&mdash;</strong></div>
+          </div>
+          <div class="eq-total-bar">
+            <div>
+              <span class="eq-total-lbl" id="owTotalLbl">Estimated Fare</span>
+              <span class="eq-total-sub" id="owTotalSub">Internal calculation &mdash; visible only here</span>
+            </div>
+            <div class="eq-total-amt" id="owTotalAmt">&mdash;</div>
+          </div>
+        </div>
+
+        <div class="field" style="margin-top:14px;">
+          <label for="owFinalQuote">Final Quote to Send Customer (&#8377;, optional override)</label>
+          <input id="owFinalQuote" type="number" min="0" max="500000" step="50" placeholder="Leave blank to use Estimated Fare">
+        </div>
+
+        <div class="form-actions">
+          <button type="button" class="btn btn-wa btn-sm" onclick="sendQuoteToCustomer();">Send Quote on WhatsApp</button>
+          <button type="button" class="btn btn-primary btn-sm" onclick="copyOwnerSummary();">Copy Full Summary</button>
+          <button type="button" class="btn btn-outline btn-sm" onclick="copyCustomerQuote();">Copy Customer Quote</button>
+        </div>
+      </div>
+
+      <div class="ow-card">
+        <h3>3. Your Rate Settings (Saved on This Device)</h3>
+        <p class="ow-sub">Customize per-km rates, outstation minimum km/day, and driver allowance. Saved in this browser&rsquo;s <code>localStorage</code> and never shown on the customer Enquiry page.</p>
+        <div class="ow-rates-grid">
+          <div class="field">
+            <label for="rtAura">Aura Sedan (&#8377;/km)</label>
+            <input id="rtAura" type="number" min="1" max="200" step="1">
+          </div>
+          <div class="field">
+            <label for="rtErtiga">Ertiga XL 7-Seater (&#8377;/km)</label>
+            <input id="rtErtiga" type="number" min="1" max="200" step="1">
+          </div>
+          <div class="field">
+            <label for="rtSuv">SUV / 8-Seater (&#8377;/km)</label>
+            <input id="rtSuv" type="number" min="1" max="200" step="1">
+          </div>
+          <div class="field">
+            <label for="rtTrav">Tempo Traveller (&#8377;/km)</label>
+            <input id="rtTrav" type="number" min="1" max="200" step="1">
+          </div>
+          <div class="field">
+            <label for="rtMinKm">Round-Trip Min km/day</label>
+            <input id="rtMinKm" type="number" min="0" max="600" step="10">
+          </div>
+          <div class="field">
+            <label for="rtAllow">Driver Allowance (&#8377;/day)</label>
+            <input id="rtAllow" type="number" min="0" max="5000" step="50">
+          </div>
+        </div>
+        <div class="form-actions">
+          <button type="button" class="btn btn-primary btn-sm" onclick="saveOwnerRates();">Save Rates</button>
+          <button type="button" class="btn btn-outline btn-sm" onclick="resetOwnerRates();">Reset Defaults</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p><strong>Sahyadri Tours and Travels</strong> &middot; Akurdi, Pune</p>
+    <p>Mon&ndash;Sun: 7:00 AM &ndash; 11:00 PM &middot; 4.9 &#9733; (39 Ratings)</p>
+    <p>
+      Call: <a href="tel:+917720835222" style="color:#f5b942;font-weight:600;">+91 77208 35222</a>
+      &nbsp;|&nbsp;
+      WhatsApp: <a href="https://wa.me/917028560428" target="_blank" rel="noopener noreferrer" style="color:#22c55e;font-weight:600;">+91 70285 60428</a>
+    </p>
+    <p><a href="https://jsdl.in/RSL-KEB1797941704" target="_blank" rel="noopener noreferrer" style="color:#cbd5e1;text-decoration:underline;">Justdial Profile</a></p>
+    <p style="font-size:0.78rem;margin-top:8px;">&copy; 2026 Sahyadri Tours and Travels. All rights reserved.</p>
+  </footer>
+
+  <!-- Floating WhatsApp Button -->
+  <a href="https://wa.me/917028560428?text=Hello%20Sahyadri%20Tours%20and%20Travels,%20I%20need%20a%20ride%20quote." target="_blank" rel="noopener noreferrer" class="wa-float" aria-label="Chat on WhatsApp">
+    <svg width="30" height="30" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <path d="M16 3C8.82 3 3 8.64 3 15.6C3 18.12 3.76 20.46 5.08 22.42L3.5 28.5L9.86 26.84C11.74 27.72 13.82 28.2 16 28.2C23.18 28.2 29 22.56 29 15.6C29 8.64 23.18 3 16 3Z" fill="#16a34a" stroke="#ffffff" stroke-width="2.2" stroke-linejoin="round"/>
+      <g transform="translate(8,8)">
+        <path d="M4.2 1.2L6.6 4.4L5.1 5.9C6.1 7.9 8.1 9.9 10.1 10.9L11.6 9.4L14.8 11.8C15.1 12.1 15.1 12.6 14.8 12.9L13.1 14.6C12.3 15.4 11.1 15.6 10.1 15.1C6.2 13.3 2.7 9.8 0.9 5.9C0.4 4.9 0.6 3.7 1.4 2.9L3.1 1.2C3.4 0.9 3.9 0.9 4.2 1.2Z" fill="#ffffff"/>
+      </g>
+    </svg>
+  </a>
+
+  <!-- Shareable Digital Rate Card Poster Modal -->
+  <div id="posterModal" class="poster-modal" onclick="closePoster(event);">
+    <div class="poster-sheet" onclick="event.stopPropagation();">
+      <button type="button" class="lb-close" aria-label="Close rate card poster" onclick="closePoster();">&times;</button>
+      <div class="poster-head">
+        <span class="p-badge">Digital Rate Card &middot; 4.9 &#9733; (39)</span>
+        <h3>Sahyadri Tours &amp; Travels</h3>
+        <p>Akurdi, Pune &middot; Est. 2025 &middot; 7:00 AM &ndash; 11:00 PM</p>
+      </div>
+      <table class="poster-table">
+        <thead>
+          <tr><th>Service</th><th>Justdial Range</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Airport Transfer</td><td>&#8377;11 &ndash; &#8377;25</td></tr>
+          <tr><td>Local Ride</td><td>&#8377;11 &ndash; &#8377;25</td></tr>
+          <tr><td>One Way Drop</td><td>&#8377;11 &ndash; &#8377;25</td></tr>
+          <tr><td>Round Trip</td><td>&#8377;11 &ndash; &#8377;25</td></tr>
+          <tr><td>Outstation Package</td><td>&#8377;1,800 &ndash; &#8377;5,000</td></tr>
+          <tr><td>Events</td><td>&#8377;1,800 &ndash; &#8377;5,000</td></tr>
+          <tr><td>Monthly Rental</td><td>&#8377;12,000 &ndash; &#8377;40,000</td></tr>
+          <tr><td>Wedding &amp; Call Centre</td><td>Ask for Price</td></tr>
+        </tbody>
+      </table>
+      <div class="poster-foot">
+        <div><strong>Ertiga (XL 7-Seater) &bull; Aura Sedan (5-Seater) &bull; SUV/MUV &bull; Tempo Travellers</strong></div>
+        <div>Call: +91 77208 35222 &nbsp;|&nbsp; WhatsApp: +91 70285 60428</div>
+        <div style="color:#94a3b8;font-size:0.71rem;margin-top:3px;">Indicative ranges from Justdial listing. Confirm final fare before booking.</div>
+      </div>
+      <div class="poster-actions">
+        <button type="button" class="btn btn-wa btn-xs" onclick="sharePosterWA();">Forward Rate Card</button>
+        <button type="button" class="btn btn-outline btn-xs" onclick="copyPosterText();">Copy Rate Card</button>
+        <a href="https://www.justdial.com/Pune/Sahyadri-Tours-and-Travels-Near-Dattawadi-Akurdi/020PXX20-XX20-240330141150-N5H2_BZDET/service-catalog-vehicle-rental-price" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-xs">Justdial Link</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Fullscreen Photo Lightbox -->
+  <div id="lightbox" class="lightbox" onclick="closeLightbox(event);">
+    <button type="button" class="lb-close" aria-label="Close preview" onclick="closeLightbox();">&times;</button>
+    <img id="lbImg" src="" alt="Preview">
+    <div id="lbCap" class="lightbox-cap"></div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    /* ================================================================
+       OWNER CONFIG
+       Optional: Paste a Google Apps Script Web App URL below to receive
+       full trip distance + fare summary privately in Gmail/Sheets.
+       ================================================================ */
+    var WHATSAPP_NUMBER = "917028560428";
+    var OWNER_WEBHOOK_URL = "";
+    var JD_MIN_KM_RATE = 11;
+    var JD_MAX_KM_RATE = 25;
+    var RATE_STORAGE_KEY = "sahyadri_owner_rates_v1";
+
+    var CAR_LIST = [
+      "Aura Sedan",
+      "Maruti Suzuki Ertiga",
+      "SUV / 8-Seater MUV",
+      "Tempo Traveller"
+    ];
+
+    var TRIP_LIST = [
+      "One-Way Drop",
+      "Round Trip / Outstation",
+      "Airport Transfer",
+      "Local Pune Ride",
+      "Wedding / Event",
+      "Corporate Travel"
+    ];
+
+    var SRC_LIST = [
+      "Not detected",
+      "Approx. Hub Estimate",
+      "Live Road Route",
+      "Approx. Road Estimate",
+      "Manual Entry"
+    ];
+
+    var DEFAULT_OWNER_RATES = {
+      "Aura Sedan": 12,
+      "Maruti Suzuki Ertiga": 16,
+      "SUV / 8-Seater MUV": 18,
+      "Tempo Traveller": 24,
+      minKmPerDay: 0,
+      driverAllowancePerDay: 0
+    };
+
+    var VEHICLE_META = {
+      "Aura Sedan":           { shortName: "Aura 5-Seater Sedan", seats: "5-Seater Sedan",   desc: "Comfortable and economical 5-seater AC sedan for corporate travel, airport drops, and local rides." },
+      "Maruti Suzuki Ertiga": { shortName: "Ertiga XL 7-Seater",  seats: "XL 7-Seater MUV",  desc: "Spacious AC XL 7-seater family MUV ideal for Mumbai, Nashik, Shirdi, Mahabaleshwar & outstation trips." },
+      "SUV / 8-Seater MUV":   { shortName: "SUV / 8-Seater",      seats: "8-Seater MUV/SUV", desc: "High-comfort 8-seater option for larger families, luggage, and long Maharashtra highway journeys." },
+      "Tempo Traveller":      { shortName: "Tempo Traveller",     seats: "Group Travel",     desc: "Spacious group vehicle suited for weddings, pilgrimages, office outings, and tour groups." }
+    };
+
+    var TRIP_CONFIG = {
+      "One-Way Drop":             { mult: 1, mode: "km",      label: "1x One-Way" },
+      "Round Trip / Outstation":  { mult: 2, mode: "km",      label: "2x Round-Trip" },
+      "Airport Transfer":         { mult: 1, mode: "km",      label: "1x Airport Transfer" },
+      "Local Pune Ride":          { mult: 1, mode: "km",      label: "1x Local Ride" },
+      "Wedding / Event":          { mult: 1, mode: "pkg",     pkgMin: 1800,  pkgMax: 5000,  label: "Event Package" },
+      "Corporate Travel":         { mult: 1, mode: "monthly", pkgMin: 12000, pkgMax: 40000, label: "Monthly Rental" }
+    };
+
+    var SERVICE_GUIDE = {
+      oneway:     { name: "One Way Drop",          trip: "One-Way Drop",            band: "\u20B911 \u2013 \u20B925",           note: "Justdial public listing band. Final fare is confirmed directly by our team after you send your enquiry." },
+      round:      { name: "Round Trip",            trip: "Round Trip / Outstation", band: "\u20B911 \u2013 \u20B925",           note: "Justdial public listing band. Share your return date & route to receive a confirmed round-trip quote." },
+      airport:    { name: "Airport Transfer",      trip: "Airport Transfer",        band: "\u20B911 \u2013 \u20B925",           note: "Justdial public listing band. Share terminal & pickup time for an exact quote." },
+      local:      { name: "Local Ride",            trip: "Local Pune Ride",         band: "\u20B911 \u2013 \u20B925",           note: "Justdial public listing band. Confirm city hours/km quote directly on WhatsApp." },
+      outstation: { name: "Outstation Package",    trip: "Round Trip / Outstation", band: "\u20B91,800 \u2013 \u20B95,000",     note: "Justdial public package band. Final package depends on route, days & vehicle." },
+      events:     { name: "Events",                trip: "Wedding / Event",         band: "\u20B91,800 \u2013 \u20B95,000",     note: "Justdial public package band. Multi-vehicle coordination available on enquiry." },
+      monthly:    { name: "Monthly Rental",        trip: "Corporate Travel",        band: "\u20B912,000 \u2013 \u20B940,000",   note: "Justdial public monthly band. Share commute route & schedule for a tailored contract." },
+      custom:     { name: "Wedding & Call Centre", trip: "Wedding / Event",         band: "Ask for Price",                      note: "Custom fleet quote listed on Justdial. Share date, area & vehicle count for a quote." }
+    };
+
+    var REF_MASK = [0xA7, 0x3C, 0x91, 0x5E, 0xD2, 0x4B, 0x68, 0xF3];
+
+    /* Built-in Pune / PCMC & Maharashtra hub coordinates */
+    var HUB_COORDS = {
+      "chhatrapati sambhajinagar": [19.8762, 75.3433],
+      "pimple saudagar":           [18.5984, 73.7959],
+      "pune railway station":      [18.5289, 73.8744],
+      "mumbai airport t1":         [19.0914, 72.8529],
+      "mumbai airport t2":         [19.0896, 72.8656],
+      "mumbai airport":            [19.0896, 72.8656],
+      "pune station":              [18.5289, 73.8744],
+      "pune airport":              [18.5793, 73.9089],
+      "trimbakeshwar":             [19.9322, 73.5307],
+      "mahabaleshwar":             [17.9307, 73.6477],
+      "bhimashankar":              [19.0720, 73.5356],
+      "shivajinagar":              [18.5308, 73.8475],
+      "viman nagar":               [18.5679, 73.9143],
+      "navi mumbai":               [19.0771, 72.9986],
+      "ahilyanagar":               [19.0948, 74.7480],
+      "ahmednagar":                [19.0948, 74.7480],
+      "aurangabad":                [19.8762, 75.3433],
+      "ganpatipule":               [17.1449, 73.2665],
+      "pimpri-chinchwad":          [18.6279, 73.8009],
+      "chinchwad":                 [18.6298, 73.7997],
+      "hinjewadi":                 [18.5913, 73.7389],
+      "panchgani":                 [17.9240, 73.8007],
+      "ambajogai":                 [18.7327, 76.3863],
+      "ratnagiri":                 [16.9902, 73.3120],
+      "hyderabad":                 [17.3850, 78.4867],
+      "bengaluru":                 [12.9716, 77.5946],
+      "bangalore":                 [12.9716, 77.5946],
+      "lohegaon":                  [18.5793, 73.9089],
+      "hadapsar":                  [18.5089, 73.9259],
+      "swargate":                  [18.5018, 73.8636],
+      "lonavala":                  [18.7557, 73.4091],
+      "khandala":                  [18.7634, 73.3768],
+      "talegaon":                  [18.7350, 73.6756],
+      "kolhapur":                  [16.7050, 74.2433],
+      "baramati":                  [18.1516, 74.5777],
+      "tarkarli":                  [16.0176, 73.4950],
+      "kothrud":                   [18.5074, 73.8077],
+      "kharadi":                   [18.5515, 73.9465],
+      "wagholi":                   [18.5793, 73.9823],
+      "bhosari":                   [18.6288, 73.8469],
+      "alibaug":                   [18.6414, 72.8722],
+      "solapur":                   [17.6599, 75.9064],
+      "akurdi":                    [18.6476, 73.7654],
+      "pimpri":                    [18.6279, 73.8009],
+      "katraj":                    [18.4529, 73.8552],
+      "chakan":                    [18.7606, 73.8636],
+      "alandi":                    [18.6775, 73.8980],
+      "jejuri":                    [18.2768, 74.1610],
+      "lavasa":                    [18.4054, 73.5065],
+      "panvel":                    [18.9894, 73.1175],
+      "nashik":                    [19.9975, 73.7898],
+      "shirdi":                    [19.7645, 74.4762],
+      "satara":                    [17.6805, 74.0183],
+      "sangli":                    [16.8524, 74.5815],
+      "malvan":                    [16.0587, 73.4650],
+      "nanded":                    [19.1383, 77.3210],
+      "nagpur":                    [21.1458, 79.0882],
+      "panaji":                    [15.4909, 73.8278],
+      "mumbai":                    [19.0760, 72.8777],
+      "nigdi":                     [18.6517, 73.7684],
+      "ravet":                     [18.6517, 73.7440],
+      "wakad":                     [18.5987, 73.7688],
+      "baner":                     [18.5590, 73.7868],
+      "thane":                     [19.2183, 72.9781],
+      "karad":                     [17.2899, 74.1818],
+      "latur":                     [18.4088, 76.5604],
+      "surat":                     [21.1702, 72.8311],
+      "vashi":                     [19.0771, 72.9986],
+      "pune":                      [18.5204, 73.8567],
+      "goa":                       [15.4909, 73.8278]
+    };
+
+    var HUB_KEYS_SORTED = [];
+    for (var hk in HUB_COORDS) {
+      if (HUB_COORDS.hasOwnProperty(hk)) HUB_KEYS_SORTED.push(hk);
+    }
+    HUB_KEYS_SORTED.sort(function (a, b) { return b.length - a.length; });
+
+    var toastTimer = null;
+    var activeSvcKey = "oneway";
+    var estCarName = "Maruti Suzuki Ertiga";
+    var allFlipped = false;
+    var ownerHoldTimer = null;
+    var ownerJustOpened = false;
+
+    /* Silent customer-side background route state (never shown in UI) */
+    var eqState = {
+      distanceKm: 0,
+      durationMin: 0,
+      source: "",
+      lastKey: "",
+      reqSeq: 0,
+      debounceTimer: null
+    };
+
+    /* Owner decoder route state */
+    var owState = {
+      distanceKm: 0,
+      durationMin: 0,
+      source: "",
+      reqSeq: 0
+    };
+
+    function cloneDefaults() {
+      var out = {};
+      for (var k in DEFAULT_OWNER_RATES) {
+        if (DEFAULT_OWNER_RATES.hasOwnProperty(k)) out[k] = DEFAULT_OWNER_RATES[k];
+      }
+      return out;
+    }
+
+    function loadOwnerRates() {
+      var r = cloneDefaults();
+      try {
+        var raw = localStorage.getItem(RATE_STORAGE_KEY);
+        if (raw) {
+          var p = JSON.parse(raw);
+          if (p) {
+            for (var k in DEFAULT_OWNER_RATES) {
+              if (DEFAULT_OWNER_RATES.hasOwnProperty(k) && typeof p[k] === "number" && p[k] >= 0) {
+                r[k] = p[k];
+              }
+            }
+          }
+        }
+      } catch (e) {}
+      return r;
+    }
+
+    function syncOwnerRateInputs() {
+      var r = loadOwnerRates();
+      var el;
+      el = document.getElementById("rtAura");   if (el) el.value = r["Aura Sedan"];
+      el = document.getElementById("rtErtiga"); if (el) el.value = r["Maruti Suzuki Ertiga"];
+      el = document.getElementById("rtSuv");    if (el) el.value = r["SUV / 8-Seater MUV"];
+      el = document.getElementById("rtTrav");   if (el) el.value = r["Tempo Traveller"];
+      el = document.getElementById("rtMinKm");  if (el) el.value = r.minKmPerDay;
+      el = document.getElementById("rtAllow");  if (el) el.value = r.driverAllowancePerDay;
+    }
+
+    function saveOwnerRates() {
+      var r = cloneDefaults();
+      var num = function (id, fb) {
+        var v = parseFloat(val(id));
+        return (!isNaN(v) && v >= 0) ? Math.round(v) : fb;
+      };
+      r["Aura Sedan"] = Math.max(1, num("rtAura", 12));
+      r["Maruti Suzuki Ertiga"] = Math.max(1, num("rtErtiga", 16));
+      r["SUV / 8-Seater MUV"] = Math.max(1, num("rtSuv", 18));
+      r["Tempo Traveller"] = Math.max(1, num("rtTrav", 24));
+      r.minKmPerDay = num("rtMinKm", 0);
+      r.driverAllowancePerDay = num("rtAllow", 0);
+      try {
+        localStorage.setItem(RATE_STORAGE_KEY, JSON.stringify(r));
+      } catch (e) {}
+      renderOwnerSummary();
+      showToast("Owner rates saved on this device!");
+    }
+
+    function resetOwnerRates() {
+      try {
+        localStorage.removeItem(RATE_STORAGE_KEY);
+      } catch (e) {}
+      syncOwnerRateInputs();
+      renderOwnerSummary();
+      showToast("Default rates restored.");
+    }
+
+    function formatINR(num) {
+      var n = Math.round(num);
+      if (isNaN(n) || n < 0) n = 0;
+      var s = String(n);
+      var last3 = s.slice(-3);
+      var rest = s.slice(0, -3);
+      if (rest !== "") {
+        last3 = "," + last3;
+        rest = rest.replace(/\B(?=(\d{2})+(?!\d))/g, ",");
+      }
+      return "\u20B9" + rest + last3;
+    }
+
+    function formatDuration(mins) {
+      if (!mins || mins < 1) return "";
+      var total = Math.round(mins);
+      var h = Math.floor(total / 60);
+      var m = total % 60;
+      if (h === 0) return m + " mins";
+      if (m === 0) return h + (h === 1 ? " hr" : " hrs");
+      return h + (h === 1 ? " hr " : " hrs ") + m + " mins";
+    }
+
+    function showToast(msg) {
+      var t = document.getElementById("toast");
+      if (!t) return;
+      t.textContent = msg;
+      t.style.display = "block";
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(function () {
+        t.style.display = "none";
+      }, 2600);
+    }
+
+    function openPage(id) {
+      var target = document.getElementById(id);
+      if (!target) id = "home";
+
+      var pages = document.getElementsByClassName("page-section");
+      for (var i = 0; i < pages.length; i++) {
+        pages[i].className = (pages[i].id === id) ? "page-section active" : "page-section";
+      }
+
+      var btns = document.getElementsByClassName("nav-btn");
+      for (var j = 0; j < btns.length; j++) {
+        btns[j].className = (btns[j].getAttribute("data-p") === id) ? "nav-btn active" : "nav-btn";
+      }
+
+      if (id === "owner") {
+        syncOwnerRateInputs();
+        renderOwnerSummary();
+      }
+
+      try {
+        if (window.history && window.history.replaceState) {
+          window.history.replaceState(null, "", "#" + id);
+        }
+      } catch (e) {}
+
+      window.scrollTo(0, 0);
+      return false;
+    }
+
+    function brandTap() {
+      if (ownerJustOpened) {
+        ownerJustOpened = false;
+        return false;
+      }
+      return openPage("home");
+    }
+
+    function jumpTo(sectionId) {
+      var el = document.getElementById(sectionId);
+      if (el && el.scrollIntoView) {
+        el.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    }
+
+    function openRateCard() {
+      openPage("profile");
+      setTimeout(function () { jumpTo("sec-prices"); }, 100);
+      return false;
+    }
+
+    function jumpEstimator(key) {
+      var tabs = document.getElementsByClassName("est-tab");
+      var matched = null;
+      for (var i = 0; i < tabs.length; i++) {
+        if (tabs[i].getAttribute("data-svc") === key) {
+          matched = tabs[i];
+          break;
+        }
+      }
+      selectEstimator(key, matched);
+      jumpTo("sec-prices");
+    }
+
+    function selectEstVehicle(carName, btn) {
+      if (!VEHICLE_META[carName]) carName = "Maruti Suzuki Ertiga";
+      estCarName = carName;
+      var strip = document.getElementById("estVehicleStrip");
+      if (strip) {
+        var pills = strip.getElementsByClassName("rate-pill");
+        for (var i = 0; i < pills.length; i++) {
+          pills[i].className = (pills[i].getAttribute("data-car") === carName) ? "rate-pill active" : "rate-pill";
+        }
+      }
+      if (btn) btn.className = "rate-pill active";
+      updateGuide();
+    }
+
+    function selectEstimator(key, btn) {
+      if (!SERVICE_GUIDE[key]) key = "oneway";
+      activeSvcKey = key;
+      var tabs = document.getElementsByClassName("est-tab");
+      for (var i = 0; i < tabs.length; i++) {
+        tabs[i].className = (tabs[i].getAttribute("data-svc") === key) ? "est-tab active" : "est-tab";
+      }
+      if (btn) btn.className = "est-tab active";
+      updateGuide();
+    }
+
+    function updateGuide() {
+      var cfg = SERVICE_GUIDE[activeSvcKey] || SERVICE_GUIDE.oneway;
+      var vMeta = VEHICLE_META[estCarName] || VEHICLE_META["Maruti Suzuki Ertiga"];
+      var gt = document.getElementById("guideTitle");
+      var gd = document.getElementById("guideDesc");
+      var gc = document.getElementById("guideChips");
+      var lbl = document.getElementById("estResLbl");
+      var valEl = document.getElementById("estResVal");
+      var nt = document.getElementById("estResNote");
+
+      if (gt) gt.textContent = vMeta.shortName + " \u00B7 " + cfg.name;
+      if (gd) gd.textContent = vMeta.desc + " Submit your trip details to receive a confirmed fare from our team.";
+      if (gc) {
+        gc.innerHTML = '<span class="guide-chip">' + vMeta.seats + '</span>'
+          + '<span class="guide-chip">Chauffeur-Driven AC</span>'
+          + '<span class="guide-chip">7 AM &ndash; 11 PM</span>';
+      }
+      if (lbl) lbl.textContent = "Justdial Listed Band \u00B7 " + cfg.name;
+      if (valEl) valEl.textContent = cfg.band;
+      if (nt) nt.textContent = cfg.note;
+    }
+
+    function applyEstimateToForm() {
+      var cfg = SERVICE_GUIDE[activeSvcKey] || SERVICE_GUIDE.oneway;
+      var tripSel = document.getElementById("cTrip");
+      var carSel = document.getElementById("cCar");
+      if (tripSel) tripSel.value = cfg.trip;
+      if (carSel) carSel.value = estCarName;
+      openPage("enquiry");
+      showToast("Trip preference selected!");
+    }
+
+    /* ================================================================
+       OPAQUE BOOKING REF ENCODER / DECODER (9 bytes -> 18 hex chars)
+       Format: ST-XXXXXX-XXXXXX-XXXXXX
+       ================================================================ */
+    function toHex2(b) {
+      var h = (b & 0xFF).toString(16).toUpperCase();
+      return h.length === 1 ? ("0" + h) : h;
+    }
+
+    function encodeRef(km, mins, carName, tripType, srcText) {
+      var safeKm = Math.max(0, Math.min(65535, Math.round(km || 0)));
+      var safeMin = Math.max(0, Math.min(65535, Math.round(mins || 0)));
+      var carIdx = CAR_LIST.indexOf(carName);
+      if (carIdx < 0) carIdx = 1;
+      var tripIdx = TRIP_LIST.indexOf(tripType);
+      if (tripIdx < 0) tripIdx = 0;
+      var srcIdx = SRC_LIST.indexOf(srcText);
+      if (srcIdx < 0) srcIdx = (safeKm > 0 ? 1 : 0);
+
+      var salt = Math.floor(Math.random() * 256) & 0xFF;
+      var plain = [
+        0x01,
+        (safeKm >> 8) & 0xFF,
+        safeKm & 0xFF,
+        (safeMin >> 8) & 0xFF,
+        safeMin & 0xFF,
+        ((carIdx & 0x0F) << 4) | (tripIdx & 0x0F),
+        srcIdx & 0x0F,
+        0
+      ];
+      var sum = 0x5A;
+      for (var i = 0; i < 7; i++) sum = (sum + plain[i]) & 0xFF;
+      plain[7] = sum;
+
+      var hex = toHex2(salt);
+      for (var j = 0; j < 8; j++) {
+        hex += toHex2(plain[j] ^ ((REF_MASK[j] + salt) & 0xFF));
+      }
+      return "ST-" + hex.slice(0, 6) + "-" + hex.slice(6, 12) + "-" + hex.slice(12, 18);
+    }
+
+    function decodeRef(text) {
+      var m = (text || "").match(/\bST[-\s]?([0-9A-Fa-f]{6})[-\s]?([0-9A-Fa-f]{6})[-\s]?([0-9A-Fa-f]{6})\b/i);
+      if (!m) return null;
+      var hex = (m[1] + m[2] + m[3]).toUpperCase();
+      if (hex.length !== 18) return null;
+
+      var salt = parseInt(hex.slice(0, 2), 16);
+      var plain = [];
+      for (var i = 0; i < 8; i++) {
+        var encByte = parseInt(hex.slice(2 + i * 2, 4 + i * 2), 16);
+        plain.push(encByte ^ ((REF_MASK[i] + salt) & 0xFF));
+      }
+      if (plain[0] !== 0x01) return null;
+      var check = 0x5A;
+      for (var j = 0; j < 7; j++) check = (check + plain[j]) & 0xFF;
+      if (check !== plain[7]) return null;
+
+      var km = (plain[1] << 8) | plain[2];
+      var mins = (plain[3] << 8) | plain[4];
+      var carIdx = (plain[5] >> 4) & 0x0F;
+      var tripIdx = plain[5] & 0x0F;
+      var srcIdx = plain[6] & 0x0F;
+
+      return {
+        code: "ST-" + hex.slice(0, 6) + "-" + hex.slice(6, 12) + "-" + hex.slice(12, 18),
+        oneWayKm: km,
+        durationMin: mins,
+        carName: CAR_LIST[carIdx] || "Maruti Suzuki Ertiga",
+        tripType: TRIP_LIST[tripIdx] || "One-Way Drop",
+        source: SRC_LIST[srcIdx] || "Approx. Hub Estimate"
+      };
+    }
+
+    /* ================================================================
+       DISTANCE CALCULATION ENGINE (Silent on Enquiry, Active on Owner)
+       ================================================================ */
+    function normPlace(txt) {
+      return (txt || "").toLowerCase().replace(/[^a-z0-9\s-]/g, " ").replace(/\s+/g, " ").replace(/^\s+|\s+$/g, "");
+    }
+
+    function matchHubCoords(raw) {
+      var t = normPlace(raw);
+      if (!t) return null;
+      var padded = " " + t + " ";
+      padded = padded.replace(/\bt 1\b/g, "t1").replace(/\bt 2\b/g, "t2").replace(/\bterminal 1\b/g, "t1").replace(/\bterminal 2\b/g, "t2");
+      for (var i = 0; i < HUB_KEYS_SORTED.length; i++) {
+        var k = HUB_KEYS_SORTED[i];
+        if (padded.indexOf(" " + k + " ") !== -1) {
+          return { name: k, lat: HUB_COORDS[k][0], lon: HUB_COORDS[k][1] };
+        }
+      }
+      return null;
+    }
+
+    function haversineRoadEstimate(c1, c2) {
+      var R = 6371.0;
+      var rad = Math.PI / 180;
+      var dLat = (c2.lat - c1.lat) * rad;
+      var dLon = (c2.lon - c1.lon) * rad;
+      var a = Math.sin(dLat / 2) * Math.sin(dLat / 2)
+        + Math.cos(c1.lat * rad) * Math.cos(c2.lat * rad)
+        * Math.sin(dLon / 2) * Math.sin(dLon / 2);
+      var airKm = 2 * R * Math.asin(Math.min(1, Math.sqrt(a)));
+      var factor = (airKm < 35) ? 1.32 : 1.26;
+      var roadKm = Math.max(1, Math.round(airKm * factor));
+      var avgSpeed = (roadKm < 35) ? 28 : 54;
+      var mins = Math.max(5, Math.round((roadKm / avgSpeed) * 60));
+      return { distanceKm: roadKm, durationMin: mins };
+    }
+
+    function fetchWithTimeout(url, ms) {
+      if (!window.fetch) return Promise.reject(new Error("no-fetch"));
+      if (window.AbortController) {
+        var ctrl = new AbortController();
+        var timer = setTimeout(function () { ctrl.abort(); }, ms);
+        return fetch(url, { signal: ctrl.signal }).then(function (r) {
+          clearTimeout(timer);
+          return r;
+        }, function (err) {
+          clearTimeout(timer);
+          throw err;
+        });
+      }
+      return fetch(url);
+    }
+
+    function geocodePlace(query) {
+      var qClean = query.replace(/^\s+|\s+$/g, "");
+      if (!qClean) return Promise.resolve(null);
+      var qFull = /india/i.test(qClean) ? qClean : (qClean + ", India");
+      var nomUrl = "https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=in&q=" + encodeURIComponent(qFull);
+      return fetchWithTimeout(nomUrl, 3600).then(function (r) {
+        if (!r.ok) return null;
+        return r.json();
+      }).then(function (arr) {
+        if (arr && arr.length > 0 && arr[0].lat && arr[0].lon) {
+          return { lat: parseFloat(arr[0].lat), lon: parseFloat(arr[0].lon), name: qClean };
+        }
+        return null;
+      }).catch(function () {
+        return null;
+      }).then(function (hit) {
+        if (hit) return hit;
+        var phUrl = "https://photon.komoot.io/api/?limit=1&q=" + encodeURIComponent(qFull);
+        return fetchWithTimeout(phUrl, 3600).then(function (r2) {
+          if (!r2.ok) return null;
+          return r2.json();
+        }).then(function (d) {
+          if (d && d.features && d.features.length > 0 && d.features[0].geometry && d.features[0].geometry.coordinates) {
+            var coords = d.features[0].geometry.coordinates;
+            return { lat: parseFloat(coords[1]), lon: parseFloat(coords[0]), name: qClean };
+          }
+          return null;
+        }).catch(function () {
+          return null;
+        });
+      });
+    }
+
+    function fetchOSRMRoute(c1, c2) {
+      var url = "https://router.project-osrm.org/route/v1/driving/"
+        + c1.lon + "," + c1.lat + ";" + c2.lon + "," + c2.lat
+        + "?overview=false";
+      return fetchWithTimeout(url, 3800).then(function (r) {
+        if (!r.ok) return null;
+        return r.json();
+      }).then(function (data) {
+        if (data && data.routes && data.routes.length > 0 && typeof data.routes[0].distance === "number") {
+          return {
+            distanceKm: Math.max(1, Math.round(data.routes[0].distance / 1000)),
+            durationMin: Math.max(5, Math.round((data.routes[0].duration || 0) / 60))
+          };
+        }
+        return null;
+      }).catch(function () {
+        return null;
+      });
+    }
+
+    /* Resolve route into any state object */
+    function resolveRouteDistance(pickup, drop, stateObj, onUpdate) {
+      if (!pickup || !drop) return Promise.resolve(null);
+      var mySeq = ++stateObj.reqSeq;
+      var h1 = matchHubCoords(pickup);
+      var h2 = matchHubCoords(drop);
+
+      if (h1 && h2 && (h1.name !== h2.name || normPlace(pickup) === normPlace(drop))) {
+        var est = haversineRoadEstimate(h1, h2);
+        stateObj.distanceKm = est.distanceKm;
+        stateObj.durationMin = est.durationMin;
+        stateObj.source = "Approx. Hub Estimate";
+        if (onUpdate) onUpdate(stateObj, "approx");
+        return fetchOSRMRoute(h1, h2).then(function (live) {
+          if (mySeq !== stateObj.reqSeq) return stateObj;
+          if (live && live.distanceKm > 0) {
+            stateObj.distanceKm = live.distanceKm;
+            stateObj.durationMin = live.durationMin;
+            stateObj.source = "Live Road Route";
+            if (onUpdate) onUpdate(stateObj, "live");
+          }
+          return stateObj;
+        });
+      }
+
+      if (onUpdate) onUpdate(stateObj, "loading");
+      return geocodePlace(pickup).then(function (c1) {
+        if (mySeq !== stateObj.reqSeq) return null;
+        var p1 = c1 || h1;
+        if (!p1) return null;
+        return geocodePlace(drop).then(function (c2) {
+          var p2 = c2 || h2;
+          if (!p2) return null;
+          return { p1: p1, p2: p2 };
+        });
+      }).then(function (pair) {
+        if (mySeq !== stateObj.reqSeq) return null;
+        if (!pair) {
+          stateObj.distanceKm = 0;
+          stateObj.durationMin = 0;
+          stateObj.source = "Not detected";
+          if (onUpdate) onUpdate(stateObj, "ready");
+          return null;
+        }
+        return fetchOSRMRoute(pair.p1, pair.p2).then(function (live) {
+          if (mySeq !== stateObj.reqSeq) return null;
+          if (live && live.distanceKm > 0) {
+            stateObj.distanceKm = live.distanceKm;
+            stateObj.durationMin = live.durationMin;
+            stateObj.source = "Live Road Route";
+            if (onUpdate) onUpdate(stateObj, "live");
+          } else {
+            var approx = haversineRoadEstimate(pair.p1, pair.p2);
+            stateObj.distanceKm = approx.distanceKm;
+            stateObj.durationMin = approx.durationMin;
+            stateObj.source = "Approx. Road Estimate";
+            if (onUpdate) onUpdate(stateObj, "approx");
+          }
+          return stateObj;
+        });
+      }).catch(function () {
+        if (onUpdate) onUpdate(stateObj, "ready");
+        return null;
+      });
+    }
+
+    function onRouteInput() {
+      var p = val("cPickup");
+      var d = val("cDrop");
+      var key = normPlace(p) + "->" + normPlace(d);
+      if (key !== eqState.lastKey) {
+        eqState.distanceKm = 0;
+        eqState.durationMin = 0;
+        eqState.source = "";
+        eqState.lastKey = key;
+      }
+      if (eqState.debounceTimer) clearTimeout(eqState.debounceTimer);
+      if (p.length >= 3 && d.length >= 3) {
+        eqState.debounceTimer = setTimeout(function () {
+          resolveRouteDistance(p, d, eqState, null);
+        }, 700);
+      }
+    }
+
+    /* ================================================================
+       HIDDEN OWNER PANEL DECODER & QUOTE BUILDER
+       ================================================================ */
+    function matchCarName(raw) {
+      var t = (raw || "").toLowerCase();
+      if (t.indexOf("tempo") !== -1 || t.indexOf("traveller") !== -1) return "Tempo Traveller";
+      if (t.indexOf("suv") !== -1 || t.indexOf("8-seater") !== -1 || t.indexOf("8 seater") !== -1) return "SUV / 8-Seater MUV";
+      if (t.indexOf("aura") !== -1 || t.indexOf("sedan") !== -1) return "Aura Sedan";
+      return "Maruti Suzuki Ertiga";
+    }
+
+    function matchTripType(raw) {
+      var t = (raw || "").toLowerCase();
+      if (t.indexOf("round") !== -1 || t.indexOf("outstation") !== -1) return "Round Trip / Outstation";
+      if (t.indexOf("airport") !== -1) return "Airport Transfer";
+      if (t.indexOf("local") !== -1) return "Local Pune Ride";
+      if (t.indexOf("wedding") !== -1 || t.indexOf("event") !== -1) return "Wedding / Event";
+      if (t.indexOf("corporate") !== -1 || t.indexOf("monthly") !== -1) return "Corporate Travel";
+      return "One-Way Drop";
+    }
+
+    function extractField(text, label) {
+      var re = new RegExp("^\\*?" + label + "\\s*:\\*?\\s*(.+)$", "im");
+      var m = (text || "").match(re);
+      return m ? m[1].replace(/^\s+|\s+$/g, "") : "";
+    }
+
+    function setOwnerBadge(text, kind) {
+      var b = document.getElementById("owSourceBadge");
+      if (!b) return;
+      b.textContent = text;
+      if (kind === "live") b.className = "eq-badge live";
+      else if (kind === "loading") b.className = "eq-badge loading";
+      else b.className = "eq-badge";
+    }
+
+    function pasteAndDecode() {
+      if (navigator.clipboard && navigator.clipboard.readText) {
+        navigator.clipboard.readText().then(function (txt) {
+          var box = document.getElementById("owPaste");
+          if (box) box.value = txt || "";
+          decodeOwnerInput();
+        }, function () {
+          showToast("Paste manually in the box, then tap Decode Text.");
+        });
+      } else {
+        showToast("Paste manually in the box, then tap Decode Text.");
+      }
+    }
+
+    function decodeOwnerInput() {
+      var raw = (document.getElementById("owPaste").value || "").replace(/^\s+|\s+$/g, "");
+      if (!raw) {
+        showToast("Paste an enquiry message or Ref code first.");
+        return;
+      }
+
+      var decoded = decodeRef(raw);
+      var fName = extractField(raw, "Name");
+      var fPhone = extractField(raw, "Mobile");
+      var fDate = extractField(raw, "Travel Date");
+      var fPickup = extractField(raw, "Pickup");
+      var fDrop = extractField(raw, "Drop") || extractField(raw, "Destination");
+      var fTrip = extractField(raw, "Trip Type");
+      var fCar = extractField(raw, "Vehicle");
+      var fNotes = extractField(raw, "Notes");
+
+      if (fName)   document.getElementById("owName").value = fName;
+      if (fPhone)  document.getElementById("owPhone").value = fPhone;
+      if (fDate && /^\d{4}-\d{2}-\d{2}$/.test(fDate)) document.getElementById("owDate").value = fDate;
+      if (fPickup) document.getElementById("owPickup").value = fPickup;
+      if (fDrop)   document.getElementById("owDrop").value = fDrop;
+      if (fNotes)  document.getElementById("owNotes").value = fNotes;
+
+      if (decoded) {
+        document.getElementById("owCar").value = decoded.carName;
+        document.getElementById("owTrip").value = decoded.tripType;
+        owState.distanceKm = decoded.oneWayKm;
+        owState.durationMin = decoded.durationMin;
+        owState.source = decoded.source;
+        document.getElementById("owDistance").value = decoded.oneWayKm > 0 ? String(decoded.oneWayKm) : "";
+        setOwnerBadge(decoded.oneWayKm > 0 ? decoded.source : "Needs Distance", decoded.source === "Live Road Route" ? "live" : "");
+        renderOwnerSummary();
+        if (decoded.oneWayKm === 0 && fPickup && fDrop) {
+          recalcOwnerRoute();
+        } else {
+          showToast("Decoded " + decoded.code + "!");
+        }
+      } else {
+        if (fCar) document.getElementById("owCar").value = matchCarName(fCar);
+        if (fTrip) document.getElementById("owTrip").value = matchTripType(fTrip);
+        if (fPickup && fDrop) {
+          recalcOwnerRoute();
+        } else {
+          renderOwnerSummary();
+          showToast("No valid ST- Ref code found.");
+        }
+      }
+    }
+
+    function onOwnerManualDist() {
+      var v = parseFloat(val("owDistance"));
+      if (!isNaN(v) && v > 0) {
+        owState.distanceKm = Math.round(v);
+        owState.durationMin = Math.round((owState.distanceKm / (owState.distanceKm < 35 ? 28 : 54)) * 60);
+        owState.source = "Manual Entry";
+        setOwnerBadge("Manual Entry", "");
+      } else {
+        owState.distanceKm = 0;
+        owState.durationMin = 0;
+        owState.source = "Not detected";
+        setOwnerBadge("Waiting", "");
+      }
+      renderOwnerSummary();
+    }
+
+    function recalcOwnerRoute() {
+      var p = val("owPickup");
+      var d = val("owDrop");
+      if (!p || !d) {
+        showToast("Enter Pickup & Drop first.");
+        return;
+      }
+      resolveRouteDistance(p, d, owState, function (st, kind) {
+        if (kind === "loading") {
+          setOwnerBadge("Calculating...", "loading");
+          return;
+        }
+        var dEl = document.getElementById("owDistance");
+        if (dEl) dEl.value = st.distanceKm > 0 ? String(st.distanceKm) : "";
+        setOwnerBadge(st.distanceKm > 0 ? st.source : "Not Found", kind === "live" ? "live" : "");
+        renderOwnerSummary();
+      });
+    }
+
+    function clearOwnerForm() {
+      var ids = ["owPaste", "owName", "owPhone", "owPickup", "owDrop", "owDate", "owDistance", "owNotes", "owFinalQuote"];
+      for (var i = 0; i < ids.length; i++) {
+        var el = document.getElementById(ids[i]);
+        if (el) el.value = "";
+      }
+      document.getElementById("owDays").value = "1";
+      document.getElementById("owExtras").value = "0";
+      owState.distanceKm = 0;
+      owState.durationMin = 0;
+      owState.source = "";
+      setOwnerBadge("Waiting", "");
+      renderOwnerSummary();
+    }
+
+    function computeOwnerCalc() {
+      var rates = loadOwnerRates();
+      var pickup = val("owPickup");
+      var drop = val("owDrop");
+      var carName = val("owCar") || "Maruti Suzuki Ertiga";
+      var tripType = val("owTrip") || "One-Way Drop";
+      var vMeta = VEHICLE_META[carName] || VEHICLE_META["Maruti Suzuki Ertiga"];
+      var tInfo = TRIP_CONFIG[tripType] || TRIP_CONFIG["One-Way Drop"];
+      var ratePerKm = rates[carName] || 16;
+
+      var days = parseInt(val("owDays"), 10);
+      if (isNaN(days) || days < 1) days = 1;
+      var extras = parseFloat(val("owExtras"));
+      if (isNaN(extras) || extras < 0) extras = 0;
+
+      var oneWayKm = owState.distanceKm > 0 ? owState.distanceKm : 0;
+      if (!oneWayKm) {
+        var typed = parseFloat(val("owDistance"));
+        if (!isNaN(typed) && typed > 0) oneWayKm = Math.round(typed);
+      }
+
+      var rawBillable = oneWayKm > 0 ? (oneWayKm * tInfo.mult) : 0;
+      var minTotal = (tripType === "Round Trip / Outstation" && rates.minKmPerDay > 0) ? (rates.minKmPerDay * days) : 0;
+      var billableKm = (tInfo.mode === "km") ? Math.max(rawBillable, minTotal) : rawBillable;
+      var usedMin = (tInfo.mode === "km" && minTotal > rawBillable && rawBillable > 0);
+      var allowTotal = (tInfo.mode === "km" && tripType === "Round Trip / Outstation") ? (rates.driverAllowancePerDay * days) : 0;
+
+      var driveMins = owState.durationMin > 0 ? owState.durationMin : (oneWayKm > 0 ? Math.round((oneWayKm / (oneWayKm < 35 ? 28 : 54)) * 60) : 0);
+      var baseFare = (billableKm > 0 && tInfo.mode === "km") ? (billableKm * ratePerKm) : 0;
+      var totalEst = baseFare + allowTotal + extras;
+      var jdLow = billableKm > 0 ? (billableKm * JD_MIN_KM_RATE) : 0;
+      var jdHigh = billableKm > 0 ? (billableKm * JD_MAX_KM_RATE) : 0;
+      var refKmFare = billableKm > 0 ? (billableKm * ratePerKm) : 0;
+
+      return {
+        pickup: pickup,
+        drop: drop,
+        carName: carName,
+        tripType: tripType,
+        vMeta: vMeta,
+        tInfo: tInfo,
+        ratePerKm: ratePerKm,
+        days: days,
+        extras: extras,
+        allowTotal: allowTotal,
+        oneWayKm: oneWayKm,
+        billableKm: billableKm,
+        usedMin: usedMin,
+        driveMins: driveMins,
+        baseFare: baseFare,
+        refKmFare: refKmFare,
+        totalEst: totalEst,
+        jdLow: jdLow,
+        jdHigh: jdHigh,
+        source: owState.source || (oneWayKm > 0 ? "Manual Entry" : "")
+      };
+    }
+
+    function renderOwnerSummary() {
+      var c = computeOwnerCalc();
+      var set = function (id, txt) {
+        var el = document.getElementById(id);
+        if (el) el.textContent = txt;
+      };
+      set("owSumRoute", (c.pickup && c.drop) ? (c.pickup + " \u2192 " + c.drop) : "\u2014");
+      set("owSumRate", c.vMeta.shortName + " \u00B7 \u20B9" + c.ratePerKm + "/km");
+      set("owSumOneWay", c.oneWayKm > 0 ? (c.oneWayKm + " km" + (c.driveMins > 0 ? " (~" + formatDuration(c.driveMins) + ")" : "")) : "\u2014");
+      set("owSumBillable", c.billableKm > 0 ? (c.billableKm + " km" + (c.usedMin ? " (min/day applied)" : " (" + c.tInfo.label + ")")) : "\u2014");
+
+      if (c.tInfo.mode === "monthly") {
+        set("owSumBreak", "Monthly Contract");
+        set("owSumJD", formatINR(c.tInfo.pkgMin) + " \u2013 " + formatINR(c.tInfo.pkgMax) + "/mo");
+        set("owTotalLbl", "Monthly Rental Range");
+        set("owTotalSub", c.oneWayKm > 0 ? ("Commute ref: " + c.oneWayKm + " km one-way") : "Enter commute distance if needed");
+        set("owTotalAmt", formatINR(c.tInfo.pkgMin) + " \u2013 " + formatINR(c.tInfo.pkgMax));
+      } else if (c.tInfo.mode === "pkg") {
+        set("owSumBreak", c.billableKm > 0 ? ("Per-km ref: " + formatINR(c.refKmFare) + " + Extras " + formatINR(c.extras)) : "Package Quote");
+        set("owSumJD", formatINR(c.tInfo.pkgMin) + " \u2013 " + formatINR(c.tInfo.pkgMax));
+        set("owTotalLbl", "Package Range (Ask for Price)");
+        set("owTotalSub", "Set Final Quote below before replying to customer");
+        set("owTotalAmt", formatINR(c.tInfo.pkgMin) + " \u2013 " + formatINR(c.tInfo.pkgMax));
+      } else if (c.billableKm > 0) {
+        set("owSumBreak", formatINR(c.baseFare) + (c.allowTotal > 0 ? " + Allow " + formatINR(c.allowTotal) : "") + (c.extras > 0 ? " + Extras " + formatINR(c.extras) : ""));
+        set("owSumJD", formatINR(c.jdLow) + " \u2013 " + formatINR(c.jdHigh));
+        set("owTotalLbl", "Estimated Fare (" + c.billableKm + " km \u00D7 \u20B9" + c.ratePerKm + "/km)");
+        set("owTotalSub", c.source ? ("Source: " + c.source) : "Private owner view");
+        set("owTotalAmt", formatINR(c.totalEst));
+      } else {
+        set("owSumBreak", "\u2014");
+        set("owSumJD", "\u2014");
+        set("owTotalLbl", "Estimated Fare");
+        set("owTotalSub", "Paste enquiry or enter Pickup, Drop & km");
+        set("owTotalAmt", "\u2014");
+      }
+    }
+
+    function getOwnerSummaryText() {
+      var c = computeOwnerCalc();
+      var lines = [
+        "*Owner Fare Summary - Sahyadri Tours & Travels*",
+        "Customer: " + (val("owName") || "-") + " | Mobile: " + (val("owPhone") || "-"),
+        "Date: " + (val("owDate") || "-"),
+        "Trip: " + c.tripType,
+        "Route: " + (c.pickup || "-") + " -> " + (c.drop || "-"),
+        "Vehicle: " + c.carName + " (" + c.vMeta.seats + ")",
+        "One-Way Distance: " + (c.oneWayKm > 0 ? c.oneWayKm + " km" : "-") + (c.driveMins > 0 ? " (~" + formatDuration(c.driveMins) + ")" : ""),
+        "Billable Distance: " + (c.billableKm > 0 ? c.billableKm + " km" : "-"),
+        "Rate per km: \u20B9" + c.ratePerKm + "/km"
+      ];
+      if (c.tInfo.mode === "km" && c.billableKm > 0) {
+        lines.push("Base Fare: " + formatINR(c.baseFare));
+        if (c.allowTotal > 0) lines.push("Driver Allowance (" + c.days + "d): " + formatINR(c.allowTotal));
+        if (c.extras > 0) lines.push("Tolls/Extras: " + formatINR(c.extras));
+        lines.push("Justdial Range: " + formatINR(c.jdLow) + " - " + formatINR(c.jdHigh));
+        lines.push("Estimated Total: " + formatINR(c.totalEst));
+      } else {
+        lines.push("Justdial Range: " + formatINR(c.tInfo.pkgMin) + " - " + formatINR(c.tInfo.pkgMax));
+      }
+      var ov = parseFloat(val("owFinalQuote"));
+      if (!isNaN(ov) && ov > 0) lines.push("Final Quote: " + formatINR(ov));
+      return lines.join("\n");
+    }
+
+    function getCustomerQuoteText() {
+      var c = computeOwnerCalc();
+      var ov = parseFloat(val("owFinalQuote"));
+      var amt = (!isNaN(ov) && ov > 0) ? ov : (c.tInfo.mode === "km" ? c.totalEst : 0);
+      var nm = val("owName");
+      var lines = [
+        "Hello" + (nm ? " " + nm : "") + ",",
+        "Thank you for contacting *Sahyadri Tours and Travels* (Akurdi, Pune).",
+        "",
+        "Here is your confirmed quote:",
+        "Trip: " + c.tripType,
+        "Route: " + (c.pickup || "-") + " to " + (c.drop || "-"),
+        "Date: " + (val("owDate") || "-"),
+        "Vehicle: " + c.carName + " (" + c.vMeta.seats + ")",
+        "Quote Amount: " + (amt > 0 ? formatINR(amt) : "Please confirm details"),
+        "",
+        "Reply YES to confirm your booking, or call +91 77208 35222."
+      ];
+      return lines.join("\n");
+    }
+
+    function sendQuoteToCustomer() {
+      var rawPh = val("owPhone").replace(/\D/g, "");
+      if (rawPh.length === 10) rawPh = "91" + rawPh;
+      if (rawPh.length < 10) {
+        showToast("Enter valid customer mobile number first.");
+        return;
+      }
+      var url = "https://wa.me/" + rawPh + "?text=" + encodeURIComponent(getCustomerQuoteText());
+      var win = window.open(url, "_blank");
+      if (!win) window.location.href = url;
+    }
+
+    function copyOwnerSummary() {
+      copyString(getOwnerSummaryText(), "Owner summary copied!");
+    }
+
+    function copyCustomerQuote() {
+      copyString(getCustomerQuoteText(), "Customer quote copied!");
+    }
+
+    /* ================================================================
+       UI HELPERS: FLIP CARDS, FILTERS, POSTER, LIGHTBOX
+       ================================================================ */
+    function toggleCard(el) {
+      if (!el) return;
+      var cls = el.className || "";
+      if (cls.indexOf("flipped") !== -1) {
+        el.className = cls.replace(/\s*\bflipped\b/g, "");
+      } else {
+        el.className = cls + " flipped";
+      }
+    }
+
+    function toggleParentCard(btn) {
+      var el = btn;
+      while (el && (!el.className || (" " + el.className + " ").indexOf(" flip-card ") === -1)) {
+        el = el.parentNode;
+      }
+      if (el) toggleCard(el);
+    }
+
+    function toggleFlipAll() {
+      allFlipped = !allFlipped;
+      var cards = document.getElementsByClassName("rc-item");
+      for (var i = 0; i < cards.length; i++) {
+        var base = "flip-card rc-item";
+        cards[i].className = allFlipped ? (base + " flipped") : base;
+      }
+      var btn = document.getElementById("flipAllBtn");
+      if (btn) btn.textContent = allFlipped ? "Reset Cards" : "Flip All Cards";
+    }
+
+    function filterRateCards(cat, btn) {
+      var wrap = document.getElementById("rcFilters");
+      if (wrap) {
+        var fs = wrap.getElementsByClassName("f-btn");
+        for (var i = 0; i < fs.length; i++) fs[i].className = "f-btn";
+      }
+      if (btn) btn.className = "f-btn active";
+
+      var items = document.getElementsByClassName("rc-item");
+      for (var j = 0; j < items.length; j++) {
+        var rc = items[j].getAttribute("data-rc");
+        items[j].style.display = (cat === "all" || rc === cat) ? "block" : "none";
+      }
+    }
+
+    function filterCars(cat, btn) {
+      var fbtns = btn && btn.parentNode ? btn.parentNode.getElementsByClassName("f-btn") : [];
+      for (var i = 0; i < fbtns.length; i++) {
+        fbtns[i].className = "f-btn";
+      }
+      if (btn) btn.className = "f-btn active";
+
+      var items = document.getElementsByClassName("car-item");
+      for (var j = 0; j < items.length; j++) {
+        var c = items[j].getAttribute("data-cat");
+        items[j].style.display = (cat === "all" || c === cat) ? "block" : "none";
+      }
+    }
+
+    function bookCar(name) {
+      var sel = document.getElementById("cCar");
+      if (sel) sel.value = name;
+      openPage("enquiry");
+      showToast(name + " selected!");
+      return false;
+    }
+
+    function pickService(tripType) {
+      var sel = document.getElementById("cTrip");
+      if (sel) sel.value = tripType;
+      openPage("enquiry");
+      showToast(tripType + " selected!");
+      return false;
+    }
+
+    function openPoster() {
+      var m = document.getElementById("posterModal");
+      if (m) m.className = "poster-modal open";
+    }
+
+    function closePoster(e) {
+      var m = document.getElementById("posterModal");
+      if (!m) return;
+      if (e && e.target && e.target.id !== "posterModal") return;
+      m.className = "poster-modal";
+    }
+
+    function getPosterText() {
+      return [
+        "Sahyadri Tours and Travels - Akurdi, Pune",
+        "Rating: 4.9/5 (39 Justdial Ratings) | Hours: 7 AM - 11 PM",
+        "",
+        "Indicative Rate Card (Justdial Price List):",
+        "- Airport Transfer: \u20B911 - \u20B925",
+        "- Local Ride: \u20B911 - \u20B925",
+        "- One Way Drop: \u20B911 - \u20B925",
+        "- Round Trip: \u20B911 - \u20B925",
+        "- Outstation Package: \u20B91,800 - \u20B95,000",
+        "- Events: \u20B91,800 - \u20B95,000",
+        "- Monthly Rental: \u20B912,000 - \u20B940,000",
+        "- Wedding & Call Centre: Ask for Price",
+        "",
+        "Call: +91 77208 35222 | WhatsApp: +91 70285 60428",
+        "Justdial: https://jsdl.in/RSL-KEB1797941704"
+      ].join("\n");
+    }
+
+    function sharePosterWA() {
+      var url = "https://wa.me/?text=" + encodeURIComponent(getPosterText());
+      var win = window.open(url, "_blank");
+      if (!win) window.location.href = url;
+    }
+
+    function copyPosterText() {
+      copyString(getPosterText(), "Rate card text copied!");
+    }
+
+    function openLightbox(src, caption) {
+      var lb = document.getElementById("lightbox");
+      var img = document.getElementById("lbImg");
+      var cap = document.getElementById("lbCap");
+      if (!lb || !img) return;
+      img.src = src;
+      if (cap) cap.textContent = caption || "";
+      lb.className = "lightbox open";
+    }
+
+    function closeLightbox(e) {
+      var lb = document.getElementById("lightbox");
+      if (!lb) return;
+      if (e && e.target && e.target.id === "lbImg") return;
+      lb.className = "lightbox";
+    }
+
+    function val(id) {
+      var el = document.getElementById(id);
+      return el ? el.value.replace(/^\s+|\s+$/g, "") : "";
+    }
+
+    /* Customer-safe WhatsApp enquiry: NO fare, NO km, NO rate/km visible */
+    function getEnquiryText() {
+      var tripType = val("cTrip") || "One-Way Drop";
+      var carName = val("cCar") || "Maruti Suzuki Ertiga";
+      var vMeta = VEHICLE_META[carName] || VEHICLE_META["Maruti Suzuki Ertiga"];
+      var refCode = encodeRef(eqState.distanceKm, eqState.durationMin, carName, tripType, eqState.source);
+
+      var lines = [
+        "*New Ride Enquiry - Sahyadri Tours & Travels*",
+        "",
+        "Name: " + val("cName"),
+        "Mobile: " + val("cPhone"),
+        "Travel Date: " + val("cDate"),
+        "Trip Type: " + tripType,
+        "Pickup: " + val("cPickup"),
+        "Drop: " + val("cDrop"),
+        "Vehicle: " + carName + " (" + vMeta.seats + ")"
+      ];
+      var notes = val("cNotes");
+      if (notes) lines.push("Notes: " + notes);
+      lines.push("");
+      lines.push("Ref: " + refCode);
+      return lines.join("\n");
+    }
+
+    /* Optional silent webhook (only runs if OWNER_WEBHOOK_URL is configured) */
+    function fireOwnerWebhook() {
+      if (!OWNER_WEBHOOK_URL || !window.fetch) return;
+      try {
+        var tripType = val("cTrip") || "One-Way Drop";
+        var carName = val("cCar") || "Maruti Suzuki Ertiga";
+        var tInfo = TRIP_CONFIG[tripType] || TRIP_CONFIG["One-Way Drop"];
+        var rates = loadOwnerRates();
+        var rate = rates[carName] || 16;
+        var oneWayKm = eqState.distanceKm || 0;
+        var billableKm = oneWayKm > 0 ? (oneWayKm * tInfo.mult) : 0;
+        var payload = {
+          name: val("cName"),
+          mobile: val("cPhone"),
+          date: val("cDate"),
+          tripType: tripType,
+          pickup: val("cPickup"),
+          drop: val("cDrop"),
+          vehicle: carName,
+          notes: val("cNotes"),
+          oneWayKm: oneWayKm,
+          billableKm: billableKm,
+          durationMin: eqState.durationMin || 0,
+          distanceSource: eqState.source || "Not detected",
+          ratePerKm: rate,
+          estimatedFare: (tInfo.mode === "km" && billableKm > 0) ? (billableKm * rate) : null,
+          jdMinFare: (tInfo.mode === "km" && billableKm > 0) ? (billableKm * JD_MIN_KM_RATE) : null,
+          jdMaxFare: (tInfo.mode === "km" && billableKm > 0) ? (billableKm * JD_MAX_KM_RATE) : null
+        };
+        fetch(OWNER_WEBHOOK_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(payload)
+        }).catch(function () {});
+      } catch (err) {}
+    }
+
+    function openWhatsAppUrl(sameTabFallback) {
+      var url = "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(getEnquiryText());
+      fireOwnerWebhook();
+      if (sameTabFallback) {
+        window.location.href = url;
+        return;
+      }
+      var win = window.open(url, "_blank");
+      if (!win) window.location.href = url;
+    }
+
+    function sendWA(e) {
+      if (e && e.preventDefault) e.preventDefault();
+      var pickup = val("cPickup");
+      var drop = val("cDrop");
+      if (!pickup || !drop) {
+        showToast("Please enter pickup and drop locations.");
+        return false;
+      }
+
+      if (eqState.distanceKm > 0) {
+        openWhatsAppUrl(false);
+        return false;
+      }
+
+      var h1 = matchHubCoords(pickup);
+      var h2 = matchHubCoords(drop);
+      if (h1 && h2 && (h1.name !== h2.name || normPlace(pickup) === normPlace(drop))) {
+        var est = haversineRoadEstimate(h1, h2);
+        eqState.distanceKm = est.distanceKm;
+        eqState.durationMin = est.durationMin;
+        eqState.source = "Approx. Hub Estimate";
+        openWhatsAppUrl(false);
+        return false;
+      }
+
+      var btn = document.getElementById("waSubmitBtn");
+      var origLabel = btn ? btn.textContent : "Send on WhatsApp";
+      if (btn) {
+        btn.disabled = true;
+        btn.textContent = "Preparing enquiry...";
+      }
+      showToast("Preparing enquiry...");
+
+      resolveRouteDistance(pickup, drop, eqState, null).then(function () {
+        if (btn) {
+          btn.disabled = false;
+          btn.textContent = origLabel;
+        }
+        openWhatsAppUrl(true);
+      }).catch(function () {
+        if (btn) {
+          btn.disabled = false;
+          btn.textContent = origLabel;
+        }
+        openWhatsAppUrl(true);
+      });
+      return false;
+    }
+
+    function fallbackCopy(text, okMsg) {
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.left = "-9999px";
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try {
+        ok = document.execCommand("copy");
+      } catch (err) {
+        ok = false;
+      }
+      document.body.removeChild(ta);
+      showToast(ok ? (okMsg || "Copied!") : "Please copy manually.");
+    }
+
+    function copyString(text, okMsg) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () {
+          showToast(okMsg || "Copied to clipboard!");
+        }, function () {
+          fallbackCopy(text, okMsg);
+        });
+      } else {
+        fallbackCopy(text, okMsg);
+      }
+    }
+
+    function copyMsg() {
+      if (eqState.distanceKm === 0) {
+        var h1 = matchHubCoords(val("cPickup"));
+        var h2 = matchHubCoords(val("cDrop"));
+        if (h1 && h2) {
+          var est = haversineRoadEstimate(h1, h2);
+          eqState.distanceKm = est.distanceKm;
+          eqState.durationMin = est.durationMin;
+          eqState.source = "Approx. Hub Estimate";
+        }
+      }
+      copyString(getEnquiryText(), "Enquiry copied to clipboard!");
+    }
+
+    function syncFromHash() {
+      var h = (window.location.hash || "").replace("#", "");
+      if (h === "home" || h === "profile" || h === "enquiry" || h === "contact" || h === "owner") {
+        openPage(h);
+      }
+    }
+
+    function bindOwnerLogoHold() {
+      var logo = document.getElementById("brandLogo");
+      if (!logo) return;
+      var startHold = function () {
+        if (ownerHoldTimer) clearTimeout(ownerHoldTimer);
+        ownerHoldTimer = setTimeout(function () {
+          ownerJustOpened = true;
+          try { if (navigator.vibrate) navigator.vibrate(40); } catch (e) {}
+          openPage("owner");
+          showToast("Owner Fare Panel opened");
+        }, 4000);
+      };
+      var stopHold = function () {
+        if (ownerHoldTimer) {
+          clearTimeout(ownerHoldTimer);
+          ownerHoldTimer = null;
+        }
+      };
+      logo.addEventListener("touchstart", startHold, { passive: true });
+      logo.addEventListener("touchend", stopHold, false);
+      logo.addEventListener("touchcancel", stopHold, false);
+      logo.addEventListener("mousedown", startHold, false);
+      logo.addEventListener("mouseup", stopHold, false);
+      logo.addEventListener("mouseleave", stopHold, false);
+    }
+
+    if (window.addEventListener) {
+      window.addEventListener("hashchange", syncFromHash, false);
+      window.addEventListener("keydown", function (ev) {
+        if (ev.key === "Escape" || ev.keyCode === 27) {
+          closeLightbox();
+          closePoster();
+        }
+      }, false);
+    }
+
+    (function () {
+      var d = document.getElementById("cDate");
+      if (d) {
+        var now = new Date();
+        var m = now.getMonth() + 1;
+        var day = now.getDate();
+        var iso = now.getFullYear() + "-" + (m < 10 ? "0" + m : m) + "-" + (day < 10 ? "0" + day : day);
+        d.setAttribute("min", iso);
+      }
+      selectEstimator("oneway", null);
+      bindOwnerLogoHold();
+      syncFromHash();
+    })();
+  </script>
+</body>
+</html>
