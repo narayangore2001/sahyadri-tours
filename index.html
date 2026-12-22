@@ -49,6 +49,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
+      flex-wrap: wrap;
     }
 
     .brand {
@@ -88,21 +89,23 @@
       margin-top: 2px;
     }
 
-    nav.desktop-nav {
+    nav.top-nav {
       display: flex;
-      gap: 8px;
+      gap: 6px;
       align-items: center;
+      flex-wrap: wrap;
     }
 
     .nav-btn {
-      background: transparent;
-      border: 1px solid transparent;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
       color: #cbd5e1;
-      padding: 8px 14px;
+      padding: 8px 13px;
       border-radius: 10px;
       cursor: pointer;
-      font-size: 0.92rem;
+      font-size: 0.86rem;
       font-weight: 600;
+      display: inline-block;
       transition: all 0.2s ease;
     }
 
@@ -112,40 +115,16 @@
       border-color: var(--accent);
     }
 
-    .menu-toggle {
-      display: none;
-      background: rgba(255,255,255,0.06);
-      border: 1px solid var(--border);
-      color: var(--text);
-      width: 42px;
-      height: 42px;
-      border-radius: 10px;
-      font-size: 22px;
-      cursor: pointer;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .mobile-drawer {
-      display: none;
-      flex-direction: column;
-      gap: 8px;
-      padding: 12px 18px 18px;
-      background: #0e1628;
-      border-top: 1px solid var(--border);
-    }
-
-    .mobile-drawer.open { display: flex; }
-
-    /* Pages */
+    /* Multi-page sections with CSS :target fallback */
     .page-section {
       display: none;
       opacity: 0;
-      transform: translateY(12px);
+      transform: translateY(10px);
       transition: opacity 0.3s ease, transform 0.3s ease;
     }
 
-    .page-section.active {
+    .page-section.active,
+    .page-section:target {
       display: block;
       opacity: 1;
       transform: translateY(0);
@@ -165,29 +144,8 @@
         radial-gradient(circle at 20% 18%, rgba(245, 185, 66, 0.14), transparent 42%),
         radial-gradient(circle at 80% 12%, rgba(56, 189, 248, 0.12), transparent 45%),
         linear-gradient(180deg, #0b1120 0%, #0f172a 100%);
-      padding: 40px 18px 34px;
+      padding: 38px 18px 34px;
       text-align: center;
-    }
-
-    #particlesContainer {
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      overflow: hidden;
-    }
-
-    .particle {
-      position: absolute;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(245, 185, 66, 0.8), transparent 70%);
-      animation: floatUp linear infinite;
-      opacity: 0.5;
-    }
-
-    @keyframes floatUp {
-      0% { transform: translateY(100vh) scale(0.8); opacity: 0; }
-      20% { opacity: 0.6; }
-      100% { transform: translateY(-20px) scale(1.2); opacity: 0; }
     }
 
     .hero-inner {
@@ -208,11 +166,11 @@
       background: rgba(245, 185, 66, 0.1);
       border: 1px solid rgba(245, 185, 66, 0.4);
       color: var(--accent);
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       font-weight: 700;
       letter-spacing: 0.4px;
       text-transform: uppercase;
-      margin-bottom: 24px;
+      margin-bottom: 22px;
       max-width: 100%;
     }
 
@@ -295,7 +253,7 @@
       position: relative;
       max-width: 900px;
       margin: 12px auto 0;
-      height: 190px;
+      height: 192px;
       border-radius: 20px;
       overflow: hidden;
       background: linear-gradient(180deg, #0d1629 0%, #16223b 62%, #0f172a 100%);
@@ -363,7 +321,7 @@
 
     .ertiga-wrap {
       position: absolute;
-      bottom: 28px;
+      bottom: 26px;
       left: 50%;
       transform: translateX(-50%);
       width: min(310px, 84%);
@@ -402,17 +360,6 @@
       background: linear-gradient(90deg, rgba(254, 240, 138, 0.48), transparent);
       clip-path: polygon(0 30%, 100% 0%, 100% 100%, 0 70%);
       pointer-events: none;
-    }
-
-    .wheel {
-      transform-box: fill-box;
-      transform-origin: center;
-      animation: spin 0.55s linear infinite;
-    }
-
-    @keyframes spin {
-      from { transform: rotate(0deg); }
-      to { transform: rotate(360deg); }
     }
 
     .stage-label {
@@ -667,11 +614,10 @@
     .wa-float:hover { transform: scale(1.08); }
 
     @media (max-width: 768px) {
-      nav.desktop-nav { display: none; }
-      .menu-toggle { display: flex; }
       .hero { padding: 30px 16px 28px; }
       .car-stage { height: 170px; }
       .form-card { padding: 18px; }
+      .nav-btn { padding: 7px 10px; font-size: 0.8rem; }
     }
   </style>
 </head>
@@ -680,36 +626,26 @@
   <!-- Header -->
   <header>
     <div class="nav-wrap">
-      <div class="brand" onclick="switchPage('home')">
+      <a class="brand" href="#home" onclick="return openPage('home')">
         <div class="brand-icon">↗</div>
         <div class="brand-text">
           <h1>Sahyadri Tours</h1>
           <span>&amp; Travels · Akurdi, Pune</span>
         </div>
-      </div>
+      </a>
 
-      <nav class="desktop-nav">
-        <button type="button" class="nav-btn active" data-page="home" onclick="switchPage('home')">Home</button>
-        <button type="button" class="nav-btn" data-page="profile" onclick="switchPage('profile')">Profile &amp; Fleet</button>
-        <button type="button" class="nav-btn" data-page="enquiry" onclick="switchPage('enquiry')">Enquiry</button>
-        <button type="button" class="nav-btn" data-page="contact" onclick="switchPage('contact')">Contact</button>
+      <nav class="top-nav">
+        <a class="nav-btn active" href="#home" data-page="home" onclick="return openPage('home')">Home</a>
+        <a class="nav-btn" href="#profile" data-page="profile" onclick="return openPage('profile')">Profile</a>
+        <a class="nav-btn" href="#enquiry" data-page="enquiry" onclick="return openPage('enquiry')">Enquiry</a>
+        <a class="nav-btn" href="#contact" data-page="contact" onclick="return openPage('contact')">Contact</a>
       </nav>
-
-      <button type="button" class="menu-toggle" id="menuToggle" onclick="toggleMenu()" aria-label="Open menu">☰</button>
-    </div>
-
-    <div class="mobile-drawer" id="mobileDrawer">
-      <button type="button" class="nav-btn active" data-page="home" onclick="switchPage('home')">Home</button>
-      <button type="button" class="nav-btn" data-page="profile" onclick="switchPage('profile')">Profile &amp; Fleet</button>
-      <button type="button" class="nav-btn" data-page="enquiry" onclick="switchPage('enquiry')">Enquiry</button>
-      <button type="button" class="nav-btn" data-page="contact" onclick="switchPage('contact')">Contact</button>
     </div>
   </header>
 
   <!-- HOME PAGE -->
-  <section id="page-home" class="page-section active">
+  <section id="home" class="page-section active">
     <div class="hero">
-      <div id="particlesContainer"></div>
       <div class="hero-inner">
         <div class="rating-pill">
           <span class="rating-dot"></span>
@@ -724,8 +660,8 @@
         </p>
 
         <div class="hero-actions">
-          <button type="button" class="btn btn-primary" onclick="switchPage('enquiry')">Book / Enquire Now</button>
-          <button type="button" class="btn btn-outline" onclick="switchPage('profile')">Explore Fleet &amp; Photos</button>
+          <a class="btn btn-primary" href="#enquiry" onclick="return openPage('enquiry')">Book / Enquire Now</a>
+          <a class="btn btn-outline" href="#profile" onclick="return openPage('profile')">Explore Fleet &amp; Photos</a>
         </div>
 
         <!-- Ertiga Aura Animated Stage -->
@@ -740,22 +676,66 @@
             <div class="ertiga-aura"></div>
             <div class="headlight-beam"></div>
             <svg viewBox="0 0 320 124" width="100%" height="auto" overflow="visible" xmlns="http://www.w3.org/2000/svg">
+              <!-- Body -->
               <path d="M22,82 L30,44 C34,34 45,28 60,28 L188,28 C210,28 228,44 242,56 L292,62 C302,64 308,72 308,82 L308,90 C308,95 304,98 298,98 L26,98 C20,98 18,92 22,82 Z" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+              <!-- Windows -->
               <path d="M46,38 L95,38 L95,58 L38,58 Z" fill="#0f172a"/>
               <path d="M104,38 L162,38 L162,58 L104,58 Z" fill="#0f172a"/>
               <path d="M170,38 L194,38 L224,58 L170,58 Z" fill="#0f172a"/>
+              <!-- Gold Accent Stripe -->
               <rect x="26" y="72" width="276" height="4" rx="2" fill="#f5b942"/>
+              <!-- Tail & Headlights -->
               <rect x="20" y="64" width="14" height="10" rx="2" fill="#ef4444"/>
               <polygon points="288,65 306,68 304,78 286,76" fill="#fef08a"/>
+
+              <!-- Rear Wheel (SVG native rotation) -->
               <g transform="translate(80,96)">
-                <g class="wheel">
-                  <circle r="19" fill="#0b1120" stroke="#94a3b8" stroke-width="3"/>
-                  <circle r="9" fill="#cbd5e1"/>
+                <circle r="19" fill="#0b1120" stroke="#94a3b8" stroke-width="3"/>
+                <g>
+                  <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="0.6s" repeatCount="indefinite"/>
+                  <circle r="10" fill="#e2e8f0"/>
                   <line x1="-15" y1="0" x2="15" y2="0" stroke="#334155" stroke-width="2.5"/>
                   <line x1="0" y1="-15" x2="0" y2="15" stroke="#334155" stroke-width="2.5"/>
+                  <circle r="3.5" fill="#0b1120"/>
                 </g>
               </g>
+
+              <!-- Front Wheel (SVG native rotation) -->
               <g transform="translate(244,96)">
-                <g class="wheel">
-                  <circle r="19" fill="#0b1120" stroke="#94a3b8" stroke-width="3"/>
-                  <circl
+                <circle r="19" fill="#0b1120" stroke="#94a3b8" stroke-width="3"/>
+                <g>
+                  <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="0.6s" repeatCount="indefinite"/>
+                  <circle r="10" fill="#e2e8f0"/>
+                  <line x1="-15" y1="0" x2="15" y2="0" stroke="#334155" stroke-width="2.5"/>
+                  <line x1="0" y1="-15" x2="0" y2="15" stroke="#334155" stroke-width="2.5"/>
+                  <circle r="3.5" fill="#0b1120"/>
+                </g>
+              </g>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="container">
+      <div class="stats-grid">
+        <div class="stat-card"><strong>4.9 ★</strong><span>Justdial Rating (39)</span></div>
+        <div class="stat-card"><strong>2025</strong><span>Established in Akurdi</span></div>
+        <div class="stat-card"><strong>11 PM</strong><span>Open Daily Until</span></div>
+        <div class="stat-card"><strong>24×7</strong><span>Outstation Support</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROFILE & FLEET PAGE -->
+  <section id="profile" class="page-section">
+    <div class="container">
+      <div class="sec-head">
+        <h3>Our Fleet &amp; Services</h3>
+        <p>Verified vehicles for family tours, airport drops, weddings, and corporate trips.</p>
+      </div>
+
+      <div class="filter-bar">
+        <button type="button" class="filter-btn active" onclick="filterFleet('all', this)">All Vehicles</button>
+        <button type="button" class="filter-btn" onclick="filterFleet('ertiga', this)">Ertiga / MUV</button>
+ 
