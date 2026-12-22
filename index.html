@@ -4,7 +4,6 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Sahyadri Tours and Travels | Akurdi, Pune</title>
-  <!-- Instant dark background to prevent white flash / FOUC -->
   <style>
     html, body {
       background-color: #0b1120;
@@ -37,7 +36,7 @@
       position: sticky;
       top: 0;
       z-index: 100;
-      background: rgba(11, 17, 32, 0.92);
+      background: rgba(11, 17, 32, 0.94);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
     }
@@ -104,7 +103,7 @@
       cursor: pointer;
       font-size: 0.92rem;
       font-weight: 600;
-      transition: all 0.25s ease;
+      transition: all 0.2s ease;
     }
 
     .nav-btn:hover, .nav-btn.active {
@@ -142,8 +141,8 @@
     .page-section {
       display: none;
       opacity: 0;
-      transform: translateY(14px);
-      transition: opacity 0.35s ease, transform 0.35s ease;
+      transform: translateY(12px);
+      transition: opacity 0.3s ease, transform 0.3s ease;
     }
 
     .page-section.active {
@@ -155,7 +154,7 @@
     .container {
       max-width: 1180px;
       margin: 0 auto;
-      padding: 40px 18px 80px;
+      padding: 36px 18px 90px;
     }
 
     /* Hero */
@@ -166,7 +165,7 @@
         radial-gradient(circle at 20% 18%, rgba(245, 185, 66, 0.14), transparent 42%),
         radial-gradient(circle at 80% 12%, rgba(56, 189, 248, 0.12), transparent 45%),
         linear-gradient(180deg, #0b1120 0%, #0f172a 100%);
-      padding: 42px 18px 36px;
+      padding: 40px 18px 34px;
       text-align: center;
     }
 
@@ -198,7 +197,6 @@
       margin: 0 auto;
     }
 
-    /* Clean mobile-safe rating badge */
     .rating-pill {
       display: inline-flex;
       flex-wrap: wrap;
@@ -406,7 +404,6 @@
       pointer-events: none;
     }
 
-    /* Fix: keep SVG wheels anchored at their own center while spinning */
     .wheel {
       transform-box: fill-box;
       transform-origin: center;
@@ -456,7 +453,7 @@
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
       gap: 16px;
-      margin-top: 28px;
+      margin-top: 24px;
     }
 
     .stat-card {
@@ -683,7 +680,7 @@
   <!-- Header -->
   <header>
     <div class="nav-wrap">
-      <div class="brand" data-page="home">
+      <div class="brand" onclick="switchPage('home')">
         <div class="brand-icon">↗</div>
         <div class="brand-text">
           <h1>Sahyadri Tours</h1>
@@ -692,20 +689,20 @@
       </div>
 
       <nav class="desktop-nav">
-        <button class="nav-btn active" data-page="home">Home</button>
-        <button class="nav-btn" data-page="profile">Profile &amp; Fleet</button>
-        <button class="nav-btn" data-page="enquiry">Enquiry</button>
-        <button class="nav-btn" data-page="contact">Contact</button>
+        <button type="button" class="nav-btn active" data-page="home" onclick="switchPage('home')">Home</button>
+        <button type="button" class="nav-btn" data-page="profile" onclick="switchPage('profile')">Profile &amp; Fleet</button>
+        <button type="button" class="nav-btn" data-page="enquiry" onclick="switchPage('enquiry')">Enquiry</button>
+        <button type="button" class="nav-btn" data-page="contact" onclick="switchPage('contact')">Contact</button>
       </nav>
 
-      <button class="menu-toggle" id="menuToggle" aria-label="Open menu">☰</button>
+      <button type="button" class="menu-toggle" id="menuToggle" onclick="toggleMenu()" aria-label="Open menu">☰</button>
     </div>
 
     <div class="mobile-drawer" id="mobileDrawer">
-      <button class="nav-btn active" data-page="home">Home</button>
-      <button class="nav-btn" data-page="profile">Profile &amp; Fleet</button>
-      <button class="nav-btn" data-page="enquiry">Enquiry</button>
-      <button class="nav-btn" data-page="contact">Contact</button>
+      <button type="button" class="nav-btn active" data-page="home" onclick="switchPage('home')">Home</button>
+      <button type="button" class="nav-btn" data-page="profile" onclick="switchPage('profile')">Profile &amp; Fleet</button>
+      <button type="button" class="nav-btn" data-page="enquiry" onclick="switchPage('enquiry')">Enquiry</button>
+      <button type="button" class="nav-btn" data-page="contact" onclick="switchPage('contact')">Contact</button>
     </div>
   </header>
 
@@ -727,8 +724,8 @@
         </p>
 
         <div class="hero-actions">
-          <button class="btn btn-primary" data-page="enquiry">Book / Enquire Now</button>
-          <button class="btn btn-outline" data-page="profile">Explore Fleet &amp; Photos</button>
+          <button type="button" class="btn btn-primary" onclick="switchPage('enquiry')">Book / Enquire Now</button>
+          <button type="button" class="btn btn-outline" onclick="switchPage('profile')">Explore Fleet &amp; Photos</button>
         </div>
 
         <!-- Ertiga Aura Animated Stage -->
@@ -743,18 +740,13 @@
             <div class="ertiga-aura"></div>
             <div class="headlight-beam"></div>
             <svg viewBox="0 0 320 124" width="100%" height="auto" overflow="visible" xmlns="http://www.w3.org/2000/svg">
-              <!-- Car Body -->
               <path d="M22,82 L30,44 C34,34 45,28 60,28 L188,28 C210,28 228,44 242,56 L292,62 C302,64 308,72 308,82 L308,90 C308,95 304,98 298,98 L26,98 C20,98 18,92 22,82 Z" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
-              <!-- Windows -->
               <path d="M46,38 L95,38 L95,58 L38,58 Z" fill="#0f172a"/>
               <path d="M104,38 L162,38 L162,58 L104,58 Z" fill="#0f172a"/>
               <path d="M170,38 L194,38 L224,58 L170,58 Z" fill="#0f172a"/>
-              <!-- Gold Accent Stripe -->
               <rect x="26" y="72" width="276" height="4" rx="2" fill="#f5b942"/>
-              <!-- Tail & Headlights -->
               <rect x="20" y="64" width="14" height="10" rx="2" fill="#ef4444"/>
               <polygon points="288,65 306,68 304,78 286,76" fill="#fef08a"/>
-              <!-- Rear Wheel -->
               <g transform="translate(80,96)">
                 <g class="wheel">
                   <circle r="19" fill="#0b1120" stroke="#94a3b8" stroke-width="3"/>
@@ -763,9 +755,7 @@
                   <line x1="0" y1="-15" x2="0" y2="15" stroke="#334155" stroke-width="2.5"/>
                 </g>
               </g>
-              <!-- Front Wheel -->
               <g transform="translate(244,96)">
                 <g class="wheel">
                   <circle r="19" fill="#0b1120" stroke="#94a3b8" stroke-width="3"/>
-                  <circle r="9" fill="#cbd5e1"/>
-                  <line x1="-15" y1="0"
+                  <circl
